@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.0.1...v6.1.0) (2026-12-24)
+
+
+### Features
+
+* Uhrenhalter mit Ladeadapter-Aufnahme ([c3841af](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/c3841af05e826d5db43e8650d53bead2ff758ebe))
+
 ## [6.0.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.0.0...v6.0.1) (2026-12-24)
 
 
