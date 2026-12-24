@@ -1,0 +1,12 @@
+# Erzeugte Dateien: werden im Release-Workflow gebaut und an das GitHub-Release
+# gehaengt (.github/workflows/release.yml), nicht ins Repository eingecheckt.
+/stl/
+/plates/
+/img/
+/archive/
+
+# Generierte Ausgaben der Kollisionstests (tests/run_tests.ps1)
+tests/out/
+
+# Zwischendatei von Bambu Studio / bbscheck
+result.json
