@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.0.0...v6.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Fins mit fuenf quadratischen Fuessen und Schlitzen ([6f564d1](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/6f564d1e5c3a93bf42e9514f5ea4d83a74c99eef))
+
 ## [6.0.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.0.0...v6.0.0) (2026-12-24)
 
 
