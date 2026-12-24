@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Bestehenden Release-Tag neu bauen (leer lassen fuer normalen release-please-Lauf)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -25,12 +30,12 @@ jobs:
 
   build:
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    if: ${{ needs.release-please.outputs.release_created == 'true' || inputs.tag != '' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
 
       - name: OpenSCAD 2026 installieren
         shell: pwsh
@@ -58,7 +63,8 @@ jobs:
       - name: STL-Netze pruefen
         shell: pwsh
         run: |
-          $chk = & ./tests/stlcheck.ps1 ./stl/*.stl
+          $paths = @(Get-ChildItem ./stl/*.stl | ForEach-Object { $_.FullName })
+          $chk = & ./tests/stlcheck.ps1 @paths
           $chk | ForEach-Object { Write-Host $_ }
           if ($chk | Select-String 'offen [1-9]|nicht-manigfalt [1-9]|\(invertiert\) [1-9]|Normale entgegengesetzt: [1-9]|entartet: [1-9]|Normale 0: [1-9]') {
             throw 'STL-Netzpruefung fehlgeschlagen'
@@ -103,7 +109,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = '${{ needs.release-please.outputs.tag_name }}'
+          $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
           New-Item -ItemType Directory -Force -Path release | Out-Null
           Compress-Archive -Path stl/*    -DestinationPath "release/bambu-organizer_${tag}_stl.zip"
           Compress-Archive -Path plates/* -DestinationPath "release/bambu-organizer_${tag}_plates.zip"
