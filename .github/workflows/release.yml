@@ -80,7 +80,8 @@ jobs:
       - name: 3MF-Platten erzeugen
         shell: pwsh
         run: |
-          $ver = '${{ needs.release-please.outputs.version }}'
+          $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
+          $ver = ($tag -replace '^v', '')
           $mm = (($ver -split '\.')[0..1] -join '.')
           & ./make_3mf.ps1 -Version $mm
           $n = @(Get-ChildItem ./plates/*.3mf).Count
