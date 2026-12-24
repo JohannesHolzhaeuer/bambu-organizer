@@ -13,6 +13,8 @@ Kanten in den Steckverbindungen bleiben scharf und liegen dort voll an.
 
 **Neu in v6.0:** **Neues Stecksystem – Zapfen unten, Taschen oben, Platten mit Löchern.** Die Wände jedes Kastens haben jetzt **Zapfen an der Unterkante** und **Taschen an der Oberkante** (vorher war es umgekehrt). Die unterste Platte des Stapels ist die **Bodenplatte** (7 mm dick): Sie hat **keine Zapfen, nur acht blinde Taschen** von der Oberseite, in die die Zapfen des Schubladen-Kastens stecken. Die **Platte** darüber (Deckel der Schubladen-Ebene, zugleich Boden des Netzteil-Fachs) ist ein flaches Blatt mit **acht durchgehenden Löchern**: Die Zapfen der Wände darunter ragen durch die Löcher hindurch und greifen in die Taschen an der Unterseite der Netzteil-Wände – die Zapfen der Netzteil-Wände stecken also durch die Platte in den Taschen der Schubladen-Wände. Auf den Netzteil-Kasten kommt die **Rack-Platte**; sie ist immer ganz oben und hat deshalb **acht Zapfen an der Unterseite**, die in die Taschen der Netzteil-Wände greifen. Die Verbindung sitzt als **Reibungssitz** (0,1 mm Luft je Seite, `fit_tenon`): Die Zapfen lassen sich nicht von selbst rausrutschen, die Ebenen lassen sich aber ohne Werkzeug trennen. Führungsnuten, Federn und Eckblöcke entfallen – die Platten sind glatt. **Netzteil-Kasten:** Die vier Netzteil-Wände haben eine **dritte Wabenreihe** (Wandhöhe 45 statt 40 mm, Innenhöhe des Netzteil-Fachs 45 mm). Die USB-Löcher sind kleiner (nur ein USB-C-Stecker muss durchpassen: **14 × 8 mm**, liegend), das Loch für das Netzkabel hat die frühere Größe der USB-Löcher (**21 × 11 mm**); die Kabel-Wand ist eine normale, flächige Wabenwand wie die linke; alle Löcher liegen **waagerecht und mittig** und sind von einem **2 mm breiten massiven Rahmen** umgeben, damit die ovale Öffnung klar erkennbar bleibt. **Waben in Rack-Platte und Kasten-Seitenwänden:** Die Rack-Platte trägt links und rechts der Fin-Schlitze gleich viele Waben (je 3 Spalten, der rechte Streifen ist das Spiegelbild des linken); die Seitenwände des Schubladen-Kastens tragen eine Wabenreihe mehr als bisher (11 statt 10, das Wabenfeld reicht bis 5 mm unter die Oberkante). **Drucklage:** Alle Wände liegen mit den Zapfen an der Unterkante flach auf dem Druckbett, die Rack-Platte wird immer gewendet (Zapfen nach oben). 17 verschiedene Druckteile, 26 Teile, 10 Platten. Erstellt und geprüft mit OpenSCAD 2026 (auch mit OpenSCAD 2021.01 lauffähig).
 
+**Neu in v6.0.1:** Die Fins sind jetzt mit **je fünf quadratischen Füßen** (10 × 10 mm, 3 mm hoch) in **fünf quadratischen Durchgangsschlitzen** der Rack-Platte gesteckt (statt eines durchgehenden 150-mm-Schlitzes); die Stege zwischen den Schlitzen und die Blatt-Enden tragen das Blatt. Rack-Platte 60,4 → 79,3 cm³, Fin 17,3 → 14,3 cm³, Fin hinten 26,7 → 23,7 cm³; Gesamtvolumen 804,4 → **802,4 cm³**.
+
 **Neu in v5.3 (vorher):** Schubladen-Kasten in der Bodenplatte verankert (Führungsnut mit Schwalbenschwanz) – in v6.0 durch die Zapfen-Taschen-Verbindung ersetzt.
 
 **Neu in v4.4:** Die Schublade läuft auf **vier Rollen** (Ø 12 mm, lose
@@ -81,22 +83,22 @@ Stapel von unten nach oben: **Bodenplatte** (7 mm, nur Taschen) → **Schubladen
 |---|---|---|---|
 | Bodenplatte (unterste Platte des Stapels, nur Taschen) | 1 | 210 × 145 × 7 mm mit acht blinden Taschen 6,3 mm tief von der Oberseite | 117,4 cm³ |
 | Platte (Deckel der Schubladen-Ebenen, Boden des Netzteil-Fachs) | 1 | 210 × 145 × 3 mm mit acht durchgehenden Löchern | 49,8 cm³ |
-| Rack-Platte (mit Fin-Schlitzen und Zapfen) | 1 | 210 × 148,3 × 3 mm mit acht Zapfen 3 mm an der Unterseite (Druckhöhe 6 mm) | 60,4 cm³ |
+| Rack-Platte (mit quadratischen Fin-Schlitzen und Zapfen) | 1 | 210 × 148,3 × 3 mm mit acht Zapfen 3 mm an der Unterseite (Druckhöhe 6 mm) | 79,3 cm³ |
 | Rückwand Schubladen-Kasten | 1 | 204 × 103 × 5 mm (Körper 97 mm + zwei Zapfen 6 mm) | 60,6 cm³ |
 | Seitenwand Schubladen-Kasten links | 1 | 136,4 × 103 × 7,7 mm (mit Schiene und Anschlagblock, zwei Zapfen unten) | 49,0 cm³ |
 | Seitenwand Schubladen-Kasten rechts (Spiegelbild) | 1 | 136,4 × 103 × 7,7 mm (mit Schiene und Anschlagblock, zwei Zapfen unten) | 49,0 cm³ |
 | Netzteil-Wand vorn / hinten | 2 | 204 × 51 × 5 mm (Körper 45 mm + zwei Zapfen 6 mm) | 34,1 cm³ |
 | Netzteil-Wand links | 1 | 133,8 × 51 × 5 mm | 23,8 cm³ |
 | Netzteil-Wand rechts (Kabel) | 1 | 133,8 × 51 × 5 mm | 23,3 cm³ |
-| Fin (Fächer 1–6) mit Kabelhalter | 6 | 169 × 48,8 × 10 mm (Halter sitzt oben auf der Fin-Oberkante und ragt 3 mm über das rechte Fin-Ende hinaus) | 17,3 cm³ |
-| Fin hinten (Tablet, hoch) mit Kabelhalter | 1 | 169 × 88,8 × 10 mm | 26,7 cm³ |
+| Fin (Fächer 1-6) mit Kabelhalter | 6 | 169 × 48,8 × 10 mm (Halter sitzt oben auf der Fin-Oberkante und ragt 3 mm über das rechte Fin-Ende hinaus) | 14,3 cm³ |
+| Fin hinten (Tablet, hoch) mit Kabelhalter | 1 | 169 × 88,8 × 10 mm | 23,7 cm³ |
 | Blende (mit Griff) | 1 | 209 × 94 × 4 mm, Griff 12 mm hoch | 59,0 cm³ |
 | Boden der Schublade | 1 | 188 × 125 × 3 mm (mit zwei Fanglaschen an den Seiten und 2,8 mm langer Feder an der Vorderkante; Druckmaß 192 × 127,8 mm) | 40,9 cm³ |
 | Seitenwand Schublade links | 1 | 126,3 × 93 × 3 mm (mit zwei Gabeln für die Rollen) | 21,5 cm³ |
 | Seitenwand Schublade rechts (Spiegelbild) | 1 | 126,3 × 93 × 3 mm (mit zwei Gabeln für die Rollen) | 21,5 cm³ |
 | Rückwand Schublade | 1 | 188 × 80 × 3 mm | 28,4 cm³ |
 | Rolle (Scheibe mit Nabe und Pilzkopf) | 4 | Ø 12 × 7 mm | 0,3 cm³ |
-| **Summe** | **26 Teile (17 verschiedene Druckteile)** | | **804,4 cm³** |
+| **Summe** | **26 Teile (17 verschiedene Druckteile)** | | **802,4 cm³** |
 
 ![Teileübersicht](img/v6_parts.png)
 
@@ -123,7 +125,7 @@ Kopf, und keine Platte lässt sich an eine falsche Stelle stecken.
 | **Löcher in der Platte** | acht durchgehende Löcher, 10,1 × 5,3 mm | Die Zapfen der Wände darunter ragen durch; die Platte liegt auf den Wand-Oberkanten auf |
 | **Zapfen der Rack-Platte** | acht, 10 mm lang, 3 mm hoch, 5 mm breit, 1 mm angefast, an der Unterseite | Stecken in den Taschen an den Oberkanten der Netzteil-Wände – die Rack-Platte ist immer ganz oben und hat deshalb immer Zapfen |
 | **Ausklinkungen** an den Wandenden | innere Wandhälfte (Boden 2,2 mm von der Außenfläche), 5,2 mm lang | Die Seitenwände stecken darin – die Ecken sind bündig und überlappen |
-| **Fin-Füße** | 10 mm breit, 3 mm hoch (= Plattendicke), 150 mm lang (je 8 mm kürzer als das Blatt) | Stecken in den durchgehenden Schlitzen der Rack-Platte (10,1 mm breit, 150,1 mm lang); die Blatt-Enden liegen je 8 mm auf der Platten-Oberseite auf und tragen den Fin, die Schlitzwände vor und hinter dem Fuß halten ihn gerade |
+| **Fin-Füße** | 5 quadratische Füße je Fin, je 10 mm lang × 10 mm breit (Querschnitt), 3 mm hoch (= Plattendicke), im Abstand 25 mm (insgesamt 150 mm lang, je 8 mm kürzer als das Blatt) | Stecken in 5 quadratischen Durchgangsschlitzen der Rack-Platte (je 10,1 × 10,1 mm, Abstand 25 mm); die Blatt-Enden liegen je 8 mm auf der Platten-Oberseite auf, dazwischen die 25-mm-Stege; die Schlitzwände halten die Füße gerade |
 | **Schublade:** Taschen in der Blende | 3 mm tief; zwei senkrechte für die Seitenwände, eine waagerechte an der Unterkante des Bodens | Nehmen die Enden der Seitenwände und die Feder des Bodens auf |
 | **Schublade:** Feder am Boden | 3 mm dick (Bodendicke), 2,8 mm tief in der Tasche (3 mm tief), zwischen den Seitenwänden | Der Boden steckt in der Blende – die Schublade ist auch vorn nur gesteckt |
 | **Schublade:** Nut im Boden | 1 mm tief, 3,2 mm breit (links, rechts, hinten) | Seiten- und Rückwand stehen darin |
@@ -344,7 +346,7 @@ Massiv bleiben nur die Bereiche, die Kräfte tragen oder abdichten müssen:
 | Platten | Fläche innerhalb des 10-mm-Wabenrandes (davor der 3 mm Plattenrand) | Plattenrand, 1,5 mm um die Löcher (Platte) bzw. Taschen (Bodenplatte) der Zapfenpositionen |
 | Wände | Fläche innerhalb des 10-mm-Randes; bei den Seitenwänden des Schubladen-Kastens bis 5 mm unter die Oberkante (11 Wabenreihen statt 10, die oberste Reihe mit 11,7 mm Rand) | Rand, Zapfen, 1,5 mm um die Taschen an der Oberkante; bei den Seitenwänden des Schubladen-Kastens zusätzlich die Bereiche von Schiene und Anschlagblock |
 | Netzteil-Wand rechts (Kabel) | dasselbe flächige Wabenmuster wie die linke Wand (volle Fläche, 10 mm Rand) | Rand, Zapfen, Taschen an der Oberkante; um jedes waagerechte, mittige Langloch ein 2 mm breiter massiver Rahmen, der die Wabenstege überdeckt (keine Zelle wird ausgelassen) |
-| Rack-Platte | zwei Streifen links und rechts der Fin-Schlitze, je 3 Waben-Spalten (der rechte Streifen ist das Spiegelbild des linken, damit beide Seiten gleich aussehen) | Rand, 1,5 mm um die Fin-Schlitze und um die Zapfen an der Unterseite; zwischen den Fin-Schlitzen keine Waben |
+| Rack-Platte | zwei Streifen links und rechts der Fin-Schlitze, je 3 Waben-Spalten (der rechte Streifen ist das Spiegelbild des linken, damit beide Seiten gleich aussehen) | Rand, 1,5 mm um die quadratischen Fin-Schlitze und um die Zapfen an der Unterseite; im Bereich der Fin-Schlitze keine Waben (nur die massiven Stege zwischen den Quadraten) |
 | Fins | Blatt zwischen Fuß und Oberkante | Fuß (5 mm), Oberkante (3 mm, Auflage der Geräte) |
 | Kabelhalter an den Fins | – | Ring und Sattel massiv (funktionales Kleinteil, mit dem Fin gedruckt) |
 | Blende | Fläche zwischen Rand, Taschen und Griff | Rand, Bereich der Taschen, Bereich des Griffs |
@@ -368,7 +370,7 @@ Schalter:
 
 ## Material
 
-Modelliertes Volumen aller 26 Teile: **804,4 cm³** (Summe der ungerundeten STL-Volumina).
+Modelliertes Volumen aller 26 Teile: **802,4 cm³** (Summe der ungerundeten STL-Volumina).
 
 Geschätztes Druckgewicht insgesamt **ca. 700–750 g** (0,2 mm Schichten,
 2 Wandloops, 15 % Füllung; die 3–5 mm dünnen Teile werden überwiegend massiv
@@ -477,10 +479,11 @@ und das Projekt als Druckprofil (3MF) hochzuladen.
    oben gedruckt; zum Einbau wenden): die acht **Zapfen an der Unterseite**
    in die **Taschen an den Oberkanten** der vier Netzteil-Wände stecken,
    die Platte liegt auf den Wand-Oberkanten auf. Dann die **FINS** mit dem
-   Fuß voran in die Schlitze stecken: die sechs 40-mm-Fins in die vorderen
-   sechs Schlitze, der 80-mm-Fin in den hintersten. Der Fuß füllt den
-   Schlitz, die Blatt-Enden liegen auf der Platte auf; die Wände des
-   Schlitzes vor und hinter dem Fach halten den Fin gerade. Die Fins
+   Fuß voran in die quadratischen Schlitze stecken: die sechs 40-mm-Fins in
+   die vorderen sechs Reihen, der 80-mm-Fin in die hinterste. Die fünf
+   quadratischen Füße jedes Fins füllen ihre Schlitze, die Blatt-Enden und die
+   Stege zwischen den Schlitzen liegen auf der Platte auf; die Schlitzwände
+   halten den Fin gerade. Die Fins
    lassen sich jederzeit umstecken oder herausnehmen. Die Kabelhalter
    sitzen bei allen Fins oben auf der Fin-Oberkante am rechten Ende
    (Öffnung nach oben).
@@ -730,7 +733,7 @@ daraus berechnet und bleibt steckkompatibel.
   OpenSCAD-Konsole) – bei mehr Fächern ggf. `base_d` erhöhen, sonst ragt sie
   hinten über die Box (wie im Standard um 3,3 mm).
 
-**Stückliste für die Standardeinstellung** (26 Teile, 804,4 cm³):
+**Stückliste für die Standardeinstellung** (26 Teile, 802,4 cm³):
 
 | Teil (Ausgabe → Teil) | Anzahl |
 |---|---|
@@ -821,7 +824,7 @@ als Beschriftung).
 
 Berechnet werden daraus unter anderem: Zapfen, Taschen und Platten-Löcher
 (`tenon_*`, `notch_h`, `hole_w`, `pocket_h`, `grip`),
-Fin-Fuß (`tab_w`, `tab_h`, `fin_sh`), Fin-Rundungen
+Fin-Füße (`tab_w`, `tab_h`, `fin_sh`, `fin_tabs`, `fin_tab_l`, `fin_tab_gap`), Fin-Rundungen
 (`fin_r`, `fin_er`), die massiven Zonen der Fins (`fin_foot`, `fin_cap`),
 Rollen, Nabe, Pilzkopf und Gabeln (`roller_*`, `hub_*`, `cap_*`, `fork_*`),
 Blende und Griff (`panel_*`, `handle_*`), Schiene und Auszugssperre (`rail_*`,
@@ -921,6 +924,7 @@ weiterentwickelt (GitHub-Issue bambilab/BambuStudio #13526).
 
 | Version | Änderung |
 |---|---|
+| v6.0.1 | **Quadratische Fin-Füße und -Schlitze:** Jeder Fin hat statt eines durchgehenden 150-mm-Fußes jetzt **fünf quadratische Füße** (je 10 × 10 mm, 3 mm hoch = Plattendicke, Abstand 25 mm) und die Rack-Platte **fünf quadratische Durchgangsschlitze** je Fin (10,1 × 10,1 mm). Die Stege zwischen den Schlitzen und die Blatt-Enden (je 8 mm) tragen das Blatt auf der Platte; die Schlitzwände halten die Füße gerade. Betrifft auch den hohen hinteren Tablet-Fin (`fin_rear`). Volumina: Rack-Platte 60,4 → 79,3 cm³, Fin 17,3 → 14,3 cm³, Fin hinten 26,7 → 23,7 cm³, Gesamtvolumen 804,4 → **802,4 cm³**. Tests `fins` und `engage_fin` sowie Varianten `base_w = 160`/`250` bestanden. |
 | v6.0 | **Neues Stecksystem – Zapfen unten, Taschen oben, Platten mit Löchern:** Alle sieben Wände haben ihre Zapfen jetzt an der **Unterkante** (10 mm lang, 6 mm hoch = 3 mm Platte + 3 mm Greiftiefe, volle Wanddicke, 1 mm angefast) und ihre Taschen an der **Oberkante** (3,3 mm tief, durchgehend). Die Platten sind glatte Blätter ohne Nuten, Zapfen und Eckblöcke: Die **Platte** (Deckel der Schubladen-Ebene, Boden des Netzteil-Fachs) hat **acht durchgehende Löcher** (10,1 × 5,3 mm), durch die die Zapfen der Wände darunter in die Taschen der Wände darüber ragen; die **Bodenplatte** (unterste Platte des Stapels, jetzt 7 mm dick) hat **keine Zapfen, nur acht blinde Taschen** (6,3 mm tief) für die Zapfen des Schubladen-Kastens; die **Rack-Platte** (immer ganz oben) hat **acht Zapfen an der Unterseite** (3 mm hoch) für die Taschen der Netzteil-Wände. Führungsnuten, Schwalbenschwanz-Federn (v5.3) und Eckblöcke entfallen. Die Verbindungen halten als **Reibungssitz** mit 0,1 mm Luft je Seite (neuer Parameter `fit_tenon`, Standard 0,1); die Ebenen lassen sich ohne Werkzeug trennen. Drucklage: Alle Wände liegen mit den Zapfen an der Unterkante flach auf dem Bett (Wandkörper der Schubladen-Wände 97 mm plus 6 mm Zapfen, Druckhöhe 103 mm); bei `honeycomb_skin` werden die Teile ohne Aufbau auf der Innenfläche (Platten, Schubladen-Boden und -Seitenwände, Netzteil-Wände links/rechts, Seitenwände des Kastens ohne Schiene) dafür gewendet, damit die Haut auf dem Druckbett liegt; die Bodenplatte wird nie und die Rack-Platte immer gewendet gedruckt (Zapfen nach oben). **Netzteil-Kasten:** Innenhöhe des Netzteil-Fachs 40 → 45 mm (`psu_h_inner`, Netzteil-Ebene 43 → 48 mm); alle vier Netzteil-Wände tragen damit **drei Waben-Reihen** (Druckhöhe 51 mm). **Kabel-Löcher kleiner, mittig im Wabenmuster:** USB-Löcher 11 × 21 → **14 × 8 mm** (nur der USB-C-Stecker muss durchpassen), Netzkabel-Loch (C7) 18 × 22 → **21 × 11 mm**; die Kabel-Wand ist eine normale, flächige Wabenwand wie die linke; die Löcher liegen **waagerecht und mittig** (22,5 mm über der Platte) und haben eine **2 mm breite massive Umrandung** (ein um 2 mm vergrößertes Langloch liegt über dem vollen Wabenmuster und überdeckt die Stege), sodass jede ovale Öffnung klar erkennbar bleibt (`psu_h_inner` 40–120 mm). Volumina: Bodenplatte 47,2 → 117,4 cm³, Platte 46,0 → 49,8 cm³, Rack-Platte 69,4 → 60,4 cm³, Rückwand Kasten 57,8 → 60,6 cm³, Seitenwände Kasten je 49,8 → 49,0 cm³, Netzteil-Wand vorn/hinten je 33,6 → 34,1 cm³, links 23,2 → 23,8 cm³, rechts 17,9 → 23,3 cm³, Blende 58,9 → 59,0 cm³, Schubladen-Seitenwände je 21,4 → 21,5 cm³, Schubladen-Rückwand 28,3 → 28,4 cm³; Fins unverändert. Gesamtvolumen 730,7 → **804,4 cm³**. **Mehr Waben in Rack-Platte und Kasten-Seitenwänden:** Die Rack-Platte hat links und rechts der Fin-Schlitze jetzt gleich viele Waben (je 3 Spalten; der rechte Streifen wird als Spiegelbild des linken erzeugt und ist mit ihm identisch). Die beiden Seitenwände des Schubladen-Kastens tragen **11 statt 10 Wabenreihen**: Ihr Wabenfeld reicht bis 5 mm unter die Oberkante, die oberste Reihe liegt 85,3 mm über der Unterkante (11,7 mm Rand unter der Wand-Oberkante); Schiene, Anschlagblock und die Taschen an der Oberkante bleiben ausgespart. **Steck-Luft `fit` 0,2 → 0,1 mm** für Fin-Füße, Schubladen-Verbindungen und Rollen-Naben (Fins stehen dadurch spielfreier in den Schlitzen; die Zapfen-Verbindungen haben ihren eigenen Wert `fit_tenon`). 17 STL-Dateien, 26 Teile und 10 Platten unverändert (Platte 1: Bodenplatte, Platte 6: Platte, Platte 8: Rack-Platte mit Zapfen). Die Tests `anchor_*` sind durch `engage_base`, `engage_stack` und `engage_rack` ersetzt (Zapfenvolumen im Teil darunter: 1,8 bzw. je 1,2 cm³); alle Kollisionstests und Varianten bestanden. Neue Explosions- und Schnittbilder (Stapel, Bodenplatte, Rückwand, Platte, Rack) in der Anleitung. Erstellt und geprüft mit OpenSCAD 2026.11 (Manifold-Backend; STL-Export je Teil mit CGAL bzw. Manifold), weiter kompatibel mit OpenSCAD 2021.01. |
 | v5.3 | **Schubladen-Kasten in der Bodenplatte verankert:** Neues Druckteil „Bodenplatte mit Zapfen“ (`base_plate`, unterste Platte des Stapels) mit zwei Zapfen (10 × 5,3 × 4 mm über dem Nutboden, oben 1 mm angefast) in der hinteren Nut für die Taschen der Rückwand und zwei Führungsnuten mit Schwalbenschwanz-Profil (45°-Flanken, Öffnung 1,8 mm, 1,1 mm tief, 0,9 mm Plattenboden bleiben) unter dem Boden der Seitennuten. Die Seitenwände des Kastens (`wall_side`/`wall_side_r`) haben an der Unterkante eine Schwalbenschwanz-Feder (1 mm hoch, Steg 1,6 mm, Fuß 3,6 mm breit, 133,5 mm lang, an den Taschen unterbrochen), die von vorn in die Führungsnut geschoben wird; die Lippen der Nut greifen über den Fuß und sichern gegen Abheben – die ganze Station lässt sich an den Seitenwänden hochheben (vorher stand der Kasten nur in der Nut). Die Platte des Netzteil-Fachs und die Platten weiterer Schubladen-Ebenen bleiben Platten ohne Zapfen (jetzt ebenfalls mit Führungsnuten), die Zapfen aller Wände stehen weiterhin nur oben. Bodenplatte 46,7 → 47,2 cm³, Platte 46,7 → 46,0 cm³, Seitenwände des Kastens je 49,5 → 49,8 cm³; Gesamtvolumen 730,4 → 730,7 cm³. 17 statt 16 STL-Dateien (26 Teile unverändert), Platte 1 enthält die Bodenplatte mit Zapfen, Platte 6 die Platte des Netzteil-Fachs. Neue Tests `anchor_base`, `anchor_side` und `anchor_upper` (Seitenwände 0,5 mm angehoben: je 90,5 mm³ Feder hinter den Lippen der Nut) und `anchor_back` (Rückwand nur auf den Zapfen, leer). Neue Schnittbilder (ganzer Stapel, Bodenplatte, Führung, Rückwand, Platte, Rack, Schublade) und Stapelreihenfolge in der Anleitung. |
 | v5.2 | **Kabelhalter oben auf den Fins:** Der mitgedruckte Kabelhalter jedes Fins sitzt jetzt oben auf der Fin-Oberkante (längs zum Fin, Kanal 12 mm lang, Kanalunterkante auf der Oberkante, Öffnung nach oben – das USB-Kabel wird von oben eingelegt). Ein Sattel in der Blattebene verbindet den Ring mit dem Blatt und läuft als Nase 3 mm über die Fin-Stirnseite; der Ring steht vorn bündig mit der Fin-Vorderfläche und ragt rund 4 mm nach hinten und rund 6 mm über die Oberkante. Hinter einem Tablet-Fach wird der Halter aus der Neigung des Tablets berechnet und nach hinten versetzt (Standard 2,0 mm), sodass das Tablet rund 1 mm Abstand hält (vorher 3 mm mit festem Ring unter der Oberkante). Fin 17,6 → 17,3 cm³ (169 × 48,8 × 10 mm statt 169 × 43 × 10 mm), Fin hinten 27,7 → 26,7 cm³ (169 × 88,8 × 10 mm statt 169 × 83 × 10 mm). **Schublade nur gesteckt:** Der Boden hat eine Feder an der Vorderkante (2,8 mm in der Blende), die Blende eine zusätzliche waagrechte Tasche an ihrer Unterkante; die Taschen der Blende sind 3 mm tief (vorher 2,2 mm), die Seitenwände dadurch 0,8 mm länger. **Griff scharfkantig an der Blende:** Die Griffleiste tritt mit voller Breite scharf aus der Blendenfläche aus, nur Vorderseite und Enden sind gerundet. **Waben offen als Standard:** `wall_style = "honeycomb_open"` – keine 1-Schicht-Haut mehr, die Öffnungen gehen durch; weniger Material (Bodenplatte 49,4 → 46,7 cm³, Rückwand Kasten 59,4 → 57,8 cm³, Schubladen-Wände je ca. 0,8–1,1 cm³ leichter). **Einheitliche Drucklage:** Ohne Haut werden die Teile nicht mehr gewendet – alle Wände liegen mit den Zapfen nach oben und den Taschen an der Unterkante nach unten (wie im Zusammenbau), die Nuten der Platten und des Schubladen-Bodens zeigen nach oben (vorher waren Bodenplatten, Schubladen-Boden und -Seitenwände sowie die Netzteil-Wände links und rechts gewendet, damit die Haut auf dem Druckbett liegt – das geschieht nur noch bei `honeycomb_skin`). Gesamtvolumen 743,1 → 730,4 cm³. Tests `holder_cable` (Kanal längs, Standard- und Tablet-Fin) und `holder_pad` (Ring im Sattel/Blatt verankert, 90 mm³) angepasst, `devices` prüft den Tablet-Abstand. Stückzahl, Druckplatten und STL-Dateien unverändert (26 Teile, 10 Platten, 16 STL-Dateien). |

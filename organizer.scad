@@ -38,8 +38,9 @@
       4. Netzteil-Kasten -> Rack-Platte: Die Rack-Platte (immer ganz oben)
          hat an ihrer Unterseite acht Zapfen; sie greifen in die Taschen
          an der Oberkante der Netzteil-Waende.
-     5. Fin -> Rack-Platte: 10 mm breiter Fuss in einem durchgehenden
-        Schlitz; die Blatt-Enden liegen auf der Platte auf.
+     5. Fin -> Rack-Platte: fin_tabs (5) quadratische Fuesse (10 x 10 mm,
+        3 mm hoch) in quadratischen Durchgangsschlitzen; die Blatt-Enden
+        und die Stege zwischen den Schlitzen tragen das Blatt auf der Platte.
      6. Schublade: Blende mit Taschen, Seitenwaende, Rueckwand mit
         Ausklinkungen, Boden mit Nut und Feder (steckt in der Blende) - ebenfalls nur gesteckt.
     Rechte Waende: Die rechten Seitenwaende des Schubladen-Kastens und der
@@ -270,13 +271,18 @@ tp_side_c = [for (p = tp_side) p - yf_closed];       // geschlossener Kasten (Wa
 
 // ------------------------------- Rack ---------------------------------
 fin_h_std  = fin_h;           // Hoehe der Standard-Fins
-tab_w      = 10;              // Breite des Fin-Fusses (steckt im Plattenschlitz)
+tab_w      = 10;              // Breite des Fin-Fusses (steckt in den quadratischen Plattenschlitzen)
 tab_h      = plate_t;         // Hoehe des Fin-Fusses = Plattendicke: der Fuss fuellt den Schlitz, das Blatt steht auf der Platten-Oberseite
-fin_sh     = 8;               // Auflage: so lang liegt jedes Blatt-Ende auf der Platte (der Schlitz ist entsprechend kuerzer)
+fin_sh     = 8;               // Auflage: so lang liegt jedes Blatt-Ende auf der Platte (der Fuss ist entsprechend kuerzer)
+fin_tabs   = 5;               // Anzahl quadratischer Fuesse je Fin (= quadratische Schlitze in der Rack-Platte)
+fin_tab_l  = tab_w;           // Kantenlaenge der quadratischen Fuesse (Laengsrichtung, Querschnitt tab_w x tab_w)
 fin_r      = 6;               // Radius der abgerundeten oberen Ecken der Fins (Seitenprofil)
 fin_er     = fin_t / 2;       // Kanten-Radius der Fins (obere Kante, Stirnkanten), max. fin_t/2; 0 = scharf
 fin_x0     = rim_w + 19;     // Fin-Anfang: 22 mm Platz seitlich (Waben der Rack-Platte, Zapfen der Netzteil-Waende darunter)
 fin_len    = base_w - 2 * fin_x0;
+fin_foot_l = fin_len - 2 * fin_sh;                               // Laenge des Fussbereichs (Mitte des Fusses): 150
+fin_tab_gap = (fin_foot_l - fin_tabs * fin_tab_l) / (fin_tabs - 1);   // Abstand zwischen den Quadraten: 25
+function fin_tab_x(k) = fin_sh + k * (fin_tab_l + fin_tab_gap);       // Anfang des k-ten Quadrats in Drucklage-x
 fin_foot   = 5;               // massiver Fuss der Fins auf der Platte (Wabenfreier Bereich ueber der Blatt-Unterkante)
 fin_cap    = 3;               // massive Oberkante der Fins (Auflage der Geraete)
 
@@ -435,7 +441,7 @@ assert(len(cable_slots_list) == 0 ||
        (cable_y1 - cable_y0 - cable_len(len(cable_slots_list) - 1)) / (len(cable_slots_list) + 1) >= 1.5,
        "Kabel-Loecher passen nicht nebeneinander in die Netzteil-Wand (Anzahl verringern oder Box tiefer machen)");
 assert(body_h >= 20, "Schubladen-Ebene zu niedrig (drawer_h erhoehen)");
-assert(fin_len > 2 * fin_sh + 4, "Box zu schmal (base_w erhoehen)");
+assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box zu schmal fuer die Fin-Fuesse (base_w erhoehen)");
 assert(holder_d >= 3 && holder_d <= 8, "holder_d muss zwischen 3 und 8 liegen");
 
 // Summe der Langloch-Breiten 0..k (k = -1 -> 0)
@@ -701,18 +707,19 @@ module base_plate()   { difference() { plate_body(base_t, skin_top = false); pla
 module base_plate_p() { base_plate(); }
 
 // ======================================================================
-//  Rack-Platte base_w x rack_d x 3 mit durchgehenden Schlitzen fuer die
+//  Rack-Platte base_w x rack_d x 3 mit durchgehenden quadratischen Schlitzen fuer die
 //  Fin-Fuesse und acht Zapfen (grip mm) an der Unterseite fuer die Taschen
 //  an der Oberkante der Netzteil-Waende. Die Fins beginnen im Rand (rim_w)
 //  wie auf der Bodenplatte. Einbaulage: Zapfen unten; Drucklage: gewendet
 //  (rack_plate_p: Zapfen oben, Waben-Haut unten).
 // ======================================================================
 function fyr(i) = rim_w + fy(i);   // y-Vorderkante des i-ten Fins auf der Rack-Platte
-// Fuss laenge fin_len - 2 * fin_sh: er steckt im Plattenschlitz, die Blatt-Enden (je fin_sh)
-// liegen auf der Platten-Oberseite auf und tragen den Fin - so faellt er nicht durch den
-// durchgehende Schlitz und kippt nicht (Schlitzwand vor und hinter dem Fuss).
-// Der Fuss liegt hinter dem Blatt (Halter-Seite), alle Fins gleich.
-function fin_slot(i) = [fin_x0 + fin_sh - fit / 2, fyr(i) - fit / 2, fin_x0 + fin_len - fin_sh + fit / 2, fyr(i) + tab_w + fit / 2];
+// Fuss: fin_tabs quadratische Zapfen (fin_tab_l x tab_w, Hoehe tab_h) im Abstand fin_tab_gap;
+// sie stecken in fin_tabs quadratischen Durchgangsschlitzen der Rack-Platte. Das Blatt steht
+// auf der Platten-Oberseite auf (Enden je fin_sh, dazwischen die Stege zwischen den Schlitzen) -
+// so faellt der Fin nicht durch und kippt nicht. Der Fuss liegt hinter dem Blatt (Halter-Seite),
+// alle Fins gleich (auch der hohe hintere).
+function fin_slots(i) = [for (k = [0 : fin_tabs - 1]) [fin_x0 + fin_tab_x(k) - fit / 2, fyr(i) - fit / 2, fin_x0 + fin_tab_x(k) + fin_tab_l + fit / 2, fyr(i) + tab_w + fit / 2]];
 
 // Zapfen-Profil (a = Laengsrichtung, z): von der Platten-Unterseite h nach unten, Spitze um c angefast
 function tenon_poly(a0, a1, h, c) =
@@ -730,7 +737,7 @@ module plate_tenons(h) {
 // Wabenstreifen der Rack-Platte (linker Rand bis 1,5 mm vor die Fin-Schlitze): 28,45
 function rack_hex_xs() = fin_x0 + fin_sh - 1.5;
 module rack_plate() {
-  slots = [for (i = [0 : n_slots]) fin_slot(i)];
+  slots = [for (i = [0 : n_slots]) for (s = fin_slots(i)) s];
   av = concat(grow(slots, 1.5), grow(tenon_rects(), 1.5));
   xs = rack_hex_xs();
   difference() {
@@ -742,7 +749,7 @@ module rack_plate() {
         hex_2d(hex_border, xs, hex_border, rack_d - hex_border, av);
         mirror([1, 0, 0]) translate([-base_w, 0, 0]) hex_2d(hex_border, xs, hex_border, rack_d - hex_border, av);
       }
-    for (s = slots)                                           // durchgehende Schlitze fuer die Fin-Fuesse
+    for (s = slots)                                           // durchgehende quadratische Schlitze fuer die Fin-Fuesse
       translate([s[0], s[1], -1]) cube([s[2] - s[0], s[3] - s[1], plate_t + 2]);
   }
   plate_tenons(grip);
@@ -887,10 +894,10 @@ module psu_wall_cable() {
 
 // ======================================================================
 //  Fin in Drucklage: Blatt x = 0..fin_len, y = tab_h..tab_h+h, z = 0..fin_t;
-//  Fuss (Feder) x = fin_sh..fin_len - fin_sh, y = 0..tab_h, z = 0..tab_w -
-//  liegt ganz auf dem Druckbett. Im Rack steckt der Fuss im durchgehenden
-//  Schlitz der Rack-Platte (Schlitzlaenge fin_len - 2 * fin_sh + fit), die
-//  Blatt-Enden liegen je fin_sh auf der Platten-Oberseite auf.
+//  Fuesse (Feder): fin_tabs Quadrate x = fin_tab_x(k)..+fin_tab_l, y = 0..tab_h,
+//  z = 0..tab_w - liegen ganz auf dem Druckbett. Im Rack stecken die Quadrate in
+//  den quadratischen Durchgangsschlitzen der Rack-Platte (fin_tab_l + fit), die
+//  Blatt-Enden liegen je fin_sh auf der Platten-Oberseite auf, dazwischen die Stege.
 //  Rundungen: Die beiden oberen Ecken des Blattes (Seitenprofil) sind mit
 //  fin_r abgerundet, seine obere Kante und die Stirnkanten mit fin_er
 //  (volle Rundung = halbe Fin-Staerke). Die Unterkante bleibt scharf -
@@ -976,7 +983,8 @@ module fin(h, ring = true, shift = 0) {
         if (hex_cut && h - fin_foot - fin_cap > hex_c + 2 * hex_t)
           hex_2d(hex_border, fin_len - hex_border, fin_foot, h - fin_cap);
       }
-      translate([fin_sh, 0, 0]) cube([fin_len - 2 * fin_sh, tab_h, tab_w]);   // Fuss (steckt im Plattenschlitz)
+      for (k = [0 : fin_tabs - 1])                                             // quadratische Fuesse (stecken in den Plattenschlitzen)
+        translate([fin_tab_x(k), 0, 0]) cube([fin_tab_l, tab_h, tab_w]);
       if (with_holder) {
         // Sattel in der Blattebene: fuellt die Waben unter dem Ring und verbindet den Ring mit dem
         // Blatt (bis zur Ring-Mitte), laeuft ueber das Blattende hinaus (Nase unter dem Ring).
