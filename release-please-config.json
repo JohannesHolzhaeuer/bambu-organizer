@@ -4,7 +4,7 @@
   "include-component-in-tag": false,
   "packages": {
     ".": {
-      "package-name": "bambu-organizer",
+      "package-name": "smartphone-organizer",
       "changelog-path": "CHANGELOG.md"
     }
   }

@@ -50,8 +50,19 @@ jobs:
           Expand-Archive -Path $zip -DestinationPath $dir
           $exe = Get-ChildItem $dir -Recurse -Filter 'openscad.com' | Select-Object -First 1
           if (-not $exe) { throw 'openscad.com nicht gefunden' }
+          # Windows-Runner haben keine GPU/kein OpenGL-Framebuffer: Mesa (llvmpipe) daneben legen
+          $mesaUrl = 'https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z'
+          $mesaZip = Join-Path $env:RUNNER_TEMP 'mesa3d.7z'
+          Invoke-WebRequest -Uri $mesaUrl -OutFile $mesaZip
+          $mesaSha = 'c84f03ab5732298821e9d72c9d459f5301a1f1a98ce9a195f0e5fabfc8056d08'
+          if ((Get-FileHash $mesaZip -Algorithm SHA256).Hash.ToLower() -ne $mesaSha) { throw 'Mesa-Pruefsumme stimmt nicht' }
+          $mesaDir = Join-Path $env:RUNNER_TEMP 'mesa'
+          & 'C:\Program Files\7-Zip\7z.exe' x $mesaZip "-o$mesaDir" -y 'x64\opengl32.dll' 'x64\libgallium_wgl.dll' | Select-Object -Last 2
+          Copy-Item (Join-Path $mesaDir 'x64\opengl32.dll') $exe.DirectoryName -Force
+          Copy-Item (Join-Path $mesaDir 'x64\libgallium_wgl.dll') $exe.DirectoryName -Force
           & $exe.FullName --version
           "OPENSCAD=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          'GALLIUM_DRIVER=llvmpipe' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: STLs exportieren
         shell: pwsh
@@ -112,8 +123,8 @@ jobs:
         run: |
           $tag = '${{ inputs.tag || needs.release-please.outputs.tag_name }}'
           New-Item -ItemType Directory -Force -Path release | Out-Null
-          Compress-Archive -Path stl/*    -DestinationPath "release/bambu-organizer_${tag}_stl.zip"
-          Compress-Archive -Path plates/* -DestinationPath "release/bambu-organizer_${tag}_plates.zip"
-          Compress-Archive -Path img/*    -DestinationPath "release/bambu-organizer_${tag}_images.zip"
+          Compress-Archive -Path stl/*    -DestinationPath "release/smartphone-organizer_${tag}_stl.zip"
+          Compress-Archive -Path plates/* -DestinationPath "release/smartphone-organizer_${tag}_plates.zip"
+          Compress-Archive -Path img/*    -DestinationPath "release/smartphone-organizer_${tag}_images.zip"
           $files = @(Get-ChildItem release/*.zip | ForEach-Object { $_.FullName })
           gh release upload $tag @files --clobber

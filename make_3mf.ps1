@@ -21,7 +21,7 @@
   Aufruf (im Projektordner):   pwsh -File .\make_3mf.ps1
   Optional:                    pwsh -File .\make_3mf.ps1 -Open   (öffnet Bambu Studio direkt)
 
-  Zusaetzlich wird das Gesamtprojekt plates/bambu-organizer_v6.0.3mf erzeugt (alle
+  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.0.3mf erzeugt (alle
   Platten in einer Bambu-Studio-Projektdatei): in Bambu Studio oeffnen, Drucker,
   Filament und Prozess waehlen, alle Platten slicen und das Projekt speichern -
   die gespeicherte Datei ist das Druckprofil (3mf) fuer den MakerWorld-Upload.
@@ -40,7 +40,7 @@ param(
   [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Drucker-Profil (Bambu Studio Systemprofil),
   [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Prozess-Profil (P1S nutzt die X1C-Profile),
   [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament-Profil
-  [string]$Version       = '6.0',  # Version im Dateinamen des Gesamtprojekts (bambu-organizer_v<Version>.3mf)
+  [string]$Version       = '6.0',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
   [switch]$Open
 )
 $ErrorActionPreference = 'Stop'
@@ -355,7 +355,7 @@ foreach ($pl in $plates) {
 # ---------- Gesamtprojekt: alle Platten in einer Bambu-Studio-Projektdatei ----------
 # Zum Oeffnen in Bambu Studio (Drucker, Filament und Prozess waehlen, alle Platten slicen,
 # Projekt speichern): die gespeicherte Datei ist das Druckprofil fuer MakerWorld.
-$project = Join-Path $PlateDir ('bambu-organizer_v{0}.3mf' -f $Version)
+$project = Join-Path $PlateDir ('smartphone-organizer_v{0}.3mf' -f $Version)
 Write-3mf $project $plates | Out-Null
 Write-Host ("Projekt erzeugt: {0}  ({1} Platten)" -f $project, $plates.Count)
 
