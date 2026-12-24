@@ -1,9 +1,11 @@
 <#
   export_stl.ps1  –  exportiert alle Druckteile des Stecksystems (v6, parametrisch)
-  aus organizer.scad als STL in .\stl (jedes Teil in Drucklage, liegend) – 17 Druckteile,
+  aus organizer.scad als STL in .\stl (jedes Teil in Drucklage) – 20 Druckteile,
   davon die Bodenplatte (base_plate, 7 mm dick, unterste Platte, nur mit Taschen), die Platte
   (plate, Netzteil-Fach und obere Schubladen-Ebenen, nur mit Löchern) und die Rack-Platte
-  (rack_plate, mit Zapfen, zum Drucken gewendet).
+  (rack_plate, mit Zapfen, zum Drucken gewendet). Die drei Uhrenhalter (watch_galaxy,
+  watch_withings, watch_xplora) stehen zum Drucken aufrecht auf ihrem quadratischen Fuss
+  (Druckhöhe 73 mm).
 
   Aufruf (im Projektordner):   pwsh -File .\export_stl.ps1
   Einzelne Teile:              pwsh -File .\export_stl.ps1 -Parts fin,fin_rear
@@ -18,6 +20,7 @@ param(
   [string[]]$Parts  = @('base_plate', 'plate', 'rack_plate', 'wall_back', 'wall_side', 'wall_side_r',
                        'psu_wall_fb', 'psu_wall_side', 'psu_wall_cable',
                        'fin', 'fin_rear',
+                       'watch_galaxy', 'watch_withings', 'watch_xplora',
                         'drawer_front', 'drawer_bottom', 'drawer_side', 'drawer_side_r', 'drawer_back', 'roller'),
   [switch]$Solid
 )

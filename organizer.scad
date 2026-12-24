@@ -1,5 +1,5 @@
 /* =====================================================================
-   Multi-Device-Ladestation v6.0 - parametrisches Stecksystem
+   Multi-Device-Ladestation v6.1 - parametrisches Stecksystem
    =====================================================================
 
    Fuer Smartphones, Powerbanks und Tablets in Huellen. Die Geraete
@@ -10,9 +10,11 @@
    Customizer): Alle Stellparameter stehen in Customizer-Abschnitten
    (Blockkommentare der Form [Name]), die daraus berechneten Werte
    folgen dahinter. Die Standardwerte
-   erzeugen das Modell v6.0 (3 Smartphones 6", 2 Powerbanks,
-   1 Tablet 10"). Zum Drucken unter "Ausgabe" ein Teil waehlen und als
-   STL laden; "Zusammenbau" zeigt alles (nur Vorschau).
+   erzeugen das Modell v6.1 (3 Smartphones 6", 2 Powerbanks,
+   1 Tablet 10"); drei optionale Uhrenhalter mit Ladeadapter-Aufnahme
+   sind eigene Druckteile (watch_row = 0: nicht montiert). Zum Drucken
+   unter "Ausgabe" ein Teil waehlen und als STL laden; "Zusammenbau"
+   zeigt alles (nur Vorschau).
 
    Grundflaeche: base_w x base_d mm. Stapel von unten nach oben:
       Schubladen-Ebene = Bodenplatte + 3 Waende (vorn offen) + Schublade
@@ -105,13 +107,33 @@
     Fin hoch (fin_h_tab); dort wird der Halter nach hinten versetzt, weil
     die Rueckflaeche des Tablets hinter der Fin-Oberkante ansteigt.
 
+   Uhrenhalter (watch_galaxy / watch_withings / watch_xplora): Je ein
+   Halter fuer Galaxy Watch 7 BT (Ladeadapter Samsung EP-OR900), Withings
+   ScanWatch (runder Lade-Puck) und Xplora Kidzi (Magnet-Pogo-Ladekabel).
+   Jeder Halter hat EINEN quadratischen Fuss (10 x 10 x 3 mm, wie ein
+   Fin-Fuss) und steckt in einem der fuenf quadratischen Schlitze einer
+   Fin-Reihe; drei Halter stehen nebeneinander in den Schlitzen 0, 2 und 4
+   (Abstand 70 mm bei base_w = 210) statt des Fins. Oben traegt jeder
+   Halter eine runde Auflage (watch_plat_d = 50 mm) mit einer Tasche fuer
+   den Standard-Ladeadapter; der Adapter wird von oben eingesetzt und
+   bleibt im Halter, die Uhr wird flach daraufgelegt (Rueckseite auf dem
+   Adapter, Display oben). Die Adapter-Oberkante steht watch_proud mm ueber
+   der Auflage. Das Ladekabel tritt nach hinten (+y) durch einen offenen
+   Kabelschlitz aus und wird im Aussenring geklemmt. Die Halter sind
+   massiv (keine Waben) und werden aufrecht auf dem Fuss gedruckt:
+   Fuss 10 x 10 mm, 45-Grad-Auslauf auf 18 x 18 mm, Saeule, 45-Grad-Kegel
+   zur Auflage (Auflage watch_h = 70 mm ueber der Rack-Platte, damit sie
+   ueber die 40-mm-Fins der Nachbarreihen reicht) - keine Stuetzen.
+   Um die Halterreihe muessen zwei Faecher davor und zwei dahinter leer
+   bleiben (slot = "none"); Beispiel: n_slots = 8, watch_row = 9.
+
    Druck: Jedes Teil wird in seiner Drucklage ausgegeben (liegend,
    Unterseite auf z = 0), keine Stuetzen.
    ===================================================================== */
 
 /* [Ausgabe] */
 // Zu druckendes Teil. "Zusammenbau" zeigt alles (nur Vorschau); zum Drucken ein Teil wählen und als STL herunterladen.
-part = "assembly"; // [assembly:Zusammenbau (Vorschau), layout:Alle Teile nebeneinander (Vorschau), rack_only:Rack (Vorschau), psu_only:Netzteil-Kasten (Vorschau), drawer_level_only:Schubladen-Kasten (Vorschau), drawer_exploded:Schublade (Vorschau), base_plate:Bodenplatte (unterste Platte, nur mit Taschen), plate:Platte (Decke der Schubladen-Ebenen, Boden des Netzteil-Fachs), rack_plate:Rack-Platte (mit Zapfen), wall_back:Rückwand Schubladen-Kasten, wall_side:Seitenwand Schubladen-Kasten links, wall_side_r:Seitenwand Schubladen-Kasten rechts (Spiegelbild), psu_wall_fb:Netzteil-Wand vorn und hinten, psu_wall_side:Netzteil-Wand links, psu_wall_cable:Netzteil-Wand rechts mit Kabel-Löchern, fin:Fin Standard, fin_rear:Fin hinter Tablet-Fach (hoch), drawer_front:Blende der Schublade, drawer_bottom:Boden der Schublade, drawer_side:Seitenwand der Schublade links, drawer_side_r:Seitenwand der Schublade rechts (Spiegelbild), drawer_back:Rückwand der Schublade, roller:Rolle]
+part = "assembly"; // [assembly:Zusammenbau (Vorschau), layout:Alle Teile nebeneinander (Vorschau), rack_only:Rack (Vorschau), psu_only:Netzteil-Kasten (Vorschau), drawer_level_only:Schubladen-Kasten (Vorschau), drawer_exploded:Schublade (Vorschau), base_plate:Bodenplatte (unterste Platte, nur mit Taschen), plate:Platte (Decke der Schubladen-Ebenen, Boden des Netzteil-Fachs), rack_plate:Rack-Platte (mit Zapfen), wall_back:Rückwand Schubladen-Kasten, wall_side:Seitenwand Schubladen-Kasten links, wall_side_r:Seitenwand Schubladen-Kasten rechts (Spiegelbild), psu_wall_fb:Netzteil-Wand vorn und hinten, psu_wall_side:Netzteil-Wand links, psu_wall_cable:Netzteil-Wand rechts mit Kabel-Löchern, fin:Fin Standard, fin_rear:Fin hinter Tablet-Fach (hoch), watch_galaxy:Uhrenhalter Galaxy Watch 7 (Ladeadapter EP-OR900), watch_withings:Uhrenhalter Withings ScanWatch (Lade-Puck), watch_xplora:Uhrenhalter Xplora Kidzi (Magnet-Ladekabel), drawer_front:Blende der Schublade, drawer_bottom:Boden der Schublade, drawer_side:Seitenwand der Schublade links, drawer_side_r:Seitenwand der Schublade rechts (Spiegelbild), drawer_back:Rückwand der Schublade, roller:Rolle]
 // Geräte im Zusammenbau anzeigen
 show_devices = true;
 
@@ -166,6 +188,16 @@ hex_plate = true;
 with_holder = true;
 // Innendurchmesser der Kabelhalter in mm (passend zum Kabel, z. B. 4,6 für nylonummantelte USB-Kabel)
 holder_d = 4.6; // [3:0.2:8]
+
+/* [Uhrenhalter] */
+// Höhe der Uhrenauflage über der Rack-Platte in mm (Fins sind 40 bzw. 80 mm hoch; die Auflage muss über die 40-mm-Fins der Nachbarreihen reichen)
+watch_h = 70; // [70:5:90]
+// Luft in der Ladeadapter-Aufnahme in mm (0.4 = 0.2 je Seite)
+watch_fit = 0.4; // [0.2:0.1:1]
+// Durchmesser der Ladekabel in mm (Klemmung im Kabelschlitz; 3.5 für USB-Kabel)
+watch_cable = 3.5; // [2.5:0.05:5]
+// Fin-Reihe, in der die drei Uhrenhalter statt eines Fins sitzen (1 = vorn ... n_slots+1 = hinten; 0 = nicht montiert). Ringsum zwei Fächer leer lassen (slot = "none"); Beispiel: n_slots = 8, watch_row = 9 (Fächer 1-6 wie Standard, 7-8 leer).
+watch_row = 0; // [0:1:9]
 
 /* [Box] */
 // Breite der Box in mm (höchstens 250: die Bodenplatte muss auf das 256-mm-Druckbett des P1S/X1C passen)
@@ -231,6 +263,11 @@ skin_t   = wall_style == "honeycomb_skin" ? hex_skin : 0;   // Waben-Haut (0 = d
 
 slot_types = [slot_1, slot_2, slot_3, slot_4, slot_5, slot_6, slot_7, slot_8];
 slot_dev   = [for (i = [0 : n_slots - 1]) slot_types[i]];                     // Geraet je Fach
+// true, wenn Fach k (0-basiert) leer oder ausserhalb der Box liegt (fuer den Platz der Uhrenhalter)
+function slot_is_free(k) = k < 0 || k >= n_slots || slot_dev[k] == "none";
+// Uhrenhalter-Reihe r (1-basiert, Fin i = r - 1): zwei Fächer davor (i - 2, i - 1) und zwei dahinter (i, i + 1)
+// müssen leer sein, damit die runde Auflage nirgends an Fins oder Geräte stößt (Fach j 0-basiert: j = r-3 .. r).
+function watch_slots_free(r) = len([for (j = [max(0, r - 3) : min(n_slots - 1, r)]) if (!slot_is_free(j)) 1]) == 0;
 slots      = [for (d = slot_dev) d == "tablet" ? slot_tab : slot_ph];          // Fachbreiten von vorn nach hinten
 
 // ----------------------------- Grundmasse -----------------------------
@@ -320,7 +357,9 @@ cable_y1    = base_d - rim_w - wall - fit;     // und hinten
 
 // y-Vorderkante des i-ten Fins (vorn = 0)
 function fy(i) = i <= 0 ? 0 : fy(i - 1) + fin_t + slots[i - 1];
-rack_d = rim_w + fy(n_slots) + fin_t;   // Rand + Fachbreiten + (n_slots + 1) Fins: 148,3
+// Rack-Tiefe: Rand + Fachbreiten + (n_slots + 1) Fins + tab_w, denn der quadratische Fuss des
+// hintersten Fins (und der Uhrenhalter) reicht tab_w mm (10) hinter die Blatt-Vorderkante.
+rack_d = rim_w + fy(n_slots) + max(fin_t, tab_w);   // 155,4 (Blatt-Rueckkante bei 148,3)
 
 // ---------------------- Rollen, Schienen, Auszugssperre (v4.4) ----------------------
 // Mit Rollen (with_rollers) steht die Schublade auf vier Rollen: jede
@@ -402,6 +441,145 @@ function fin_holder_shift(i) =
 function fin_holder_shift_std() = max([for (d = [phone, pbank]) fin_holder_shift_dev(d, slot_ph, fin_h)]);   // Standard-Fin: kein Tablet-Fach davor
 function fin_holder_shift_tab() = fin_holder_shift_dev(tablet, slot_tab, fin_h_tab);                           // Fin hinter einem Tablet-Fach
 
+// ------------------------------ Uhrenhalter (v6.1) ------------------------------
+// Drei Uhrenhalter mit je EINEM quadratischen Fuss (10 x 10 x 3 mm, wie ein Fin-Fuss).
+// Sie stecken in drei der fuenf quadratischen Schlitze EINER Fin-Reihe (statt des Fins),
+// nebeneinander in den Schlitzen 0, 2 und 4 (Abstand 70 mm bei base_w = 210).
+// Oben traegt jeder Halter eine runde Auflage (watch_plat_d) mit einer Tasche fuer den
+// Standard-Ladeadapter der Uhr. Der Adapter wird von oben eingesetzt und bleibt im Halter;
+// die Uhr wird flach daraufgelegt (Rueckseite auf dem Adapter, Display oben). Die Tasche
+// ist etwas flacher als der Adapter (Tiefe = Adapterhoehe - watch_proud), damit seine
+// Oberkante um watch_proud ueber der Auflage steht (die Uhr liegt auf dem Adapter, nicht
+// auf der Auflage). Das Ladekabel tritt nach
+// hinten (+y) durch einen offenen Kabelschlitz aus; im Aussenring ist der Schlitz auf
+// watch_cable - 0.1 mm verengt (Kabel von oben eindruecken, klemmt den Adapter fest).
+// Form der Halter: Fuss 10 x 10, 45-Grad-Auslauf auf 18 x 18, Saeule, 45-Grad-Kegel zur
+// Auflage, alles massiv und aufrecht ohne Stuetzen druckbar.
+watch_plat_d  = 50;             // Durchmesser der runden Uhrenauflage (Ø 35 Withings-Puck + 7.5 mm Rand)
+watch_plat_r  = watch_plat_d / 2;
+watch_col_w   = 18;             // quadratische Saeule (Drucklage x/y)
+watch_flare_h = (watch_col_w - tab_w) / 2;   // 45-Grad-Auslauf vom 10er-Fuss auf die 18er-Saeule: 4
+watch_proud   = 0.4;            // so weit steht der Ladeadapter ueber die Auflage (Uhr liegt auf dem Adapter)
+watch_deck    = 2.5;            // Material unter der Adaptertasche (Taschenboden)
+watch_edge_r  = 1.5;            // Rundung der oberen Aussenkante der Auflage (nur mit round_edges)
+watch_chan_w  = watch_cable + 2.0;           // breiter Kabelschlitz ab Adaptertasche
+watch_neck_w  = watch_cable - 0.1;           // Klemmung im Aussenring (Kabel schnappt von oben hinein)
+watch_neck_y0 = watch_plat_r - 7;            // Beginn der Klemmung (Abstand von der Mitte)
+watch_neck_y1 = watch_plat_r - 4;            // Ende der Klemmung, danach Auslauf zur Kante
+watch_slots   = [0, 2, 4];      // Schlitze der Fin-Reihe: 1., 3. und 5. Quadrat (Abstand 70 mm bei base_w = 210)
+
+// Standard-Ladeadapter: [Form (0 = rund, 1 = abgerundetes Rechteck), Breite x, Tiefe y, Hoehe, Eckradius]
+// 1 = Galaxy Watch 7 BT: Samsung EP-OR900, 29.3 x 29.3 x 6.8 mm (Uhr 44.4 x 44.4 x 9.7 bzw. 40.4 x 40.4 x 9.7 mm)
+// 2 = Withings ScanWatch: runder Lade-Puck Ø 35 x 9.5 mm (Uhr Ø 42 x 13.7 bzw. Ø 38.4 x 13.2 mm)
+// 3 = Xplora Kidzi: Magnet-Pogo-Stecker, ca. 10 x 20 x 4.5 mm, Kabel +y (Uhr 48 x 41 x 14 mm).
+//     Die Stecker-Maße sind nicht oeffentlich; die Tasche ist grosszuegig (10.4 x 20.4 mm) und
+//     das Kabel wird im Schlitz geklemmt. Groessere Stecker: Werte in watch_adapter anpassen.
+function watch_adapter(i) =
+  i == 1 ? [1, 29.3, 29.3, 6.8, 7.0] :
+  i == 2 ? [0, 35.0, 35.0, 9.5, 17.5] :
+  i == 3 ? [1, 10.0, 20.0, 4.5, 3.5] :
+           [0, 0, 0, 0, 0];
+function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
+function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
+function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;            // Tiefe der Adaptertasche ab Auflage-Oberseite (Adapter steht watch_proud ueber)
+function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // Dicke der Auflage (mit Taschenboden)
+function watch_top_z()         = tab_h + watch_h;                              // Auflage-Oberseite in Teil-Koordinaten (Fuss-Unterkante = 0)
+function watch_under_z(i)      = watch_top_z() - watch_plat_t(i);
+function watch_floor_z(i)      = watch_top_z() - watch_depth(i);               // Taschenboden (Adapter steht darauf)
+function watch_cone_base_z(i)  = watch_under_z(i) - (watch_plat_r - watch_col_w / 2);   // Beginn des 45-Grad-Kegels
+// Fuss-Mitten in Einbaulage: x = Mittellinie des k-ten Quadrats der Fin-Reihe, y = Mitte der Fin-Reihe i
+function watch_x(k) = fin_x0 + fin_tab_x(k) + fin_tab_l / 2;
+function watch_y(i) = fyr(i) + tab_w / 2;
+// Uhrgehaeuse (nur fuer Vorschau/Tests): [Breite x, Tiefe y, Dicke]
+function watch_case_dims(i) =
+  i == 1 ? [44.4, 44.4, 9.7] :
+  i == 2 ? [42.0, 42.0, 13.7] :
+  i == 3 ? [41.0, 48.0, 14.0] :
+           [0, 0, 0];
+
+// 2D-Umriss eines Adapters/einer Tasche (Mitte im Ursprung): rund oder abgerundetes Rechteck
+module watch_shape_2d(w, d, r, round_shape) {
+  if (round_shape) circle(d = w, $fn = 48);
+  else translate([-w / 2, -d / 2]) polygon(rrect(w, d, r, 0, 8));
+}
+module watch_pocket_cut(i) {
+  a  = watch_adapter(i);
+  z0 = watch_floor_z(i);
+  translate([0, 0, z0])
+    linear_extrude(watch_top_z() + 1 - z0)
+      watch_shape_2d(watch_pocket_w(i), watch_pocket_d(i), a[4], a[0] == 0);
+}
+// Offener Kabelschlitz nach +y: breiter Kanal von der Tasche bis zur Klemmung, schmale Klemmung
+// (watch_neck_w), danach wieder breit bis zur Aussenkante. Geschnitten bis zum Taschenboden.
+module watch_chan_cut(i) {
+  z0 = watch_floor_z(i);
+  h  = watch_depth(i) + 1;
+  translate([-watch_chan_w / 2, 0, z0]) cube([watch_chan_w, watch_neck_y0 + 0.01, h]);
+  translate([-watch_neck_w / 2, watch_neck_y0, z0]) cube([watch_neck_w, watch_neck_y1 - watch_neck_y0, h]);
+  translate([-watch_chan_w / 2, watch_neck_y1, z0]) cube([watch_chan_w, watch_plat_r + 1 - watch_neck_y1, h]);
+}
+// Profil der runden Auflage (rotate_extrude): unten flach, obere Aussenkante gerundet
+function watch_profile(R, z0, z1, er, n = 6) =
+  let (m = er > 0.01 ? n : 0)
+  concat([[0, z0], [R, z0]],
+         m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
+         [[0, z1]]);
+module watch_disc(i) {
+  er = round_edges ? min(watch_edge_r, watch_plat_t(i) / 2) : 0;
+  rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, watch_under_z(i), watch_top_z(), er));
+}
+// Fuss, Auslauf, Saeule und Kegel (alle 45 Grad, ohne Stuetzen druckbar)
+module watch_post(i) {
+  zb  = tab_h;
+  zfl = zb + watch_flare_h;
+  zc  = watch_cone_base_z(i);
+  translate([-tab_w / 2, -tab_w / 2, 0]) cube([tab_w, tab_w, zb + 0.02]);              // Fuss 10 x 10 x 3
+  hull() {                                                                              // 45-Grad-Auslauf 10 -> 18
+    translate([0, 0, zb]) linear_extrude(0.02) square(tab_w, center = true);
+    translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
+  }
+  translate([-watch_col_w / 2, -watch_col_w / 2, zfl - 0.02])
+    cube([watch_col_w, watch_col_w, zc - zfl + 0.04]);                                  // Saeule 18 x 18
+  hull() {                                                                              // 45-Grad-Kegel zur Auflage
+    translate([0, 0, zc - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
+    translate([0, 0, watch_under_z(i)]) linear_extrude(0.02) circle(d = watch_plat_d, $fn = 64);
+  }
+}
+// Uhrenhalter i in Drucklage = Einbaulage (Fuss-Unterkante z = 0, Auflage oben, Kabelschlitz nach +y)
+module watch(i) {
+  difference() {
+    union() { watch_post(i); watch_disc(i); }
+    watch_pocket_cut(i);
+    watch_chan_cut(i);
+  }
+}
+// Ladeadapter und Uhr (nur Vorschau/Tests, in Halter-Koordinaten): Adapter steht auf dem Taschenboden,
+// Uhr liegt flach auf dem Adapter (Rueckseite bei watch_top_z + watch_proud, Display oben).
+module watch_adapter_demo(i) {
+  a = watch_adapter(i);
+  translate([0, 0, watch_floor_z(i)])
+    linear_extrude(a[3]) watch_shape_2d(a[1], a[2], a[4], a[0] == 0);
+}
+module watch_case_demo(i) {
+  d = watch_case_dims(i);
+  translate([0, 0, watch_top_z() + watch_proud])
+    if (i == 2) cylinder(d = d[0], h = d[2], $fn = 48);
+    else linear_extrude(d[2]) translate([-d[0] / 2, -d[1] / 2]) polygon(rrect(d[0], d[1], i == 1 ? 9 : 8, 0, 8));
+}
+// Drei Uhrenhalter in Fin-Reihe i (0..n_slots), Reihenfolge von links: Galaxy, Withings, Xplora
+module watch_row_at(z, i) {
+  for (m = [0 : len(watch_slots) - 1])
+    translate([watch_x(watch_slots[m]), watch_y(i), z]) watch(m + 1);
+}
+// Vorschau: Adapter und Uhren in einer montierten Fin-Reihe (nur bei show_devices)
+module watch_demo_row(z, i) {
+  for (m = [0 : len(watch_slots) - 1])
+    translate([watch_x(watch_slots[m]), watch_y(i), z]) {
+      color("#30343a") watch_adapter_demo(m + 1);
+      color("#3d4450") watch_case_demo(m + 1);
+    }
+}
+
 // ------------------------------ Schublade ------------------------------
 dwt      = 3;                    // Wandstaerke der Schublade
 dt       = 3;                    // Bodenstaerke der Schublade
@@ -443,6 +621,16 @@ assert(len(cable_slots_list) == 0 ||
 assert(body_h >= 20, "Schubladen-Ebene zu niedrig (drawer_h erhoehen)");
 assert(fin_tabs >= 2 && fin_tab_gap >= 2, "Box zu schmal fuer die Fin-Fuesse (base_w erhoehen)");
 assert(holder_d >= 3 && holder_d <= 8, "holder_d muss zwischen 3 und 8 liegen");
+assert(watch_row >= 0 && watch_row <= n_slots + 1, "watch_row muss zwischen 0 und n_slots + 1 liegen");
+assert(watch_row == 0 || watch_slots_free(watch_row),
+       "Die Fin-Reihe mit den Uhrenhaltern braucht Platz: zwei Fächer davor und zwei dahinter leer (slot = none; z.B. n_slots = 8, watch_row = 9)");
+assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_plat_d + 2,
+       "Drei Uhrenhalter nebeneinander brauchen mehr Platz zwischen den Fin-Schlitzen (base_w erhoehen)");
+assert(watch_h >= 70 && watch_h <= 90,
+       "watch_h muss zwischen 70 und 90 mm liegen (die Uhrenauflage muss ueber die 40-mm-Fins der Nachbarreihen reichen)");
+assert(tab_h + watch_h - watch_plat_t(2) - (watch_plat_r - watch_col_w / 2) >= tab_h + watch_flare_h + 0.5,
+       "watch_h zu klein fuer die Uhrenauflage");
+assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable muss zwischen 2.5 und 5 mm liegen");
 
 // Summe der Langloch-Breiten 0..k (k = -1 -> 0)
 function cable_len(k, i = 0, s = 0) = (i > k || i >= len(cable_slots_list)) ? s : cable_len(k, i + 1, s + cable_slots_list[i][0]);
@@ -1232,9 +1420,13 @@ module rack(z) {
   color("#c3cad1") translate([0, 0, lift]) rack_fins(z);                     // Fuesse stecken in den Schlitzen, Blaetter stehen auf der Platte
 }
 // Alle Fins stehen gleich: Drucklage x = 0 (Halter-Ende) liegt in Einbaulage rechts, der Halter auf der Rueckseite.
+// Ist watch_row gesetzt (1..n_slots+1), wird der Fin dieser Reihe weggelassen und durch die drei
+// Uhrenhalter in den Schlitzen 0, 2 und 4 ersetzt.
 module rack_fins(z) {
   for (i = [0 : n_slots])
-    translate([base_w - fin_x0, fyr(i), z]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
+    if (watch_row <= 0 || i != watch_row - 1)
+      translate([base_w - fin_x0, fyr(i), z]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
+  if (watch_row > 0) watch_row_at(z, watch_row - 1);
 }
 
 // Schublade im Zusammenbau (Blende liegt 4 mm vor dem Kasten)
@@ -1358,6 +1550,10 @@ module layout() {
       for (i = [0 : 3])                                                     // Rollen
         translate([xc + dside_len + g + 12 + i * 18, yd3 + dside_ph + g + 10, 0]) roller_p();
   }
+  color("#c3cad1")                                                         // Uhrenhalter (rechts neben der Schublade)
+    for (m = [0 : len(watch_slots) - 1])
+      translate([xc + body_w + g + watch_plat_r,
+                 base_d + g + watch_plat_r + m * (watch_plat_d + g), 0]) watch(m + 1);
 }
 
 module assembly() {
@@ -1374,7 +1570,10 @@ module assembly() {
     psu_level(zp);
     zr = zp + psu_h + gap;
     rack(zr);
-    if (show_devices) devices(zr + plate_t);
+    if (show_devices) {
+      devices(zr + plate_t);
+      if (watch_row > 0) watch_demo_row(zr + (explode ? 25 : 0), watch_row - 1);
+    }
   }
 }
 
@@ -1390,7 +1589,9 @@ echo(str("Stueckliste: Bodenplatte x1, Platte x", drawer_levels, ", Rack-Platte 
          ", Seitenwand Schubladen-Kasten links x", drawer_levels, ", Seitenwand Schubladen-Kasten rechts (Spiegelbild) x", drawer_levels, ", Netzteil-Wand vorn/hinten x2, Netzteil-Wand links x1, Netzteil-Wand rechts x1,",
          " Fin Standard x", n_std_fins, ", Fin hinter Tablet-Fach x", n_tab_fins, ", Blende x", drawer_levels, ", Boden Schublade x", drawer_levels,
          ", Seitenwand Schublade links x", drawer_levels, ", Seitenwand Schublade rechts (Spiegelbild) x", drawer_levels, ", Rueckwand Schublade x", drawer_levels, ", Rolle x", with_rollers ? 4 * drawer_levels : 0));
-if (rack_d > base_d + 5)
+echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein quadratischer Fuss 10 x 10 x 3 mm",
+         watch_row > 0 ? str("; montiert in Fin-Reihe ", watch_row, " (Schlitze 1, 3, 5 statt Fin)") : " (watch_row = 0: nicht montiert)"));
+if (rack_d > base_d + tab_w + 1)
   echo(str("Hinweis: Das Rack ist mit ", rack_d, " mm tiefer als die Box (", base_d, " mm) - base_d erhoehen, sonst ragt die Rack-Platte hinten ueber die Box."));
 
 module output() {
@@ -1405,6 +1606,9 @@ module output() {
   else if (part == "psu_wall_cable") color("#c3cad1") psu_wall_cable_p();
   else if (part == "fin")          color("#c3cad1") fin_p();
   else if (part == "fin_rear")     color("#c3cad1") fin_rear_p();
+  else if (part == "watch_galaxy") color("#c3cad1") watch(1);
+  else if (part == "watch_withings") color("#c3cad1") watch(2);
+  else if (part == "watch_xplora") color("#c3cad1") watch(3);
   else if (part == "drawer_front") color("#b9c0c7") drawer_front_p();
   else if (part == "drawer_bottom") color("#b9c0c7") drawer_bottom_p();
   else if (part == "drawer_side")  color("#b9c0c7") drawer_side_p();

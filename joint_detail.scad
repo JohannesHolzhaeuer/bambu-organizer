@@ -11,6 +11,8 @@
 //   which = "stop"        : Auszugssperre - Fanglasche am Boden vor dem Anschlagblock der Kastenwand
 //   which = "holder"      : Kabelhalter oben auf den Fin-Oberkanten (Oeffnung nach oben) mit Demokabeln, Uebersicht von rechts
 //   which = "holder_close": Kabelhalter zweier Fins mit Demokabeln (Nahaufnahme)
+//   which = "watches"     : die drei Uhrenhalter nebeneinander (Schlitze 0, 2, 4) mit Ladeadaptern und Uhren
+//   which = "watch_rack"  : die drei Uhrenhalter in der hintersten Fin-Reihe der Rack-Platte, mit Adaptern und Uhren
 // Hinweis: Die Schnittbilder (intersection mit einem duennen Schnittwuerfel je Teil) werden im
 // Vorschau-Modus gerendert (ohne --render): nur dort faerbt OpenSCAD jedes Teil in seiner Farbe,
 // auch innerhalb von Schnitten (im Render-Modus geht die Farbe verloren).
@@ -263,6 +265,25 @@ else if (which == "section_drawer") {
     lbl("Ende der Seitenwand in der Ausklinkung der Rueckwand", 124, 114, 2.4, "right");
     leader(124, 112.6, 125.5, 90);
   }
+}
+// Uhrenhalter: drei Halter nebeneinander (Schlitze 0, 2, 4) mit Ladeadaptern und Uhren (Vorschau)
+else if (which == "watches") {
+  for (m = [0 : len(watch_slots) - 1])
+    translate([watch_x(watch_slots[m]), 0, 0]) {
+      color("#c3cad1") watch(m + 1);
+      color("#30343a") watch_adapter_demo(m + 1);
+      color("#3d4450") watch_case_demo(m + 1);
+    }
+}
+// Uhrenhalter in der hintersten Fin-Reihe der Rack-Platte (Vorschau)
+else if (which == "watch_rack") {
+  color("#d3d9de") translate([0, 0, rack_z()]) rack_plate();
+  color("#c3cad1") watch_row_at(rack_z(), n_slots);
+  for (m = [0 : len(watch_slots) - 1])
+    translate([watch_x(watch_slots[m]), watch_y(n_slots), rack_z()]) {
+      color("#30343a") watch_adapter_demo(m + 1);
+      color("#3d4450") watch_case_demo(m + 1);
+    }
 }
 // Stapelreihenfolge: 1 Bodenplatte, 2 Kastenwaende, 3 Platte, 4 Netzteilwaende, 5 Rack-Platte
 else if (which == "stack") {

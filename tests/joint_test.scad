@@ -33,6 +33,12 @@
 //   holder_pad     Ring-Koerper im Blatt/Sattel verankert (erwartet > 0, sonst haengt der Halter frei)
 //   cable_wall     Kabel-Langloecher: ein Pruefklotz in der Groesse jedes Loches gegen die Netzteil-Kabel-Wand
 //                  (leer = die Loecher gehen durch; die Wand hat keine Zellen im Lochbereich)
+//   watch_fit      Ladeadapter (Galaxy EP-OR900, Withings-Puck, Xplora-Pogo) 0,05 mm angehoben in den Uhrenhaltern (leer)
+//   watch_cases    Uhrgehaeuse auf den Adaptern gegen die Uhrenhalter (leer)
+//   watch_rack     drei Uhrenhalter in einer Fin-Reihe gegen die Rack-Platte (leer)
+//   watch_foot     Fuesse der drei Uhrenhalter in der Plattendicke der Rack-Platte (erwartet ca. 0,9 cm^3)
+//   watch_fins     die drei Uhrenhalter gegen alle uebrigen Fins (auch den hohen hinter einem Tablet-Fach; leer)
+//   watch_side_by_side  drei Uhrenhalter nebeneinander in den Schlitzen 0, 2, 4: keine Ueberlappung (leer)
 // organizer.scad per include laden: alle Variablen und Module sind verfuegbar, und -D ueberschreibt auch
 // Modellparameter (Variantentests, z. B. -D drawer_h=140 -D n_slots=4). no_output unterdrueckt die Ausgabe.
 no_output = 1;
@@ -108,4 +114,29 @@ else if (which == "holder_cable") union() {
 else if (which == "holder_pad") intersection() { fin(fin_h, ring = false); fin_ring_body(fin_h); }
 // Geraete (inkl. Huelle, angelehnt) gegen die Fins inkl. Kabelhalter (leer)
 else if (which == "devices") intersection() { devices(plate_top(rack_z())); rack_fins(rack_z()); }
+// Uhrenhalter: Adapter und Uhrengehaeuse sitzen in/auf dem Halter, Fuesse in der Platte, drei Halter nebeneinander
+else if (which == "watch_fit") union() {
+  for (i = [1 : 3]) intersection() { watch(i); translate([0, 0, 0.05]) watch_adapter_demo(i); }
+}
+else if (which == "watch_cases") union() {
+  for (i = [1 : 3]) intersection() { watch(i); watch_case_demo(i); }
+}
+else if (which == "watch_rack") intersection() { watch_row_at(rack_z(), n_slots); rack_at(rack_z()); }
+// Uhrenhalter der eingestellten Reihe (bzw. hinten, wenn watch_row = 0) gegen alle uebrigen Fins
+else if (which == "watch_fins") {
+  r = watch_row > 0 ? watch_row - 1 : n_slots;
+  intersection() {
+    watch_row_at(rack_z(), r);
+    for (i = [0 : n_slots]) if (i != r)
+      translate([base_w - fin_x0, fyr(i), rack_z()]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
+  }
+}
+else if (which == "watch_foot") intersection() {
+  watch_row_at(rack_z(), n_slots);
+  translate([-1, -1, rack_z()]) cube([base_w + 2, rack_d + 2, plate_t]);
+}
+else if (which == "watch_side_by_side") union() {
+  intersection() { translate([watch_x(watch_slots[0]), watch_y(n_slots), 0]) watch(1); translate([watch_x(watch_slots[1]), watch_y(n_slots), 0]) watch(2); }
+  intersection() { translate([watch_x(watch_slots[1]), watch_y(n_slots), 0]) watch(2); translate([watch_x(watch_slots[2]), watch_y(n_slots), 0]) watch(3); }
+}
 else echo(str("unbekannter Test: ", which));

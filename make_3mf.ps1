@@ -17,11 +17,12 @@
     plate_8.3mf    Rack-Platte (mit Zapfen an der Unterseite, zum Drucken gewendet)
     plate_9.3mf    4 Fins
     plate_10.3mf   3 Fins (davon der hohe Tablet-Fin)
+    plate_11.3mf   3 Uhrenhalter (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), aufrecht
 
   Aufruf (im Projektordner):   pwsh -File .\make_3mf.ps1
   Optional:                    pwsh -File .\make_3mf.ps1 -Open   (öffnet Bambu Studio direkt)
 
-  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.0.3mf erzeugt (alle
+  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.1.3mf erzeugt (alle
   Platten in einer Bambu-Studio-Projektdatei): in Bambu Studio oeffnen, Drucker,
   Filament und Prozess waehlen, alle Platten slicen und das Projekt speichern -
   die gespeicherte Datei ist das Druckprofil (3mf) fuer den MakerWorld-Upload.
@@ -40,7 +41,7 @@ param(
   [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Drucker-Profil (Bambu Studio Systemprofil),
   [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Prozess-Profil (P1S nutzt die X1C-Profile),
   [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament-Profil
-  [string]$Version       = '6.0',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
+  [string]$Version       = '6.1',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
   [switch]$Open
 )
 $ErrorActionPreference = 'Stop'
@@ -90,6 +91,10 @@ $plates.Add(@{ name = 'Platte: Rack - Fins (Teil 1)'; items = @(
 $plates.Add(@{ name = 'Platte: Rack - Fins (Teil 2)'; items = @(
     @{ stl = 'fin'; label = 'Fin 5' }, @{ stl = 'fin'; label = 'Fin 6' },
     @{ stl = 'fin_rear'; label = 'Fin 7 (Tablet, hoch)' } ) })
+$plates.Add(@{ name = 'Platte: Rack - Uhrenhalter'; items = @(
+    @{ stl = 'watch_galaxy'; label = 'Uhrenhalter Galaxy Watch 7' },
+    @{ stl = 'watch_withings'; label = 'Uhrenhalter Withings ScanWatch' },
+    @{ stl = 'watch_xplora'; label = 'Uhrenhalter Xplora Kidzi' } ) })
 
 # ---------- ASCII-STL einlesen, Vertices zusammenfassen ----------
 function Read-Stl([string]$path) {

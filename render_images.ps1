@@ -75,6 +75,11 @@ Shot 'v6_holder'        @('--imgsize=1200,900', '--viewall', '--autocenter', '--
                          '-D', 'which="holder"') $Detail
 Shot 'v6_holder_detail' @('--imgsize=1200,900', '--projection=perspective', '--camera=186,121,189,62,0,50,120',
                          '-D', 'which="holder_close"') $Detail
+# Uhrenhalter: drei Halter nebeneinander mit Ladeadaptern und Uhren, auf der Rack-Platte
+Shot 'v6_watches'     @('--imgsize=1400,900', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,60,0,35,0',
+                         '-D', 'which="watches"') $Detail
+Shot 'v6_watch_rack'  @('--imgsize=1600,1100', '--viewall', '--autocenter', '--projection=perspective', '--camera=0,0,0,62,0,40,0',
+                         '-D', 'which="watch_rack"') $Detail
 
 # Schnittbilder (Vorschau-Modus = Farben; Ortho-Kamera von +x = von innen, Blick auf die linke Wand,
 # vorn ist links) und Stapelreihenfolge

@@ -69,7 +69,7 @@ jobs:
         run: |
           & ./export_stl.ps1 -OpenScad $env:OPENSCAD
           $n = @(Get-ChildItem ./stl/*.stl).Count
-          if ($n -ne 17) { throw "Erwartet 17 STL-Dateien, gefunden: $n" }
+          if ($n -ne 20) { throw "Erwartet 20 STL-Dateien, gefunden: $n" }
 
       - name: STL-Netze pruefen
         shell: pwsh
@@ -96,7 +96,7 @@ jobs:
           $mm = (($ver -split '\.')[0..1] -join '.')
           & ./make_3mf.ps1 -Version $mm
           $n = @(Get-ChildItem ./plates/*.3mf).Count
-          if ($n -ne 11) { throw "Erwartet 11 3MF-Dateien, gefunden: $n" }
+          if ($n -ne 12) { throw "Erwartet 12 3MF-Dateien, gefunden: $n" }
 
       - name: 3MF-Platten pruefen
         shell: pwsh
@@ -114,7 +114,7 @@ jobs:
         run: |
           & ./render_images.ps1 -OpenScad $env:OPENSCAD
           $n = @(Get-ChildItem ./img/v6_*.png).Count
-          if ($n -lt 26) { throw "Zu wenige Bilder gerendert: $n" }
+          if ($n -lt 30) { throw "Zu wenige Bilder gerendert: $n" }
 
       - name: Release-Anhaenge packen und hochladen
         shell: pwsh

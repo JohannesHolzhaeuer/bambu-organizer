@@ -24,7 +24,8 @@ param(
   [string]$OpenScad = 'openscad',
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','fins','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
-                        'devices','holder_cable','holder_pad','cable_wall'),
+                        'devices','holder_cable','holder_pad','cable_wall',
+                        'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side'),
   # Variante: zusaetzliche -D-Setzungen (durch Komma getrennt), z. B. 'n_slots=4,slot_4="tablet",n_usb=4'
   [string]$Variant = '',
   [string]$Tag = ''
