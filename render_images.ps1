@@ -22,8 +22,8 @@ $top   = @('--imgsize=1600,1400', '--viewall', '--autocenter', '--projection=o',
 # Front- und Seitenansicht mit der Vektorform (Auge, Zentrum) ohne --viewall:
 # Mit --viewall lieferte OpenSCAD 2021.01 fuer diese Blickrichtungen leere Bilder.
 # Der Abstand Auge-Zentrum (567 mm) bestimmt in der Orthoprojektion den Bildausschnitt.
-$side  = @('--imgsize=1600,1000', '--projection=o', '--camera=672,67,113,105,67,113')
-$front = @('--imgsize=1600,1000', '--projection=o', '--camera=105,-500,113,105,67,113')
+$side  = @('--imgsize=1600,1000', '--projection=o', '--camera=805,67,123,105,67,123')
+$front = @('--imgsize=1600,1000', '--projection=o', '--camera=105,-633,123,105,67,123')
 $cut   = @('--imgsize=1600,1200', '--viewall', '--autocenter', '--projection=o', '--camera=0,0,0,70,0,20,0', '-D', 'cut_y=70')
 # Schnittbilder (Ortho, Blick von +x = von innen auf die linke Wand, vorn ist links):
 # Bildhoehe in mm = 0,39782 x Abstand Auge-Zentrum (Kamera als Vektor Auge, Zentrum)
@@ -91,6 +91,6 @@ Shot 'v6_section_base'   ($secS + @('--camera=106,8,5.5,5.5,8,5.5', '-D', 'which
 Shot 'v6_section_back'   @('--imgsize=2360,720', '--projection=o', '--camera=78,149,5,14,149,5',
                             '-D', 'which="section_back"') $Detail
 Shot 'v6_section_plate'  ($secS + @('--camera=106,8,103,5.5,8,103', '-D', 'which="section_plate"')) $Detail
-Shot 'v6_section_rack'    ($secS + @('--camera=106,8,148,5.5,8,148', '-D', 'which="section_rack"')) $Detail
+Shot 'v6_section_rack'    ($secS + @('--camera=130.5,8,150,5.5,8,150', '-D', 'which="section_rack"')) $Detail
 Shot 'v6_section_drawer' @('--imgsize=2400,1500', '--projection=o', '--camera=317.2,66,57,5.5,66,57',
                             '-D', 'which="section_drawer"') $Detail

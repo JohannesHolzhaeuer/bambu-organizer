@@ -11,7 +11,7 @@
 //   which = "stop"        : Auszugssperre - Fanglasche am Boden vor dem Anschlagblock der Kastenwand
 //   which = "holder"      : Kabelhalter oben auf den Fin-Oberkanten (Oeffnung nach oben) mit Demokabeln, Uebersicht von rechts
 //   which = "holder_close": Kabelhalter zweier Fins mit Demokabeln (Nahaufnahme)
-//   which = "watches"     : die drei Uhrenhalter nebeneinander (Schlitze 0, 2, 4) mit Ladeadaptern und Uhren
+//   which = "watches"     : die drei Uhrenhalter nebeneinander (Spalten 0, 2, 4, 45 Grad geneigt) mit Ladeadaptern und Uhren
 //   which = "watch_rack"  : die drei Uhrenhalter in der hintersten Fin-Reihe der Rack-Platte, mit Adaptern und Uhren
 // Hinweis: Die Schnittbilder (intersection mit einem duennen Schnittwuerfel je Teil) werden im
 // Vorschau-Modus gerendert (ohne --render): nur dort faerbt OpenSCAD jedes Teil in seiner Farbe,
@@ -20,7 +20,7 @@
 //                             Bodenplatte bis zur Rack-Platte mit Teilnamen (Render-Modus, Farben)
 //   which = "section_base"   : Ausschnitt unten - Zapfen der Seitenwand in der Tasche der Bodenplatte
 //   which = "section_plate"  : Ausschnitt Mitte - Zapfen der Netzteil-Wand durch die Platte in die Tasche der Wand darunter
-//   which = "section_rack"   : Ausschnitt oben - Zapfen der Rack-Platte in der Tasche der Netzteil-Wand
+//   which = "section_rack"   : Ausschnitt oben - Zapfen der Rack-Platte in der geschlossenen Tasche der Netzteil-Wand
 //   which = "section_back"   : Ausschnitt hinten (Schnitt durch den Zapfen der Rueckwand) - Zapfen in der Tasche der Bodenplatte
 //   which = "section_drawer" : Schnitt durch die linke Seitenwand der Schublade (Blende, Boden, Seitenwand, Rueckwand)
 //   which = "stack"          : Stapelreihenfolge, auseinandergezogen und nummeriert (1 Bodenplatte ... 5 Rack-Platte)
@@ -107,7 +107,7 @@ module num(s, d = 18) {
 // jedes Fins und kommt von rechts aus dem Netzteil-Fach. Ring-Mitte (Einbaulage):
 // y = Blattvorderseite + fin_holder_zc(shift), z = rack_z + fin_holder_yc(h) (Kanalunterkante auf der Fin-Oberkante).
 module demo_cable(i) {
-  color("#303030") translate([fin_holder_x0, fyr(i) + fin_holder_zc(fin_holder_shift(i)), rack_z() + fin_holder_yc(fin_h_i(i))])
+  color("#303030") translate([fin_holder_x0, fyr(i) + fin_holder_zc(fin_holder_shift(i)), rack_parts_z(rack_z()) + fin_holder_yc(fin_h_i(i))])
     rotate([0, 90, 0]) cylinder(d = 4, h = base_w + 6 - fin_holder_x0, $fn = 24);
 }
 module holder_cables() { for (i = [0 : n_slots]) demo_cable(i); }
@@ -184,13 +184,16 @@ else if (which == "holder_close") {
   holder_cables();
 }
 else if (which == "section") {
-  section_stack(-3, 26, zb0 - 1, rack_z() + plate_t + 3);
+  section_stack(-3, 26, zb0 - 1, rack_z() + rack_t + 3);
   annot() {
     for (a = [["Bodenplatte 7 mm", 0, 1.5], ["Schubladen-Kastenwand", 50, 5], ["Platte 3 mm", 101.5, 1.5],
-              ["Netzteil-Wand", 125, 5], ["Rack-Platte mit Zapfen", 149.5, 1.5]]) {
+              ["Netzteil-Wand", 125, 5]]) {
       lbl(a[0], -7, a[1], 3, "right");
       leader(-7, a[1], a[2], a[1]);
     }
+    lbl("Rack-Platte 6 mm", -7, 153, 3, "right");
+    lbl("Waben + Rillen", -7, 148.6, 3, "right");
+    leader(-7, 151, 1.5, 151);
     for (a = [["A", 0, 14], ["B", 101.5, 14], ["C", 146.5, 14]]) {
       tag(a[0], 34, a[1]);
       leader(30.4, a[1], a[2], a[1]);
@@ -225,12 +228,12 @@ else if (which == "section_plate") {
 }
 // Ausschnitt oben: Zapfen der Rack-Platte in der Tasche der Netzteil-Wand
 else if (which == "section_rack") {
-  section_stack(-3, 24, 138, 158);
+  section_stack(-3, 24, 138, 162);
   annot() {
     lbl("Netzteil-Wand", -5, 141, 2.2, "right");         leader(-5, 141, 7.5, 141);
-    lbl("Tasche 3,3 mm", 26, 143.5, 2.2);                leader(26, 143.5, 16.8, 146.2);
-    lbl("Rack-Platte 3 mm", -5, 149.5, 2.2, "right");    leader(-5, 149.5, 1.5, 149.5);
-    lbl("Zapfen 3 mm", 26, 151.5, 2.2);                  leader(26, 151.5, 14, 146.5);
+    lbl("geschlossene Tasche", 26, 143.5, 2.2);           leader(26, 143.5, 16.8, 146.2);
+    lbl("Rack-Platte 6 mm", -5, 151, 2.2, "right");      leader(-5, 151, 1.5, 151);
+    lbl("Zapfen 3 mm", 26, 145.5, 2.2);                  leader(26, 145.5, 14, 146.5);
     vdim(10.5, zt2, rack_z());  lbl("3", 11.4, (zt2 + rack_z()) / 2, 1.8);
     lbl("0,3 mm Luft", 26, 138.5, 2.2);                  leader(26, 138.5, 16, zt2 - 0.15);
   }
@@ -266,7 +269,7 @@ else if (which == "section_drawer") {
     leader(124, 112.6, 125.5, 90);
   }
 }
-// Uhrenhalter: drei Halter nebeneinander (Schlitze 0, 2, 4) mit Ladeadaptern und Uhren (Vorschau)
+// Uhrenhalter: drei Halter nebeneinander (Spalten 0, 2, 4) mit Ladeadaptern und Uhren (Vorschau)
 else if (which == "watches") {
   for (m = [0 : len(watch_slots) - 1])
     translate([watch_x(watch_slots[m]), 0, 0]) {
@@ -278,9 +281,9 @@ else if (which == "watches") {
 // Uhrenhalter in der hintersten Fin-Reihe der Rack-Platte (Vorschau)
 else if (which == "watch_rack") {
   color("#d3d9de") translate([0, 0, rack_z()]) rack_plate();
-  color("#c3cad1") watch_row_at(rack_z(), n_slots);
+  color("#c3cad1") watch_row_at(rack_parts_z(rack_z()), n_slots);
   for (m = [0 : len(watch_slots) - 1])
-    translate([watch_x(watch_slots[m]), watch_y(n_slots), rack_z()]) {
+    translate([watch_x(watch_slots[m]), watch_y(n_slots), rack_parts_z(rack_z())]) {
       color("#30343a") watch_adapter_demo(m + 1);
       color("#3d4450") watch_case_demo(m + 1);
     }

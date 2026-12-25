@@ -12,8 +12,8 @@
 //   corners        Eck-Ausklinkungen Netzteil-Kasten: Vorder-/Rueckwand gegen Seitenwaende (leer)
 //   corners_open   Ecken Schubladen-Kasten (vorn offen, leer)
 //   stack          Zapfen Schubladen-Kasten gegen Platte + Netzteil-Waende darueber (leer)
-//   rack           Zapfen Netzteil-Kasten gegen Rack-Platte mit Zapfen (leer)
-//   fins           Fin-Fuesse gegen Rack-Platte (leer)
+//   rack           Zapfen Netzteil-Kasten gegen Rack-Platte mit schmalen Zapfen in geschlossenen Taschen (leer)
+//   fins           Fin-Fuss (Rippen + Fussplatten) gegen Rack-Platte mit Rillenschicht (leer)
 //   drawer         Schublade (geschlossene Stellung) im Schubladen-Kasten (leer)
 //   drawer_pushed  Schublade 4 mm ueber die geschlossene Stellung hinaus: nur die Blende
 //                   an den Wandvorderkanten (ca. 3,8 cm^3)
@@ -25,19 +25,21 @@
 //   two_levels     zweite Schubladen-Ebene: Zapfen der Waende oben in den Taschen der Waende darunter (leer)
 //   engage_stack   Zapfenvolumen der Netzteil-Waende unter der Netzteil-Platte, in den Taschen der
 //                  Schubladen-Kasten-Waende darunter (erwartet ca. 1,2 cm^3)
-//   engage_rack    Zapfenvolumen der Rack-Platte unterhalb ihrer Unterseite, in den Taschen der
-//                  Netzteil-Waende (erwartet ca. 1,2 cm^3)
-//   engage_fin     Blatt-Enden der Fins auf der Rack-Platte (erwartet > 0, sonst faellt der Fin durch den Schlitz)
+//   engage_rack    Zapfenvolumen der Rack-Platte unterhalb ihrer Unterseite, in den geschlossenen
+//                  Taschen der Netzteil-Waende (schmale Zapfen, erwartet ca. 0,7 cm^3)
+//   engage_fin     Fins 0,1 mm in die Rack-Platte gedrueckt (erwartet > 0, sonst fehlt der Auflage-Kontakt)
 //   devices        Geraete gegen die Fins inkl. Kabelhalter (leer)
 //   holder_cable   Kabel (0,1 mm duenner als der Kanal) laengs im Kabelhalter (Standard- und hinterster Fin) gegen den Fin (leer)
 //   holder_pad     Ring-Koerper im Blatt/Sattel verankert (erwartet > 0, sonst haengt der Halter frei)
 //   cable_wall     Kabel-Langloecher: ein Pruefklotz in der Groesse jedes Loches gegen die Netzteil-Kabel-Wand
 //                  (leer = die Loecher gehen durch; die Wand hat keine Zellen im Lochbereich)
+//   pocket_closed  geschlossene Taschen der Netzteil-Wand: an Aussen- und Innenflaeche steht im Taschenbereich
+//                  Material (erwartet > 0; leer waere ein offener Schlitz durch die ganze Wand)
 //   watch_fit      Ladeadapter (Galaxy EP-OR900, Withings-Puck, Xplora-Pogo) 0,05 mm angehoben in den Uhrenhaltern (leer)
 //   watch_cases    Uhrgehaeuse auf den Adaptern gegen die Uhrenhalter (leer)
 //   watch_rack     drei Uhrenhalter in einer Fin-Reihe gegen die Rack-Platte (leer)
-//   watch_foot     Fuesse der drei Uhrenhalter in der Plattendicke der Rack-Platte (erwartet ca. 0,9 cm^3)
-//   watch_fins     die drei Uhrenhalter gegen alle uebrigen Fins (auch den hohen hinter einem Tablet-Fach; leer)
+//   watch_foot     Fuss-Rippen der drei Uhrenhalter in der Rillenschicht der Rack-Platte (erwartet ca. 0,5 cm^3)
+//   watch_fins     die drei Uhrenhalter (geneigt) gegen alle uebrigen Fins (auch den hohen hinter einem Tablet-Fach; leer)
 //   watch_side_by_side  drei Uhrenhalter nebeneinander in den Schlitzen 0, 2, 4: keine Ueberlappung (leer)
 // organizer.scad per include laden: alle Variablen und Module sind verfuegbar, und -D ueberschreibt auch
 // Modellparameter (Variantentests, z. B. -D drawer_h=140 -D n_slots=4). no_output unterdrueckt die Ausgabe.
@@ -106,6 +108,15 @@ else if (which == "engage_rack")  intersection() { rack_at(rack_z()); below(rack
 else if (which == "engage_fin")   intersection() { translate([0, 0, -0.1]) rack_fins(rack_z()); rack_at(rack_z()); }
 // Kabel-Langloecher: Pruefklotz in Lochgroesse durch die Kabel-Wand (leer = Loch frei, kein Zell-Rand im Loch)
 else if (which == "cable_wall")  intersection() { cable_plugs(); wall_right_placed(walls_z(psu_level_z()), true); }
+// geschlossene Taschen der Netzteil-Waende: im Taschenbereich ist an beiden Wandflaechen Material
+else if (which == "pocket_closed") union() {
+  for (zs = [[0.2, 0.5], [wall - 0.7, 0.5]])
+    intersection() {
+      psu_wall_side();
+      translate([tp_side_c[0] - tenon_l / 2, pw_h - notch_h + 0.2, zs[0]])
+        cube([tenon_l, notch_h - 0.4, zs[1]]);
+    }
+}
 else if (which == "holder_cable") union() {
   intersection() { fin_std(); holder_cable(fin_h, fin_holder_shift_std()); }
   intersection() { fin_tab(); holder_cable(fin_h_tab, fin_holder_shift_tab()); }
@@ -113,7 +124,7 @@ else if (which == "holder_cable") union() {
 // Halter im Blatt verankert: Ring-Koerper gegen den Fin ohne Ring (Blatt + Sattel) (erwartet > 0)
 else if (which == "holder_pad") intersection() { fin(fin_h, ring = false); fin_ring_body(fin_h); }
 // Geraete (inkl. Huelle, angelehnt) gegen die Fins inkl. Kabelhalter (leer)
-else if (which == "devices") intersection() { devices(plate_top(rack_z())); rack_fins(rack_z()); }
+else if (which == "devices") intersection() { devices(rack_top(rack_z()) + fin_flange_t + fin_overlap); rack_fins(rack_z()); }
 // Uhrenhalter: Adapter und Uhrengehaeuse sitzen in/auf dem Halter, Fuesse in der Platte, drei Halter nebeneinander
 else if (which == "watch_fit") union() {
   for (i = [1 : 3]) intersection() { watch(i); translate([0, 0, 0.05]) watch_adapter_demo(i); }
@@ -121,19 +132,19 @@ else if (which == "watch_fit") union() {
 else if (which == "watch_cases") union() {
   for (i = [1 : 3]) intersection() { watch(i); watch_case_demo(i); }
 }
-else if (which == "watch_rack") intersection() { watch_row_at(rack_z(), n_slots); rack_at(rack_z()); }
+else if (which == "watch_rack") intersection() { watch_row_at(rack_parts_z(rack_z()), n_slots); rack_at(rack_z()); }
 // Uhrenhalter der eingestellten Reihe (bzw. hinten, wenn watch_row = 0) gegen alle uebrigen Fins
 else if (which == "watch_fins") {
   r = watch_row > 0 ? watch_row - 1 : n_slots;
   intersection() {
-    watch_row_at(rack_z(), r);
+    watch_row_at(rack_parts_z(rack_z()), r);
     for (i = [0 : n_slots]) if (i != r)
-      translate([base_w - fin_x0, fyr(i), rack_z()]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
+      translate([base_w - fin_x0, fyr(i), rack_parts_z(rack_z())]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
   }
 }
 else if (which == "watch_foot") intersection() {
-  watch_row_at(rack_z(), n_slots);
-  translate([-1, -1, rack_z()]) cube([base_w + 2, rack_d + 2, plate_t]);
+  watch_row_at(rack_parts_z(rack_z()), n_slots);
+  translate([-1, -1, rack_z() + plate_t]) cube([base_w + 2, rack_d + 2, tab_h]);
 }
 else if (which == "watch_side_by_side") union() {
   intersection() { translate([watch_x(watch_slots[0]), watch_y(n_slots), 0]) watch(1); translate([watch_x(watch_slots[1]), watch_y(n_slots), 0]) watch(2); }

@@ -3,9 +3,9 @@
   aus organizer.scad als STL in .\stl (jedes Teil in Drucklage) – 20 Druckteile,
   davon die Bodenplatte (base_plate, 7 mm dick, unterste Platte, nur mit Taschen), die Platte
   (plate, Netzteil-Fach und obere Schubladen-Ebenen, nur mit Löchern) und die Rack-Platte
-  (rack_plate, mit Zapfen, zum Drucken gewendet). Die drei Uhrenhalter (watch_galaxy,
-  watch_withings, watch_xplora) stehen zum Drucken aufrecht auf ihrem quadratischen Fuss
-  (Druckhöhe 73 mm).
+  (rack_plate, zweischichtig mit Waben- und Rillenschicht, mit Zapfen, zum Drucken gewendet).
+  Die drei Uhrenhalter (watch_galaxy, watch_withings, watch_xplora) stehen zum Drucken
+  aufrecht auf ihrem Rillen-Fuss (Rippen + Fussplatte, Druckhöhe 89,8 mm).
 
   Aufruf (im Projektordner):   pwsh -File .\export_stl.ps1
   Einzelne Teile:              pwsh -File .\export_stl.ps1 -Parts fin,fin_rear

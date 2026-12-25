@@ -4,10 +4,11 @@
   Jeder Test rendert die Schnittmenge zweier benachbarter Baugruppen mit OpenSCAD:
   eine leere Schnittmenge ("LEER (ok)") heisst, die Teile kollidieren nicht.
   Die engage_*-Tests messen, wie viel Zapfenvolumen in dem Teil darunter steckt (unter der
-  darunter steckt (erwartet: engage_base ca. 1,8 cm^3, engage_stack und engage_rack je ca. 1,2 cm^3,
+  darunter steckt (erwartet: engage_base ca. 1,8 cm^3, engage_stack ca. 1,2 cm^3, engage_rack ca. 0,7 cm^3,
   engage_fin > 0); drawer_pushed prueft den Anschlag (Blende an den Wandvorderkanten, ca. 3,8 cm^3);
   drawer_stop die Auszugssperre (Fanglaschen an den Anschlagbloecken, erwartet > 0);
-  cable_wall prueft, dass die Kabel-Langloecher frei durch die Netzteil-Kabel-Wand gehen (leer).
+  cable_wall prueft, dass die Kabel-Langloecher frei durch die Netzteil-Kabel-Wand gehen (leer);
+  pocket_closed prueft, dass die Taschen der Netzteil-Waende an beiden Wandflaechen Material haben (> 0).
 
   Aufruf (im Projektordner):
       pwsh -File .\tests\run_tests.ps1
@@ -24,7 +25,7 @@ param(
   [string]$OpenScad = 'openscad',
   [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','fins','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
-                        'devices','holder_cable','holder_pad','cable_wall',
+                        'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
                         'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side'),
   # Variante: zusaetzliche -D-Setzungen (durch Komma getrennt), z. B. 'n_slots=4,slot_4="tablet",n_usb=4'
   [string]$Variant = '',
