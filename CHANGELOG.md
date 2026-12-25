@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.1.0...v6.2.0) (2026-12-25)
+
+
+### Features
+
+* Uhrenhalter 45 Grad geneigt, Rillenraster und geschlossene Taschen ([85b96ce](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/85b96cee09b5c6e9b59519c77265644accb30c37))
+
 ## [6.1.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.0.1...v6.1.0) (2026-12-24)
 
 
