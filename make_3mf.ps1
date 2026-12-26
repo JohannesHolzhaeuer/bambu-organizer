@@ -6,7 +6,7 @@
   damit länger als wenige Stunden. Ausgabe (Ordner .\plates, je eine Platte
   pro Datei, in Bambu Studio öffnen, slicen, drucken), hier für eine
   Schubladen-Ebene:
-    plate_1.3mf    Bodenplatte (7 mm dick, unterste Platte: nur mit Taschen fuer die Zapfen
+    plate_1.3mf    Bodenplatte (7 mm dick, unterste Platte: nur mit geschlossenen Taschen fuer die Zapfen
                     der untersten Waende)
     plate_2.3mf    Rückwand + Seitenwand links des Schubladen-Kastens
     plate_3.3mf    Seitenwand rechts des Schubladen-Kastens (Spiegelbild) + Blende der Schublade
@@ -24,7 +24,7 @@
   Aufruf (im Projektordner):   pwsh -File .\make_3mf.ps1
   Optional:                    pwsh -File .\make_3mf.ps1 -Open   (öffnet Bambu Studio direkt)
 
-  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.4.3mf erzeugt (alle
+  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.5.3mf erzeugt (alle
   Platten in einer Bambu-Studio-Projektdatei): in Bambu Studio oeffnen, Drucker,
   Filament und Prozess waehlen, alle Platten slicen und das Projekt speichern -
   die gespeicherte Datei ist das Druckprofil (3mf) fuer den MakerWorld-Upload.
@@ -43,7 +43,7 @@ param(
   [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Drucker-Profil (Bambu Studio Systemprofil),
   [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Prozess-Profil (P1S nutzt die X1C-Profile),
   [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament-Profil
-  [string]$Version       = '6.4',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
+  [string]$Version       = '6.5',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
   [switch]$Open
 )
 $ErrorActionPreference = 'Stop'

@@ -26,22 +26,27 @@
    gedruckt (nur 3-5 mm hoch) und nur zusammengesteckt - ohne Schrauben,
    Kleber oder Stifte.
       1. Wand -> Platte: Jede Wand steht mit ihrer Unterkante auf der
-         Platte. Zwei Zapfen (10 x 5 x 6 mm) an der Unterkante ragen durch
-         die Platte und 3 mm in die Taschen an der Oberkante der Wand
-         darunter. Die Zapfen sitzen mit wenig Luft (fit_tenon): die
-         Verbindung haelt durch Reibung, laesst sich aber wieder loesen.
+         Platte. Zwei schmale Zapfen (10 x 3 x 6 mm, mittig in der
+         Wanddicke) an der Unterkante ragen durch die Platte und 3 mm in
+         die geschlossenen Taschen an der Oberkante der Wand darunter.
+         Die Zapfen sitzen mit wenig Luft (fit_tenon): die Verbindung
+         haelt durch Reibung, laesst sich aber wieder loesen.
       2. Wand -> Wand (Ecken): Ausklinkungen an den Enden von Vorder- und
          Rueckwand, die Seitenwaende stecken darin.
       3. Platten: Die Bodenplatte (unterste Platte, 7 mm dick) hat keine
-         Zapfen, nur Taschen fuer die Zapfen der untersten Waende. Alle
-         Platten darueber (Decke der Schubladen-Ebenen, Boden des Netzteil-
-         Fachs) haben nur durchgehende Loecher: die Zapfen der Waende
-         darueber greifen durch sie in die Taschen der Waende darunter.
-      4. Netzteil-Kasten -> Rack-Platte: Die Rack-Platte (immer ganz oben)
+         Zapfen, nur geschlossene Taschen fuer die Zapfen der untersten
+         Waende. Alle Platten darueber (Decke der Schubladen-Ebenen, Boden
+         des Netzteil-Fachs) haben nur durchgehende, schmale Loecher: die
+         Zapfen der Waende darueber greifen durch sie in die Taschen der
+         Waende darunter.
+      4. Geschlossene Taschen an allen Waenden: Die Taschen an der
+         Oberkante jeder Wand (auch der Netzteil-Waende) sind nur so breit
+         wie die schmalen Zapfen und mittig in der Wanddicke; an beiden
+         Wandflaechen bleibt Material stehen (nur nach oben offen).
+         Netzteil-Kasten -> Rack-Platte: Die Rack-Platte (immer ganz oben)
          hat an ihrer Unterseite acht schmale Zapfen (3 mm breit); sie
-         greifen in geschlossene Taschen an der Oberkante der Netzteil-
-         Waende, die die Zapfen von allen vier Seiten umfassen (nur nach
-         oben offen).
+         greifen in die geschlossenen Taschen an der Oberkante der
+         Netzteil-Waende.
     5. Fin -> Rack-Platte (Deckel): Die Rack-Platte ist zweischichtig -
        unten eine Wabenschicht, darueber eine Rillenschicht. Darin liegen
        5 Spalten nebeneinander, je Spalte 3 schmale Rillen (2 mm breit)
@@ -285,29 +290,31 @@ psu_h     = psu_h_inner + plate_t;    // Hoehe der Netzteil-Ebene (inkl. Platte)
 
 // --------------------------- Stecksystem v6 ---------------------------
 // Prinzip: Zapfen unten, Taschen oben. Jede Wand traegt an ihrer UNTERKANTE
-// zwei Zapfen (tenon_l x tenon_h, volle Wandstaerke) und an ihrer OBERKANTE
-// zwei Taschen (notch_h tief; bei den Netzteil-Waenden geschlossen, pocket_w breit und mittig
-// in der Wanddicke, sonst durch die Staerke). Der Zapfen einer Wand reicht
-// durch die Platte unter ihr (plate_t) und grip mm in die Tasche der Wand
-// darunter; die Zapfen der Rack-Platte greifen direkt in die Taschen an der
-// Oberkante der Netzteil-Waende. Die Bodenplatte hat keine Zapfen, nur Taschen.
-// Die Verbindungen halten allein durch Reibung (Luft fit_tenon) - kein
-// Formschluss gegen Abheben, alles laesst sich wieder trennen.
+// zwei schmale Zapfen (tenon_l x tenon_h, quer zur Wand deck_tenon_w breit und
+// mittig in der Wanddicke) und an ihrer OBERKANTE zwei GESCHLOSSENE Taschen
+// (notch_h tief, deck_pocket_w breit und mittig in der Wanddicke; an beiden
+// Wandflaechen bleibt Material stehen). Der Zapfen einer Wand reicht durch die
+// Platte unter ihr (plate_t) und grip mm in die Tasche der Wand darunter; die
+// Platten-Loecher und die Taschen der Bodenplatte sind ebenfalls nur
+// deck_pocket_w breit. Die Zapfen der Rack-Platte greifen direkt in die
+// Taschen an der Oberkante der Netzteil-Waende. Die Bodenplatte hat keine
+// Zapfen, nur Taschen. Die Verbindungen halten allein durch Reibung (Luft
+// fit_tenon) - kein Formschluss gegen Abheben, alles laesst sich wieder trennen.
 chan_d      = 1;             // Tiefe der umlaufenden Nut im Schubladen-Boden
-chan_slack  = 0.3;           // Luft zwischen Wand und Nut bzw. quer zum Zapfen im Platten-Loch
+chan_slack  = 0.3;           // Luft zwischen Wand und Nut der Schublade bzw. Schiene und Rueckwand
 grip        = 3;             // Greiftiefe: so tief reicht ein Zapfen in die Tasche der Wand darunter
 tenon_l     = 10;            // Zapfen-Laenge (entlang der Wand)
 tenon_h     = plate_t + grip;   // Zapfen-Hoehe unter der Wand-Unterkante: 6 (Platte + Greiftiefe)
 tenon_in    = 6;             // Zapfen-Abstand vom Wand-Ende (hinter der Blatt-Ausklinkung)
 notch_h     = grip + 0.3;    // Tasche an der Wand-Oberkante: 3,3 mm
-hole_w      = wall + chan_slack;     // Breite der Platten-Loecher quer zur Wand: 5,3
 pocket_h    = plate_t + notch_h;     // Taschen-Tiefe der Bodenplatte: 6,3 (Zapfen-Ende 0,3 mm ueber dem Taschenboden)
 base_t      = 7;             // Dicke der Bodenplatte (Taschenboden 0,7 mm)
-// Rack-Platte -> Netzteil-Waende (v6.2): Die Zapfen der Rack-Platte sind schmaler als die Wand
-// (deck_tenon_w), damit die Taschen an der Oberkante der Netzteil-Waende in der Wanddicke
-// geschlossen bleiben (material ringsum, nur nach oben offen).
+// Geschlossene Taschen fuer alle Waende (v6.5, vorher nur an den Netzteil-Waenden fuer die Rack-Platte):
+// Die Zapfen aller Waende und der Rack-Platte sind schmaler als die Wand (deck_tenon_w) und mittig in
+// der Wanddicke; die Taschen an der Oberkante jeder Wand, die Platten-Loecher und die Taschen der
+// Bodenplatte sind deck_pocket_w breit. So bleibt an beiden Wandflaechen Material stehen.
 deck_tenon_w  = max(1.2, min(3.0, wall - 1.6));   // Zapfenbreite quer zur Wand: 3 bei wall = 5 (Tasche 3,1 -> 0,95 mm Wand je Seite)
-deck_pocket_w = deck_tenon_w + fit_tenon;         // Breite der geschlossenen Tasche quer zur Wand: 3,1
+deck_pocket_w = deck_tenon_w + fit_tenon;         // Breite der geschlossenen Tasche und der Platten-Loecher quer zur Wand: 3,1
 
 dw_h        = drawer_h - plate_t;                   // Hoehe der Schubladen-Kasten-Waende: 97
 pw_h        = psu_h_inner;                          // Hoehe der Netzteil-Kasten-Waende: 45
@@ -919,10 +926,10 @@ function grow(rs, g) = [for (r = rs) [r[0] - g, r[1] - g, r[2] + g, r[3] + g]];
 //  Zapfen-Positionen (Platten-Koordinaten): 8 Rechtecke [x0,y0,x1,y1],
 //  entlang der Wand ll lang, quer zur Wand hw breit, mittig im Wandstreifen
 //  (rim_w .. rim_w + wall bzw. gegenueber). tenon_rects() = Locher der
-//  Platten (Lochbreite hole_w, Zapfenlaenge + Luft fit_tenon) und Taschen der
-//  Bodenplatte; tenon_rects(wall, tenon_l) = Zapfen der Rack-Platte.
+//  Platten und Taschen der Bodenplatte (Lochbreite deck_pocket_w, Zapfenlaenge
+//  + Luft fit_tenon); tenon_rects(deck_tenon_w, tenon_l) = Zapfen der Rack-Platte.
 // ======================================================================
-function tenon_rects(hw = hole_w, ll = tenon_l + fit_tenon) =
+function tenon_rects(hw = deck_pocket_w, ll = tenon_l + fit_tenon) =
   let (tl = ll / 2, c0 = rim_w + wall / 2, c1 = base_w - rim_w - wall / 2, d1 = base_d - rim_w - wall / 2)
   concat(
     [for (x = tp_long) [x - tl, c0 - hw / 2, x + tl, c0 + hw / 2]],      // vorn
@@ -997,7 +1004,7 @@ function rack_grooves() =
 function tenon_poly(a0, a1, h, c) =
   [[a0, 0.5], [a1, 0.5], [a1, -h + c], [a1 - c, -h], [a0 + c, -h], [a0, -h + c]];
 // Zapfen unterhalb einer Platte (z < 0) an den 8 Wandpositionen: w breit (quer zur Wand), h hoch
-module plate_tenons(h, w = wall) {
+module plate_tenons(h, w = deck_tenon_w) {
   c = 1;                                                        // Anfasung der Zapfen
   for (r = tenon_rects(w, tenon_l))
     if (r[2] - r[0] > r[3] - r[1])                                 // vorn/hinten: Profil (x, z), entlang y extrudiert
@@ -1036,16 +1043,15 @@ module rack_plate() {
 //             keine Zelle wird ausgelassen; um jedes Langloch liegt ein massiver Rahmen dieser Breite,
 //             der die Wabenstege darunter ueberdeckt) - Kabel-Wand
 //  avoid_extra = zusaetzliche Bereiche [x0, y0, x1, y1] ohne Wabenzellen (Schiene, Anschlagblock)
-//  pocket_w = 0: Tasche an der Oberkante geht durch die ganze Wanddicke (fuer Wand-Zapfen);
-//             > 0: geschlossene Tasche, pocket_w breit und mittig in der Wanddicke (Rack-Zapfen;
-//             an beiden Wandflaechen bleibt Material stehen)
+//  pocket_w = Breite der geschlossenen Taschen an der Oberkante (Standard deck_pocket_w, mittig
+//             in der Wanddicke; an beiden Wandflaechen bleibt Material stehen)
 //  mir = true: Spiegelbild der Wand (rechtes Teil, gleiche Wand-Koordinaten). Zapfen, Taschen und
 //         Langloecher liegen dann an gespiegelten Positionen (x -> L - x) und das Wabenmuster
 //         ist gespiegelt - die Werte tpos/slots/avoid_extra beschreiben dabei immer die linke
 //         Wand. Der Grundriss ist achsensymmetrisch; die Rundungs-Rohre werden nicht
 //         gespiegelt (sie beruehren den Kern nur tangential, beim Spiegeln entarteten sie).
 // ======================================================================
-module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = [], avoid_extra = [], mir = false, slot_gap = 1.5, slot_frame = 0, pocket_w = 0) {
+module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = [], avoid_extra = [], mir = false, slot_gap = 1.5, slot_frame = 0, pocket_w = deck_pocket_w) {
   c = 1;                                        // Anfasung der Zapfen
   ha = len(hex_area) ? hex_area : [hex_border, hex_border, L - hex_border, h - hex_border];
   tp3 = mir ? [for (tp = tpos) L - tp] : tpos;                 // Zapfen und Taschen (3D)
@@ -1079,24 +1085,23 @@ module wall(L, h, t, tpos, rebate = false, slots = [], hex = true, hex_area = []
       if (slot_frame > 0)
         for (s = sl3)
           translate([s[0], s[1], 0]) lslot(s[2] + 2 * slot_frame, s[3] + 2 * slot_frame, t);
-      // Zapfen unten (ragen durch die Platte darunter in die Taschen der Wand darunter)
+      // Zapfen unten (schmal und mittig in der Wanddicke; ragen durch die Platte darunter in die
+      // geschlossenen Taschen der Wand darunter)
       for (tp = tp3)
-        linear_extrude(t)
-          polygon([[tp - tenon_l / 2, 0.5], [tp + tenon_l / 2, 0.5],
-                   [tp + tenon_l / 2, -tenon_h + c], [tp + tenon_l / 2 - c, -tenon_h],
-                   [tp - tenon_l / 2 + c, -tenon_h], [tp - tenon_l / 2, -tenon_h + c]]);
+        translate([0, 0, (t - deck_tenon_w) / 2])
+          linear_extrude(deck_tenon_w)
+            polygon([[tp - tenon_l / 2, 0.5], [tp + tenon_l / 2, 0.5],
+                     [tp + tenon_l / 2, -tenon_h + c], [tp + tenon_l / 2 - c, -tenon_h],
+                     [tp - tenon_l / 2 + c, -tenon_h], [tp - tenon_l / 2, -tenon_h + c]]);
     }
     // Kabel-Langloecher: 3D durch die ganze Dicke (auch durch die Waben-Haut)
     for (s = sl3)
       translate([s[0], s[1], -1]) lslot(s[2], s[3], t + 2);
-    // Taschen an der Oberkante fuer die Zapfen der Wand (bzw. der Rack-Platte) darueber
+    // Geschlossene Taschen an der Oberkante fuer die Zapfen der Wand (bzw. der Rack-Platte) darueber:
+    // pocket_w breit und mittig in der Wanddicke, an beiden Wandflaechen bleibt Material stehen.
     for (tp = tp3)
-      if (pocket_w > 0)                                       // geschlossene Tasche: material auch an beiden Wandflaechen
-        translate([tp - tenon_l / 2 - fit_tenon / 2, h - notch_h, (t - pocket_w) / 2])
-          cube([tenon_l + fit_tenon, notch_h + 1, pocket_w]);
-      else                                                    // offener Schlitz durch die ganze Wanddicke
-        translate([tp - tenon_l / 2 - fit_tenon / 2, h - notch_h, -1])
-          cube([tenon_l + fit_tenon, notch_h + 1, t + 2]);
+      translate([tp - tenon_l / 2 - fit_tenon / 2, h - notch_h, (t - pocket_w) / 2])
+        cube([tenon_l + fit_tenon, notch_h + 1, pocket_w]);
   }
 }
 
@@ -1150,10 +1155,10 @@ module wall_side_dir(r = false) {
 }
 module wall_side()            { wall_side_dir(false); }                                 // linke Seitenwand
 module wall_side_r()          { wall_side_dir(true); }                                  // rechte Seitenwand (Spiegelbild)
-// Die vier Netzteil-Waende tragen an der Oberkante geschlossene Taschen (pocket_w = deck_pocket_w)
-// fuer die schmalen Zapfen der Rack-Platte; die Zapfen sind ringsum von Wandmaterial umfasst.
-module psu_wall_fb()     { wall(base_w - 2 * rim_w, pw_h, wall, tp_long_o, true, pocket_w = deck_pocket_w); }          // Netzteil-Kasten, vorn/hinten
-module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c, pocket_w = deck_pocket_w); }                // Netzteil-Kasten, links
+// Die vier Netzteil-Waende tragen wie alle Waende geschlossene Taschen an der Oberkante
+// (Standard deck_pocket_w) fuer die schmalen Zapfen der Rack-Platte bzw. der Wand darueber.
+module psu_wall_fb()     { wall(base_w - 2 * rim_w, pw_h, wall, tp_long_o, true); }          // Netzteil-Kasten, vorn/hinten
+module psu_wall_side()   { wall(side_closed, pw_h, wall, tp_side_c); }                // Netzteil-Kasten, links
 // Breite der massiven Umrandung um jedes Kabel-Langloch: so weit steht die ovale Oeffnung rundum
 // in massivem Material, bevor die Waben beginnen (2 mm = etwas mehr als ein Wabensteg)
 cable_frame = 2;
@@ -1165,7 +1170,7 @@ module psu_wall_cable() {
   // hex_border, bei 45 mm drei Reihen); um jedes mittige Langloch liegt ein massiver Rahmen
   // (slot_frame), damit die ovale Oeffnung in der Wabenwand klar erkennbar bleibt.
   wall(L, pw_h, wall, tp_side_c, false,
-       [for (s = cable_slot_list()) [s[0] - yf_closed, s[1], s[2], s[3]]], true, [], [], true, 1.5, cable_frame, deck_pocket_w);   // Netzteil-Kasten, rechts (Kabel)
+       [for (s = cable_slot_list()) [s[0] - yf_closed, s[1], s[2], s[3]]], true, [], [], true, 1.5, cable_frame);   // Netzteil-Kasten, rechts (Kabel)
 }
 
 // ======================================================================
