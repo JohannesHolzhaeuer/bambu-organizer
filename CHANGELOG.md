@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.4.0...v6.5.0) (2026-12-26)
+
+
+### Features
+
+* geschlossene Zapfen-Taschen an allen Waenden ([#8](https://github.com/JohannesHolzhaeuer/smartphone-organizer/issues/8)) ([41ba42c](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/41ba42c353f45e8c4e48c0c75c0ab99f2a8554b2))
+
 ## [6.4.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.3.0...v6.4.0) (2026-12-26)
 
 
