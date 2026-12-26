@@ -121,20 +121,23 @@
    Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210) statt des Fins.
    Die Rillen laufen durchgehend von vorn nach hinten, sodass Fin- und
    Uhrenhalter-Reihen frei entlang der Rillen gesteckt werden koennen.
-   Oben traegt jeder Halter eine runde Auflage (watch_plat_d = 50 mm), die
-   um 45 Grad nach vorn geneigt ist (watch_tilt), sodass die Uhr schraeg
-   nach vorn/oben schaut und man das Display beim Laden ablesen kann. Die
-   Tasche nimmt den Standard-Ladeadapter auf; er wird von oben eingesetzt
-   und bleibt im Halter, die Uhr wird flach daraufgelegt (Rueckseite auf
-   dem Adapter, Display nach vorn/oben). Die Adapter-Oberkante steht
-   watch_proud mm ueber der Auflage. Das Ladekabel tritt auf der Rueckseite
-   (+y, schraeg nach oben/hinten) durch einen offenen Kabelschlitz aus und
-   wird im Aussenring geklemmt. Die Halter sind massiv (keine Waben) und
-   werden aufrecht auf dem Fuss gedruckt (Fussrippen mit Fussplatte,
-   45-Grad-Auslauf auf 18 x 18 mm, Saeule, geneigte Scheibe mit 45-Grad-
-   Unterseite; Auflage watch_h = 70 mm ueber dem Deck) - keine Stuetzen.
-   Um die Halterreihe muessen zwei Faecher davor und zwei dahinter leer
-   bleiben (slot = "none"); Beispiel: n_slots = 8, watch_row = 9.
+   Jeder Halter ist eine handgelenkaehnliche Saeule (52 x 32 mm, umlaufend
+   rund 161 mm), um die die Uhr mit GESCHLOSSENEM Band von oben gelegt
+   wird (Band um die Saeule, wie um ein Handgelenk). Der Ladeadapter sitzt
+   in einer nach vorn offenen U-Aufnahme in der
+   Vorderflaeche; die Uhr liegt seitlich (12-6 waagerecht) mit der
+   Rueckseite auf dem Adapter, das Display zeigt nach vorn. Die
+   Adapter-Oberflaeche steht watch_proud mm ueber der Vorderflaeche. Die
+   Saeule ist um watch_lean = 5 Grad nach hinten geneigt: der Puck zeigt
+   leicht nach oben und liegt auf seinem Taschenboden (faellt nicht nach
+   vorn heraus), Druck ohne Stuetzen. Das Ladekabel laeuft oben aus der
+   offenen U-Aufnahme heraus. Die Halter sind hohl (keine Waben: 3,5 mm
+   Wand, Kammer nach oben offen) und werden aufrecht auf dem Fuss gedruckt
+   (Fussrippen mit Fussplatte, Auslauf 10 x 12 auf 52 x 32 mm in 21 mm
+   Hoehe, Saeule; Puck-Mitte watch_h = 70 mm ueber dem Deck,
+   Saeulenoberkante 97 mm ueber dem Deck) - keine Stuetzen. Um die Halterreihe muessen zwei Faecher davor und zwei
+   dahinter leer bleiben (slot = "none"); Beispiel: n_slots = 8,
+   watch_row = 9.
 
    Druck: Jedes Teil wird in seiner Drucklage ausgegeben (liegend,
    Unterseite auf z = 0), keine Stuetzen.
@@ -199,12 +202,10 @@ with_holder = true;
 holder_d = 4.4; // [3:0.2:8]
 
 /* [Uhrenhalter] */
-// Höhe der Uhrenauflage über der Rack-Platte in mm (Fins sind 40 bzw. 80 mm hoch; die Auflage muss über die 40-mm-Fins der Nachbarreihen reichen)
+// Höhe der Puck-Mitte über der Rack-Platte in mm (Fins sind 40 bzw. 80 mm hoch; die Uhr mit geschlossenem Band wird von oben über die Säule gelegt)
 watch_h = 70; // [70:5:90]
 // Luft in der Ladeadapter-Aufnahme in mm (0.4 = 0.2 je Seite)
 watch_fit = 0.4; // [0.2:0.1:1]
-// Durchmesser der Ladekabel in mm (Klemmung im Kabelschlitz; 3.5 für USB-Kabel)
-watch_cable = 3.5; // [2.5:0.05:5]
 // Fin-Reihe, in der die drei Uhrenhalter statt eines Fins sitzen (1 = vorn ... n_slots+1 = hinten; 0 = nicht montiert). Ringsum zwei Fächer leer lassen (slot = "none"); Beispiel: n_slots = 8, watch_row = 9 (Fächer 1-6 wie Standard, 7-8 leer).
 watch_row = 0; // [0:1:9]
 
@@ -477,48 +478,46 @@ function fin_holder_shift(i) =
 function fin_holder_shift_std() = max([for (d = [phone, pbank]) fin_holder_shift_dev(d, slot_ph, fin_h)]);   // Standard-Fin: kein Tablet-Fach davor
 function fin_holder_shift_tab() = fin_holder_shift_dev(tablet, slot_tab, fin_h_tab);                           // Fin hinter einem Tablet-Fach
 
-// ------------------------------ Uhrenhalter (v6.3: durchgehende Rippen, frei platzierbar) ------------------------------
+// ------------------------------ Uhrenhalter (v6.4: Saeule mit Band umlaufend, Puck vorn) ------------------------------
 // Drei Uhrenhalter mit je EINEM Fuss im Rillenraster der Rack-Platte: eine Spalte (10 mm breit)
 // mit drei schmalen, durchgehenden Rippen nebeneinander (wie ein Fin-Fuss, aber nur eine
 // Spalte). Sie stecken in drei der fuenf Spalten (statt des Fins), nebeneinander in den
 // Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210); ihre Lage in Fin-Reihenrichtung (y)
 // ist wie bei den Fins frei entlang der durchgehenden Rillen waehlbar.
-// Oben traegt jeder Halter eine runde Auflage (watch_plat_d), die um watch_tilt = 45 Grad nach
-// vorn geneigt ist: die Uhr schaut schraeg nach vorn/oben, sodass man das Display beim Laden
-// ablesen kann. Die Tasche nimmt den Standard-Ladeadapter auf; er wird von oben eingesetzt und
-// bleibt im Halter, die Uhr wird flach daraufgelegt (Rueckseite auf dem Adapter, Display nach
-// vorn/oben). Die Tasche ist etwas flacher als der Adapter (Tiefe = Adapterhoehe - watch_proud),
-// damit seine Oberkante um watch_proud ueber der Auflage steht. Das Ladekabel tritt auf der
-// Rueckseite (+y, in Einbaulage schraeg nach oben/hinten) durch einen offenen Kabelschlitz aus;
-// im Aussenring ist der Schlitz auf watch_cable - 0.1 mm verengt (Kabel eindruecken, klemmt den
-// Adapter fest).
-// Form der Halter: Druckteil = Einbaulage. Fuss: drei Rippen (2 x 2,9 mm, 12 mm lang in y)
-// in den Rillen, darueber eine Fussplatte 10 x 12 x 1,2 mm auf dem Deck; 45-Grad-Auslauf 10 -> 18, Saeule 18 x 18, die
-// schraeg unter der geneigten Auflage endet. Die Auflage selbst ist eine 45-Grad-geneigte
-// Scheibe: ihre Unterseite liegt in einer 45-Grad-Ebene (druckbar ohne Stuetzen), die Saeule
-// ist mit derselben Ebene beschnitten und reicht watch_overlap in die Scheibe hinein.
-watch_plat_d  = 50;             // Durchmesser der runden Uhrenauflage (Ø 35 Withings-Puck + 7.5 mm Rand)
-watch_plat_r  = watch_plat_d / 2;
-watch_col_w   = 18;             // quadratische Saeule (Drucklage x/y)
+// Jeder Halter ist eine handgelenkaehnliche Saeule (watch_col_w x watch_col_d, Eckenradius watch_col_r),
+// um die eine Uhr mit GESCHLOSSENEM Band von oben gelegt wird: das Band umschliesst die Saeule
+// wie ein Handgelenk (Umfang watch_col_perim, rund 161 mm), die Uhr liegt mit der Rueckseite auf
+// dem Ladeadapter an der Vorderflaeche, das Display zeigt nach vorn (12-6 waagerecht, Uhr also
+// seitlich). Die Vorderflaeche ist um watch_lean = 5 Grad nach hinten geneigt (Puck zeigt leicht
+// nach oben); die Saeule ist ein gerades Prisma mit horizontalem Querschnitt, das nach oben um
+// (z - zfl) * tan(watch_lean) nach hinten wandert.
+// Der Ladeadapter sitzt in einer U-Aufnahme in der Vorderflaeche: unten folgt die Tasche dem
+// Adapterumriss (rund bzw. abgerundetes Rechteck), nach oben ist sie als breiter Kanal bis zur
+// Saeulen-Oberkante offen (Druck ohne Stuetzen, Adapter von oben einsetzbar, Kabel laeuft oben
+// heraus). Die Tasche ist watch_depth(i) = Adapterhoehe - watch_proud tief, sodass die
+// Adapter-Oberflaeche watch_proud mm vor der Vorderflaeche steht und die Uhr flach darauf liegt.
+// Weil die Flaeche nach hinten geneigt ist, drueckt das Gewicht den Puck an den Taschenboden.
+// Form: Fuss (drei Rippen 2 x 2,9 mm, 12 mm lang in y, + Fussplatte 10 x 12 x 1,2 mm), Auslauf
+// 10 x 12 -> 52 x 32 (watch_flare_h = 21; in x 45 Grad, in y flacher), Saeule bis watch_top_z() + watch_col_top.
+watch_col_w   = 52;             // Breite der Saeule (x; Halter-Abstand 70 -> 18 mm Luft)
+watch_col_d   = 32;             // Tiefe der Saeule (y, Grundriss)
+watch_col_r   = 4;              // Eckenradius der Saeule im Grundriss
+watch_col_top = 27;             // Saeulen-Ueberstand ueber die Puck-Mitte (haelt das geschlossene Band)
+watch_col_perim = 2 * (watch_col_w + watch_col_d) - (8 - 2 * 3.14159265) * watch_col_r;   // ~161 mm
 watch_foot_w  = fin_tab_l;      // Breite der Fussplatte / Grundriss des 45-Grad-Auslaufs: 10
-watch_flare_h = (watch_col_w - watch_foot_w) / 2;   // 45-Grad-Auslauf vom 10er-Fuss auf die 18er-Saeule: 4
-watch_tilt    = 45;             // Neigung der Auflage nach vorn (Grad; 0 = waagerecht, 45 = schraeg ablesbar)
-watch_overlap = 0.4;            // so tief reicht die Saeule in die geneigte Scheibe (entlang der Auflage-Normalen)
-watch_proud   = 0.4;            // so weit steht der Ladeadapter ueber die Auflage (Uhr liegt auf dem Adapter)
-watch_deck    = 2.5;            // Material unter der Adaptertasche (Taschenboden)
-watch_edge_r  = 1.5;            // Rundung der oberen Aussenkante der Auflage (nur mit round_edges)
-watch_chan_w  = watch_cable + 2.0;           // breiter Kabelschlitz ab Adaptertasche
-watch_neck_w  = watch_cable - 0.1;           // Klemmung im Aussenring (Kabel schnappt von oben hinein)
-watch_neck_y0 = watch_plat_r - 7;            // Beginn der Klemmung (Abstand von der Mitte)
-watch_neck_y1 = watch_plat_r - 4;            // Ende der Klemmung, danach Auslauf zur Kante
+watch_flare_h = max((watch_col_w - watch_foot_w) / 2, (watch_col_d - fin_foot_d) / 2);   // Auslaufhoehe: 21 (x 45 Grad, y flacher)
+watch_lean    = 5;              // Neigung der Saeule nach hinten (Grad; Puck zeigt 5 Grad nach oben)
+watch_proud   = 0.4;            // so weit steht der Ladeadapter ueber die Vorderflaeche (Uhr liegt auf dem Adapter)
+watch_wall    = 3.5;            // Wandstaerke der hohlen Saeule (Seiten und Boden)
+watch_back_min = 3.5;           // Material hinter der Adaptertasche bzw. hinter der Hohlkammer (Rueckwand)
 watch_slots   = [0, 2, 4];      // Spalten der Fin-Reihe: 1., 3. und 5. Spalte (Abstand 70 mm bei base_w = 210)
 
 // Standard-Ladeadapter: [Form (0 = rund, 1 = abgerundetes Rechteck), Breite x, Tiefe y, Hoehe, Eckradius]
 // 1 = Galaxy Watch 7 BT: Samsung EP-OR900, runder Puck Ø 29.3 x 6.8 mm (Uhr Ø 44.4 x 9.7 bzw. Ø 40.4 x 9.7 mm)
 // 2 = Withings ScanWatch: runder Lade-Puck Ø 35 x 9.5 mm (Uhr Ø 42 x 13.7 bzw. Ø 38.4 x 13.2 mm)
-// 3 = Xplora Kidzi: Magnet-Pogo-Stecker, ca. 10 x 20 x 4.5 mm, Kabel +y (Uhr 48 x 41 x 14 mm).
-//     Die Stecker-Maße sind nicht oeffentlich; die Tasche ist grosszuegig (10.4 x 20.4 mm) und
-//     das Kabel wird im Schlitz geklemmt. Groessere Stecker: Werte in watch_adapter anpassen.
+// 3 = Xplora Kidzi: Magnet-Pogo-Stecker, ca. 10 x 20 x 4.5 mm, Kabel nach oben (Uhr 48 x 41 x 14 mm).
+//     Die Stecker-Maße sind nicht oeffentlich; die Tasche ist grosszuegig (10.4 x 20.4 mm).
+//     Groessere Stecker: Werte in watch_adapter anpassen.
 function watch_adapter(i) =
   i == 1 ? [0, 29.3, 29.3, 6.8, 14.65] :
   i == 2 ? [0, 35.0, 35.0, 9.5, 17.5] :
@@ -526,21 +525,27 @@ function watch_adapter(i) =
            [0, 0, 0, 0, 0];
 function watch_pocket_w(i)     = watch_adapter(i)[1] + watch_fit;
 function watch_pocket_d(i)     = watch_adapter(i)[2] + watch_fit;
-function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;            // Tiefe der Adaptertasche ab Auflage-Oberseite (Adapter steht watch_proud ueber)
-function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          // Dicke der Auflage (mit Taschenboden)
-// Auflage-Mitte (Drehpunkt der Neigung) in Teil-Koordinaten; Fuss-Unterkante = 0, Deck-Oberseite = fin_foot_h.
-// watch_h ist die Hoehe der Auflage-Mitte ueber der Deck-Oberseite (Einbaulage).
-function watch_top_z()         = fin_foot_h + watch_h;                         // Auflage-Oberseite (Mitte) im gedrehten Kopf = Drehpunkt
-function watch_floor_l(i)      = -watch_depth(i);                              // Taschenboden im Kopf-Koordinatensystem (Oberseite = 0)
+function watch_depth(i)        = watch_adapter(i)[3] - watch_proud;   // Tiefe der Adaptertasche ab Vorderflaeche
+// Puck-Mitte (Drehpunkt der Uhr) in Teil-Koordinaten; Fuss-Unterkante = 0, Deck-Oberseite = fin_foot_h.
+// watch_h ist die Hoehe der Puck-Mitte ueber der Deck-Oberseite (Einbaulage).
+function watch_top_z()         = fin_foot_h + watch_h;
+function watch_floor_l(i)      = -watch_depth(i);                      // Taschenboden in Kopf-Koordinaten (Vorderflaeche = 0)
+// Saeulen-Mitte y auf Hoehe z: Saeule lehnt sich ab dem Auslauf (zfl) nach hinten
+function watch_col_y(z)        = (z - (fin_base_h + watch_flare_h)) * tan(watch_lean);
+function watch_face_y()        = watch_col_y(watch_top_z()) - watch_col_d / 2;   // Vorderflaeche bei Puck-Mitte
+// Hohlkammer der Saeule (nach oben offen): hinten hinter der Adaptertasche (watch_back_min), rundum watch_wall
+function watch_cav_w()         = watch_col_w - 2 * watch_wall;
+function watch_cav_d()         = watch_col_d - watch_depth(2) - 2 * watch_back_min;
+function watch_cav_yoff()      = watch_depth(2) / 2;   // Mitte der Kammer liegt so weit hinter der Saeulen-Mitte
 // Fuss-Mitten in Einbaulage: x = Mittellinie der k-ten Spalte, y = Mitte der Fin-Reihe i
 // (Vorschau/Standardposition; im Raster sind die Rillen durchgehend, y ist frei waehlbar)
 function watch_x(k) = fin_x0 + fin_tab_x(k) + fin_tab_l / 2;
 function watch_y(i) = fyr(i) + fin_foot_d / 2;
-// Uhrgehaeuse (nur fuer Vorschau/Tests): [Breite x, Tiefe y, Dicke]
+// Uhrgehaeuse (nur fuer Vorschau/Tests), in Kopf-Koordinaten: [Breite x (12-6 waagerecht), Hoehe y, Dicke]
 function watch_case_dims(i) =
   i == 1 ? [44.4, 44.4, 9.7] :
   i == 2 ? [42.0, 42.0, 13.7] :
-  i == 3 ? [41.0, 48.0, 14.0] :
+  i == 3 ? [48.0, 41.0, 14.0] :
            [0, 0, 0];
 
 // 2D-Umriss eines Adapters/einer Tasche (Mitte im Ursprung): rund oder abgerundetes Rechteck
@@ -548,46 +553,44 @@ module watch_shape_2d(w, d, r, round_shape) {
   if (round_shape) circle(d = w, $fn = 48);
   else translate([-w / 2, -d / 2]) polygon(rrect(w, d, r, 0, 8));
 }
-// Kopf-Koordinaten: Auflage-Oberseite = z 0, +z = Display-Normale (in Einbaulage nach vorn/oben),
-// +y = Richtung des Kabelschlitzes. Die Kopf-Module werden mit watch_head_frame(i) geneigt.
-module watch_head_frame(i) { translate([0, 0, watch_top_z()]) rotate([watch_tilt, 0, 0]) children(); }
+// Grundriss der Saeule (2D, Mitte im Ursprung)
+module watch_col_2d() {
+  translate([-watch_col_w / 2, -watch_col_d / 2])
+    polygon(rrect(watch_col_w, watch_col_d, watch_col_r, 0, 8));
+}
+// Grundriss der Hohlkammer (2D, Mitte im Ursprung)
+module watch_cavity_2d() {
+  translate([-watch_cav_w() / 2, -watch_cav_d() / 2])
+    polygon(rrect(watch_cav_w(), watch_cav_d(), 1.5, 0, 4));
+}
+// Kopf-Koordinaten: Vorderflaeche = z 0, +z = Display-Normale (nach vorn, 5 Grad nach oben),
+// +y = Saeulenachse nach oben (entlang der Vorderflaeche), +x = waagerecht. Der Ursprung liegt
+// in der Puck-Mitte auf der Vorderflaeche.
+module watch_head_frame(i) {
+  translate([0, watch_face_y(), watch_top_z()]) rotate([90 - watch_lean, 0, 0]) children();
+}
+// Obere Ende des offenen U-Kanals in Kopf-Koordinaten (etwas ueber die Saeulen-Oberkante hinaus)
+function watch_cut_top() = (watch_col_top + 2) / cos(watch_lean) + 2;
+// U-Aufnahme in der Vorderflaeche: Adapterumriss + senkrechter Kanal nach oben (offen bis zur
+// Saeulen-Oberkante). Extrusion entlang +z (nach vorn) aus der Tasche heraus.
 module watch_pocket_cut(i) {
   a  = watch_adapter(i);
   z0 = watch_floor_l(i);
+  pw = watch_pocket_w(i);
   translate([0, 0, z0])
     linear_extrude(-z0 + 1)
-      watch_shape_2d(watch_pocket_w(i), watch_pocket_d(i), a[4], a[0] == 0);
+      union() {
+        watch_shape_2d(pw, watch_pocket_d(i), a[4], a[0] == 0);
+        translate([-pw / 2, 0]) square([pw, watch_cut_top()]);   // Kanal nach oben offen (Druck, Einsetzen, Kabel)
+      }
 }
-// Offener Kabelschlitz nach +y (Kopf-Koordinaten): breiter Kanal von der Tasche bis zur Klemmung,
-// schmale Klemmung (watch_neck_w), danach wieder breit bis zur Aussenkante. Bis zum Taschenboden.
-module watch_chan_cut(i) {
-  z0 = watch_floor_l(i);
-  h  = -z0 + 1;
-  translate([-watch_chan_w / 2, 0, z0]) cube([watch_chan_w, watch_neck_y0 + 0.01, h]);
-  translate([-watch_neck_w / 2, watch_neck_y0, z0]) cube([watch_neck_w, watch_neck_y1 - watch_neck_y0, h]);
-  translate([-watch_chan_w / 2, watch_neck_y1, z0]) cube([watch_chan_w, watch_plat_r + 1 - watch_neck_y1, h]);
-}
-// Profil der runden Auflage (rotate_extrude, Kopf-Koordinaten): Unterseite flach bei z0, Oberseite
-// bei z1 = 0, obere Aussenkante gerundet
-function watch_profile(R, z0, z1, er, n = 6) =
-  let (m = er > 0.01 ? n : 0)
-  concat([[0, z0], [R, z0]],
-         m > 0 ? [for (k = [0 : m]) [R - er + er * cos(k * 90 / m), z1 - er + er * sin(k * 90 / m)]] : [[R, z1]],
-         [[0, z1]]);
-module watch_head(i) {
-  er = round_edges ? min(watch_edge_r, watch_plat_t(i) / 2) : 0;
-  difference() {
-    rotate_extrude($fn = 64) polygon(watch_profile(watch_plat_r, -watch_plat_t(i), 0, er));
-    watch_pocket_cut(i);
-    watch_chan_cut(i);
-  }
-}
-// Fuss (Rippen + Fussplatte), 45-Grad-Auslauf und Saeule. Die Saeule wird mit der Ebene unter der
-// geneigten Auflage beschnitten (watch_overlap tiefer), damit sie nicht durch die Tasche ragt.
+// Fuss (Rippen + Fussplatte), 45-Grad-Auslauf 10 x 12 -> 52 x 32 und Saeule (nach hinten geneigt),
+// mit der U-Aufnahme in der Vorderflaeche.
 module watch_post(i) {
-  zfl = fin_base_h + watch_flare_h;
-  zhi = watch_top_z() + watch_col_w + 2;
-  intersection() {
+  zfl  = fin_base_h + watch_flare_h;
+  ztop = watch_top_z() + watch_col_top;
+  zcav = zfl + watch_wall;                                                              // Boden der Hohlkammer (Saeule bleibt unten stabil)
+  difference() {
     union() {
       for (j = [0 : fin_ribs - 1])                                                        // drei schmale Rippen in den Rillen
         translate([-fin_tab_l / 2 + fin_rib_x(j), -fin_foot_d / 2 + fin_rib_inset, 0])
@@ -595,28 +598,30 @@ module watch_post(i) {
       // Fussplatte 10 x 12 auf dem Deck; um fin_overlap ueber fin_base_h hinaus, damit sie den Auslauf ueberlappt
       translate([-fin_tab_l / 2, -fin_foot_d / 2, fin_foot_h])
         cube([fin_tab_l, fin_foot_d, fin_flange_t + fin_overlap]);
-      hull() {                                                                            // 45-Grad-Auslauf 10 -> 18
-        translate([0, 0, fin_base_h]) linear_extrude(0.02) square(watch_foot_w, center = true);
-        translate([0, 0, zfl - 0.02]) linear_extrude(0.02) square(watch_col_w, center = true);
+      hull() {                                                                            // 45-Grad-Auslauf 10 x 12 -> 52 x 32
+        translate([-watch_foot_w / 2, -fin_foot_d / 2, fin_base_h])
+          cube([watch_foot_w, fin_foot_d, 0.02]);
+        translate([0, watch_col_y(zfl - 0.02), zfl - 0.02]) linear_extrude(0.02) watch_col_2d();
       }
-      translate([-watch_col_w / 2, -watch_col_w / 2, zfl - 0.02])
-        cube([watch_col_w, watch_col_w, zhi - zfl + 0.04]);                               // Saeule 18 x 18
+      hull() {                                                                            // Saeule, nach hinten geneigt (setzt am Auslauf bei zfl an)
+        translate([0, watch_col_y(zfl), zfl]) linear_extrude(0.02) watch_col_2d();
+        translate([0, watch_col_y(ztop - 0.04), ztop - 0.04]) linear_extrude(0.04) watch_col_2d();
+      }
     }
-    // Halbraum unter der geneigten Auflagen-Unterseite (Kopf-Koordinaten z <= -watch_plat_t + watch_overlap)
-    translate([0, 0, watch_top_z()]) rotate([watch_tilt, 0, 0])
-      translate([-400, -400, -800])
-        cube([800, 800, 800 - watch_plat_t(i) + watch_overlap]);
+    watch_head_frame(i) watch_pocket_cut(i);
+    // Hohlkammer (nach oben offen, Kammerboden zcav): spart Material, die Wand bleibt 3,5 mm stark
+    hull() {
+      translate([0, watch_col_y(zcav) + watch_cav_yoff(), zcav]) linear_extrude(0.02) watch_cavity_2d();
+      translate([0, watch_col_y(ztop + 1) + watch_cav_yoff(), ztop + 1]) linear_extrude(0.02) watch_cavity_2d();
+    }
   }
 }
-// Uhrenhalter i in Drucklage = Einbaulage (Fuss-Rippen unten auf dem Druckbett, geneigte Auflage oben)
+// Uhrenhalter i in Drucklage = Einbaulage (Fuss-Rippen unten auf dem Druckbett, Saeule oben)
 module watch(i) {
-  union() {
-    watch_post(i);
-    watch_head_frame(i) watch_head(i);
-  }
+  watch_post(i);
 }
 // Ladeadapter und Uhr (nur Vorschau/Tests, Halter-Koordinaten): Adapter steht auf dem Taschenboden,
-// Uhr liegt flach auf dem Adapter (Rueckseite bei watch_proud ueber der Auflage, Display nach vorn/oben).
+// Uhr liegt flach auf dem Adapter (Rueckseite bei watch_proud vor der Vorderflaeche, Display nach vorn).
 module watch_adapter_demo(i) {
   a = watch_adapter(i);
   watch_head_frame(i) translate([0, 0, watch_floor_l(i)])
@@ -686,13 +691,16 @@ assert(holder_d >= 3 && holder_d <= 8, "holder_d muss zwischen 3 und 8 liegen");
 assert(watch_row >= 0 && watch_row <= n_slots + 1, "watch_row muss zwischen 0 und n_slots + 1 liegen");
 assert(watch_row == 0 || watch_slots_free(watch_row),
        "Die Fin-Reihe mit den Uhrenhaltern braucht Platz: zwei Fächer davor und zwei dahinter leer (slot = none; z.B. n_slots = 8, watch_row = 9)");
-assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_plat_d + 2,
+assert(watch_row == 0 || 2 * (fin_tab_l + fin_tab_gap) >= watch_col_w + 2,
        "Drei Uhrenhalter nebeneinander brauchen mehr Platz zwischen den Fin-Spalten (base_w erhoehen)");
 assert(watch_h >= 70 && watch_h <= 90,
-       "watch_h muss zwischen 70 und 90 mm liegen (die Uhrenauflage muss ueber die 40-mm-Fins der Nachbarreihen reichen)");
-assert(watch_top_z() - watch_col_w / 2 - (watch_plat_t(2) - watch_overlap) * sqrt(2) >= fin_base_h + watch_flare_h + 1,
-       "watch_h zu klein fuer die geneigte Uhrenauflage (die Saeule endet vor dem Auslauf)");
-assert(watch_cable >= 2.5 && watch_cable <= 5, "watch_cable muss zwischen 2.5 und 5 mm liegen");
+       "watch_h muss zwischen 70 und 90 mm liegen (die Uhr mit geschlossenem Band muss ueber die Saeule passen)");
+assert(watch_top_z() >= fin_base_h + watch_flare_h + 10,
+       "watch_h zu klein fuer die Saeule (die Puck-Mitte muss ueber dem Auslauf liegen)");
+assert(watch_col_w - 2 * watch_col_r >= max(watch_pocket_w(1), watch_pocket_w(2), watch_pocket_w(3)) + 4,
+       "Saeule zu schmal fuer die Adapter-Aufnahme (watch_col_w erhoehen)");
+assert(watch_col_d >= watch_depth(2) + 2 * watch_back_min + 4,
+       "Saeule zu flach fuer Adapter-Aufnahme und Hohlkammer (watch_col_d erhoehen)");
 
 // Summe der Langloch-Breiten 0..k (k = -1 -> 0)
 function cable_len(k, i = 0, s = 0) = (i > k || i >= len(cable_slots_list)) ? s : cable_len(k, i + 1, s + cable_slots_list[i][0]);
@@ -1653,8 +1661,8 @@ module layout() {
   }
   color("#c3cad1")                                                         // Uhrenhalter (rechts neben der Schublade)
     for (m = [0 : len(watch_slots) - 1])
-      translate([xc + body_w + g + watch_plat_r,
-                 base_d + g + watch_plat_r + m * (watch_plat_d + g), 0]) watch(m + 1);
+      translate([xc + body_w + g + watch_col_w / 2,
+                 base_d + g + watch_col_d / 2 + m * (watch_col_d + g), 0]) watch(m + 1);
 }
 
 module assembly() {
@@ -1690,7 +1698,7 @@ echo(str("Stueckliste: Bodenplatte x1, Platte x", drawer_levels, ", Rack-Platte 
          ", Seitenwand Schubladen-Kasten links x", drawer_levels, ", Seitenwand Schubladen-Kasten rechts (Spiegelbild) x", drawer_levels, ", Netzteil-Wand vorn/hinten x2, Netzteil-Wand links x1, Netzteil-Wand rechts x1,",
          " Fin Standard x", n_std_fins, ", Fin hinter Tablet-Fach x", n_tab_fins, ", Blende x", drawer_levels, ", Boden Schublade x", drawer_levels,
          ", Seitenwand Schublade links x", drawer_levels, ", Seitenwand Schublade rechts (Spiegelbild) x", drawer_levels, ", Rueckwand Schublade x", drawer_levels, ", Rolle x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein Rillen-Fuss (10 x 12 mm, 3 durchgehende Rippen), Auflage 45 Grad nach vorn geneigt",
+echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein Rillen-Fuss (10 x 12 mm, 3 durchgehende Rippen), Saeule 52 x 32 mm (Band umlaufend, geschlossen von oben aufgelegt), Puck vorn offen",
          watch_row > 0 ? str("; montiert in Fin-Reihe ", watch_row, " (Spalten 1, 3, 5 statt Fin)") : " (watch_row = 0: nicht montiert)"));
 echo("Rillen: 5 Spalten x 3 schmale Rillen (2,1 mm breit) durchgehend von vorn nach hinten - Fins/Uhrenhalter entlang y frei steckbar");
 if (rack_d > base_d + fin_foot_d + rack_t / 2 + 1)

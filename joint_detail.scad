@@ -11,7 +11,7 @@
 //   which = "stop"        : Auszugssperre - Fanglasche am Boden vor dem Anschlagblock der Kastenwand
 //   which = "holder"      : Kabelhalter oben auf den Fin-Oberkanten (Oeffnung nach oben) mit Demokabeln, Uebersicht von rechts
 //   which = "holder_close": Kabelhalter zweier Fins mit Demokabeln (Nahaufnahme)
-//   which = "watches"     : die drei Uhrenhalter nebeneinander (Spalten 0, 2, 4, 45 Grad geneigt) mit Ladeadaptern und Uhren
+//   which = "watches"     : die drei Uhrenhalter nebeneinander (Spalten 0, 2, 4, Saeule mit Band, Puck vorn) mit Ladeadaptern und Uhren
 //   which = "watch_rack"  : die drei Uhrenhalter in der hintersten Fin-Reihe der Rack-Platte, mit Adaptern und Uhren
 // Hinweis: Die Schnittbilder (intersection mit einem duennen Schnittwuerfel je Teil) werden im
 // Vorschau-Modus gerendert (ohne --render): nur dort faerbt OpenSCAD jedes Teil in seiner Farbe,

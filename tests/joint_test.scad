@@ -40,8 +40,8 @@
 //   watch_fit      Ladeadapter (Galaxy EP-OR900, Withings-Puck, Xplora-Pogo) 0,05 mm angehoben in den Uhrenhaltern (leer)
 //   watch_cases    Uhrgehaeuse auf den Adaptern gegen die Uhrenhalter (leer)
 //   watch_rack     drei Uhrenhalter in einer Fin-Reihe gegen die Rack-Platte (leer)
-//   watch_foot     Fuss-Rippen der drei Uhrenhalter in der Rillenschicht der Rack-Platte (erwartet ca. 0,5 cm^3)
-//   watch_fins     die drei Uhrenhalter (geneigt) gegen alle uebrigen Fins (auch den hohen hinter einem Tablet-Fach; leer)
+//   watch_foot     Fuss-Rippen der drei Uhrenhalter in der Rillenschicht der Rack-Platte (erwartet ca. 0,6 cm^3)
+//   watch_fins     die drei Uhrenhalter (Saeule, Band umlaufend) gegen alle uebrigen Fins (auch den hohen hinter einem Tablet-Fach; leer)
 //   watch_side_by_side  drei Uhrenhalter nebeneinander in den Schlitzen 0, 2, 4: keine Ueberlappung (leer)
 // organizer.scad per include laden: alle Variablen und Module sind verfuegbar, und -D ueberschreibt auch
 // Modellparameter (Variantentests, z. B. -D drawer_h=140 -D n_slots=4). no_output unterdrueckt die Ausgabe.

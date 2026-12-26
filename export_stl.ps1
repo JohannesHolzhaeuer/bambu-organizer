@@ -6,7 +6,8 @@
   (rack_plate, zweischichtig mit Waben- und Rillenschicht, 15 durchgehende schmale Rillen
   von vorn nach hinten, mit Zapfen, zum Drucken gewendet).
   Die drei Uhrenhalter (watch_galaxy, watch_withings, watch_xplora) stehen zum Drucken
-  aufrecht auf ihrem Rillen-Fuss (Rippen + Fussplatte, Druckhöhe 89,8 mm).
+  aufrecht auf ihrem Rillen-Fuss (Rippen + Fussplatte, Druckhöhe 99,9 mm); die
+  Saeule nimmt das geschlossene Uhrenband auf, der Lade-Puck sitzt vorn in der U-Aufnahme.
 
   Aufruf (im Projektordner):   pwsh -File .\export_stl.ps1
   Einzelne Teile:              pwsh -File .\export_stl.ps1 -Parts fin,fin_rear

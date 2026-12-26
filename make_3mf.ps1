@@ -19,12 +19,12 @@
     plate_9.3mf    4 Fins
     plate_10.3mf   3 Fins (davon der hohe Tablet-Fin)
     plate_11.3mf   3 Uhrenhalter (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), aufrecht,
-                    45 Grad geneigte Auflage
+                    Saeule mit offener U-Aufnahme (Band um die Saeule)
 
   Aufruf (im Projektordner):   pwsh -File .\make_3mf.ps1
   Optional:                    pwsh -File .\make_3mf.ps1 -Open   (öffnet Bambu Studio direkt)
 
-  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.3.3mf erzeugt (alle
+  Zusaetzlich wird das Gesamtprojekt plates/smartphone-organizer_v6.4.3mf erzeugt (alle
   Platten in einer Bambu-Studio-Projektdatei): in Bambu Studio oeffnen, Drucker,
   Filament und Prozess waehlen, alle Platten slicen und das Projekt speichern -
   die gespeicherte Datei ist das Druckprofil (3mf) fuer den MakerWorld-Upload.
@@ -43,7 +43,7 @@ param(
   [string]$PrinterId     = 'Bambu Lab P1S 0.4 nozzle',      # Drucker-Profil (Bambu Studio Systemprofil),
   [string]$ProcessId     = '0.20mm Standard @BBL X1C',      # Prozess-Profil (P1S nutzt die X1C-Profile),
   [string]$FilamentId    = 'Bambu PLA Basic @BBL P1S 0.4 nozzle',   # Filament-Profil
-  [string]$Version       = '6.3',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
+  [string]$Version       = '6.4',  # Version im Dateinamen des Gesamtprojekts (smartphone-organizer_v<Version>.3mf)
   [switch]$Open
 )
 $ErrorActionPreference = 'Stop'
