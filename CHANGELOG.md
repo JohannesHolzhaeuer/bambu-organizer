@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.3.0...v6.4.0) (2026-12-26)
+
+
+### Features
+
+* Uhrenhalter als Saeule fuer geschlossene Uhrenbaender (Puck vorn) ([34caf2e](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/34caf2e8b850fd7027d432e83668130d099fd763))
+
 ## [6.3.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.2.0...v6.3.0) (2026-12-26)
 
 
