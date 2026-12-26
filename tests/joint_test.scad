@@ -8,7 +8,7 @@
 //   openscad --render -D which=<test> -o out.stl joint_test.scad
 //   level1         Bodenplatte / Waende der Schubladen-Ebene (Zapfen in den Taschen, leer)
 //   engage_base    Zapfenvolumen der untersten Waende innerhalb der Platten-Dicke = in den Taschen der Bodenplatte
-//                  (erwartet ca. 1,8 cm^3: 6 Zapfen des offenen Kastens, je 10 x 5 x 6 mm abzueglich Anfasung)
+//                  (erwartet ca. 1,1 cm^3: 6 schmale Zapfen des offenen Kastens, je 10 x 3 x 6 mm abzueglich Anfasung)
 //   corners        Eck-Ausklinkungen Netzteil-Kasten: Vorder-/Rueckwand gegen Seitenwaende (leer)
 //   corners_open   Ecken Schubladen-Kasten (vorn offen, leer)
 //   stack          Zapfen Schubladen-Kasten gegen Platte + Netzteil-Waende darueber (leer)
@@ -26,7 +26,7 @@
 //   drawer_parts   Schubladen-Teile untereinander (leer)
 //   two_levels     zweite Schubladen-Ebene: Zapfen der Waende oben in den Taschen der Waende darunter (leer)
 //   engage_stack   Zapfenvolumen der Netzteil-Waende unter der Netzteil-Platte, in den Taschen der
-//                  Schubladen-Kasten-Waende darunter (erwartet ca. 1,2 cm^3)
+//                  Schubladen-Kasten-Waende darunter (erwartet ca. 0,7 cm^3, schmale Zapfen)
 //   engage_rack    Zapfenvolumen der Rack-Platte unterhalb ihrer Unterseite, in den geschlossenen
 //                  Taschen der Netzteil-Waende (schmale Zapfen, erwartet ca. 0,7 cm^3)
 //   engage_fin     Fins 0,1 mm in die Rack-Platte gedrueckt (erwartet > 0, sonst fehlt der Auflage-Kontakt)
@@ -35,8 +35,9 @@
 //   holder_pad     Ring-Koerper im Blatt/Sattel verankert (erwartet > 0, sonst haengt der Halter frei)
 //   cable_wall     Kabel-Langloecher: ein Pruefklotz in der Groesse jedes Loches gegen die Netzteil-Kabel-Wand
 //                  (leer = die Loecher gehen durch; die Wand hat keine Zellen im Lochbereich)
-//   pocket_closed  geschlossene Taschen der Netzteil-Wand: an Aussen- und Innenflaeche steht im Taschenbereich
-//                  Material (erwartet > 0; leer waere ein offener Schlitz durch die ganze Wand)
+//   pocket_closed  geschlossene Taschen aller sechs Wandtypen (Schubladen-Kasten hinten/links/rechts,
+//                  Netzteil vorn/hinten, links, rechts mit Kabel): an Aussen- und Innenflaeche steht im
+//                  Taschenbereich jeder Wand Material (erwartet ca. 0,10 cm^3; leer waere ein offener Schlitz)
 //   watch_fit      Ladeadapter (Galaxy EP-OR900, Withings-Puck, Xplora-Pogo) 0,05 mm angehoben in den Uhrenhaltern (leer)
 //   watch_cases    Uhrgehaeuse auf den Adaptern gegen die Uhrenhalter (leer)
 //   watch_rack     drei Uhrenhalter in einer Fin-Reihe gegen die Rack-Platte (leer)
@@ -73,6 +74,15 @@ module cable_plugs() {
   for (s = cable_slot_list())
     translate([base_w - rim_w - wall - 1, s[0], walls_z(psu_level_z()) + s[1]])
       rotate([0, 0, 90]) rotate([90, 0, 0]) lslot(s[2], s[3], wall + 2);
+}
+
+module wall_probe(k) {
+  if (k == 0) wall_back();
+  else if (k == 1) wall_side();
+  else if (k == 2) wall_side_r();
+  else if (k == 3) psu_wall_fb();
+  else if (k == 4) psu_wall_side();
+  else psu_wall_cable();
 }
 
 if (which == "level1") intersection() { lv_base_plate(); lv_base_walls(); }
@@ -116,14 +126,25 @@ else if (which == "engage_rack")  intersection() { rack_at(rack_z()); below(rack
 else if (which == "engage_fin")   intersection() { translate([0, 0, -0.1]) rack_fins(rack_z()); rack_at(rack_z()); }
 // Kabel-Langloecher: Pruefklotz in Lochgroesse durch die Kabel-Wand (leer = Loch frei, kein Zell-Rand im Loch)
 else if (which == "cable_wall")  intersection() { cable_plugs(); wall_right_placed(walls_z(psu_level_z()), true); }
-// geschlossene Taschen der Netzteil-Waende: im Taschenbereich ist an beiden Wandflaechen Material
+// geschlossene Taschen aller Waende: im Taschenbereich ist an beiden Wandflaechen jeder Wand Material
 else if (which == "pocket_closed") union() {
-  for (zs = [[0.2, 0.5], [wall - 0.7, 0.5]])
-    intersection() {
-      psu_wall_side();
-      translate([tp_side_c[0] - tenon_l / 2, pw_h - notch_h + 0.2, zs[0]])
-        cube([tenon_l, notch_h - 0.4, zs[1]]);
-    }
+  // [Wandtyp (wall_probe), Laenge, Hoehe, erste Zapfenmitte in Wand-Koordinaten, Spiegelbild]
+  specs = [
+    [0, base_w - 2 * rim_w, dw_h, tp_long_o[0], false],   // wall_back
+    [1, side_open, dw_h, tp_side_o[0], false],            // wall_side
+    [2, side_open, dw_h, tp_side_o[0], true],             // wall_side_r
+    [3, base_w - 2 * rim_w, pw_h, tp_long_o[0], false],   // psu_wall_fb
+    [4, side_closed, pw_h, tp_side_c[0], false],          // psu_wall_side
+    [5, side_closed, pw_h, tp_side_c[0], true]            // psu_wall_cable
+  ];
+  for (sp = specs)
+    translate([sp[0] * 20, 0, 0])   // versetzt, damit sich die sechs Pruefkoerper nicht ueberlagern
+      for (zs = [[0.1, 0.3], [wall - 0.4, 0.3]])
+        intersection() {
+          wall_probe(sp[0]);
+          translate([(sp[4] ? sp[1] - sp[3] : sp[3]) - tenon_l / 2, sp[2] - notch_h + 0.2, zs[0]])
+            cube([tenon_l, notch_h - 0.4, zs[1]]);
+        }
 }
 else if (which == "holder_cable") union() {
   intersection() { fin_std(); holder_cable(fin_h, fin_holder_shift_std()); }
