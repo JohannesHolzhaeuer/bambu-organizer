@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.2.0...v6.3.0) (2026-12-26)
+
+
+### Features
+
+* durchgehende Rillen in der Rack-Platte, Fins frei platzierbar ([4b1871f](https://github.com/JohannesHolzhaeuer/smartphone-organizer/commit/4b1871fd8173fe451de40d220bb8a6faaa7e4be0))
+
 ## [6.2.0](https://github.com/JohannesHolzhaeuer/smartphone-organizer/compare/v6.1.0...v6.2.0) (2026-12-25)
 
 
