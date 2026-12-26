@@ -1,5 +1,5 @@
 /* =====================================================================
-   Multi-Device-Ladestation v6.2 - parametrisches Stecksystem
+   Multi-Device-Ladestation v6.3 - parametrisches Stecksystem
    =====================================================================
 
    Fuer Smartphones, Powerbanks und Tablets in Huellen. Die Geraete
@@ -10,7 +10,7 @@
    Customizer): Alle Stellparameter stehen in Customizer-Abschnitten
    (Blockkommentare der Form [Name]), die daraus berechneten Werte
    folgen dahinter. Die Standardwerte
-   erzeugen das Modell v6.2 (3 Smartphones 6", 2 Powerbanks,
+   erzeugen das Modell v6.3 (3 Smartphones 6", 2 Powerbanks,
    1 Tablet 10"); drei optionale Uhrenhalter mit Ladeadapter-Aufnahme
    sind eigene Druckteile (watch_row = 0: nicht montiert). Zum Drucken
    unter "Ausgabe" ein Teil waehlen und als STL laden; "Zusammenbau"
@@ -43,10 +43,11 @@
          Waende, die die Zapfen von allen vier Seiten umfassen (nur nach
          oben offen).
     5. Fin -> Rack-Platte (Deckel): Die Rack-Platte ist zweischichtig -
-       unten eine Wabenschicht, darueber eine Rillenschicht. Je Fin-Reihe
-       liegen 5 Spalten nebeneinander, je Spalte 3 schmale Rillen
-       hintereinander (10 x 2 mm); die Fins haben passende schmale Rippen
-       mit einer Fussplatte auf dem Deck.
+       unten eine Wabenschicht, darueber eine Rillenschicht. Darin liegen
+       5 Spalten nebeneinander, je Spalte 3 schmale Rillen (2 mm breit)
+       durchgehend von vorn nach hinten; die Fins haben passende schmale
+       Rippen mit einer Fussplatte auf dem Deck und lassen sich entlang
+       der Rillen frei positionieren (Abstand selbst festlegen).
      6. Schublade: Blende mit Taschen, Seitenwaende, Rueckwand mit
         Ausklinkungen, Boden mit Nut und Feder (steckt in der Blende) - ebenfalls nur gesteckt.
     Rechte Waende: Die rechten Seitenwaende des Schubladen-Kastens und der
@@ -115,9 +116,11 @@
    Halter fuer Galaxy Watch 7 BT (runder Ladeadapter Samsung EP-OR900),
    Withings ScanWatch (runder Lade-Puck) und Xplora Kidzi (Magnet-Pogo-
    Ladekabel). Jeder Halter hat EINEN Fuss im Rillenraster (eine Spalte
-   mit drei schmalen Rippen, wie ein Fin-Fuss) und steckt in einer der
-   fuenf Spalten einer Fin-Reihe; drei Halter stehen nebeneinander in den
+   mit drei durchgehenden schmalen Rippen, wie ein Fin-Fuss) und steckt
+   in einer der fuenf Spalten; drei Halter stehen nebeneinander in den
    Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210) statt des Fins.
+   Die Rillen laufen durchgehend von vorn nach hinten, sodass Fin- und
+   Uhrenhalter-Reihen frei entlang der Rillen gesteckt werden koennen.
    Oben traegt jeder Halter eine runde Auflage (watch_plat_d = 50 mm), die
    um 45 Grad nach vorn geneigt ist (watch_tilt), sodass die Uhr schraeg
    nach vorn/oben schaut und man das Display beim Laden ablesen kann. Die
@@ -318,26 +321,31 @@ tp_long_o = [for (p = tp_long) p - rim_w];            // lange Waende (Wand begi
 tp_side_o = [for (p = tp_side) p - rim_w];            // offener Kasten (Wand beginnt bei Kasten-y = rim_w): 11 / 128
 tp_side_c = [for (p = tp_side) p - yf_closed];       // geschlossener Kasten (Wand beginnt bei yf_closed): 8,3 / 125,3
 
-// ------------------------------- Rack (v6.2: Wabenschicht + Rillenschicht) -------------------------------
+// ------------------------------- Rack (v6.3: Wabenschicht + Rillenschicht mit durchgehenden Rillen) -------------------------------
 // Die Rack-Platte ist jetzt zweischichtig: unten die Wabenschicht (plate_t, Waben wie die
 // uebrigen Platten, unter den Fussflaechen massiv), darueber die Rillenschicht (tab_h = plate_t).
 // Die Fin-Fuesse sind keine Quadrate mehr, sondern schmale Rippen (fin_tabs = 5 Spalten
-// nebeneinander, fin_grooves_y = 3 Rippen hintereinander je Spalte); sie stecken in ebenso
-// schmalen Rillen, die nur in die obere Schicht geschnitten sind (Rillenboden = Wabenschicht).
+// nebeneinander, fin_ribs = 3 Rippen nebeneinander je Spalte). Die Rippen laufen in
+// Einbaulage von vorn nach hinten (y) und stecken in 15 durchgehenden schmalen Rillen,
+// die nur in die obere Schicht geschnitten sind (Rillenboden = Wabenschicht). Die Rillen
+// laufen von vorn bis hinten durch, ohne Unterbrechung: Fins und Uhrhalter lassen sich
+// entlang der Rillen frei positionieren, der Abstand zwischen ihnen ist frei waehlbar.
 // Die Uhrhalter nutzen dasselbe Rillenraster: eine Spalte (3 Rippen) je Halter.
 tab_h      = plate_t;         // Hoehe der Rillenschicht = Hoehe der Fuss-Rippen
 rack_t     = plate_t + tab_h; // Gesamtdicke der Rack-Platte: 6 (Wabenschicht + Rillenschicht)
 fin_h_std  = fin_h;           // Hoehe der Standard-Fins
 fin_sh     = 8;               // Auflage: so lang liegt jedes Blatt-Ende auf der Platte (der Fuss ist entsprechend kuerzer)
-fin_tabs   = 5;               // Spalten je Fin (= 5 Rillen nebeneinander in der Rack-Platte)
-fin_tab_l  = 10;              // Laenge einer Fuss-Rippe (Laengsrichtung x)
-fin_foot_d = 12;              // Tiefe des Fussbereichs (Rillenstreifen) quer zur Fin-Richtung y
-fin_grooves_y = 3;            // Rippen/Rillen hintereinander je Spalte
-fin_rib_w  = 2;               // Breite einer schmalen Rippe/Rille (y)
-fin_rib_gap = (fin_foot_d - fin_grooves_y * fin_rib_w) / (fin_grooves_y + 1);   // Rand/Steg zwischen den Rippen: 1,5
-function fin_rib_y(j) = fin_rib_gap + j * (fin_rib_w + fin_rib_gap);             // Anfang der j-ten Rippe im Streifen
+fin_tabs   = 5;               // Spalten je Fin (= 5 Gruppen nebeneinander in der Rack-Platte)
+fin_tab_l  = 10;              // Breite einer Fussplatte / Spalte (Laengsrichtung x)
+fin_foot_d = 12;              // Tiefe des Fussbereichs (Rippen laufen in y = Drucklage z)
+fin_ribs   = 3;               // schmale Rippen/Rillen nebeneinander je Spalte (5 x 3 = 15 durchgehende Rillen)
+fin_rib_w  = 2;               // Breite einer schmalen Rippe/Rille (x)
+fin_rib_gap = (fin_tab_l - fin_ribs * fin_rib_w) / (fin_ribs + 1);               // Rand/Steg zwischen den Rippen: 1,0
+function fin_rib_x(j) = fin_rib_gap + j * (fin_rib_w + fin_rib_gap);             // Anfang der j-ten Rippe in der Spalte: 1 / 4 / 7
 fin_flange_t = 1.2;           // Fussplatte auf der Rack-Platte (verbindet die Rippen mit Blatt/Saeule; 3 Perimeter)
 fin_overlap  = 0.02;          // Ueberlappung der Fussplatte mit Blatt/Auslauf (eine geschlossene Schale; Auflage +0,02)
+fin_rib_embed = 0.2;          // Rippen ragen so weit in die Fussplatte (volle Verschmelzung, eine Schale)
+fin_rib_inset = 0.02;         // Rippen enden so weit vor den Stirnkanten der Fussplatte (keine kantengleichen Flaechen)
 fin_foot_h = tab_h - fit;     // Hoehe der Fuss-Rippen (unten fit Luft zum Rillenboden)
 fin_base_h = fin_foot_h + fin_flange_t;   // Hoehe der Fussplatten-Oberseite im Druckteil (Blatt/Saeule beginnen hier)
 fin_r      = 6;               // Radius der abgerundeten oberen Ecken der Fins (Seitenprofil)
@@ -384,9 +392,9 @@ cable_y1    = base_d - rim_w - wall - fit;     // und hinten
 
 // y-Vorderkante des i-ten Fins (vorn = 0)
 function fy(i) = i <= 0 ? 0 : fy(i - 1) + fin_t + slots[i - 1];
-// Rack-Tiefe: Rand + Fachbreiten + (n_slots + 1) Fins + Rillenstreifen (fin_foot_d) + halbe
+// Rack-Tiefe: Rand + Fachbreiten + (n_slots + 1) Fins + Fussstreifen (fin_foot_d) + halbe
 // Plattendicke (rack_t/2, damit die Rillen innerhalb der gerundeten Deckflaeche liegen).
-// Der hinterste Fussstreifen endet an der Hinterkante der Deckflaeche.
+// Der hinterste Fussstreifen endet rack_t/2 vor der Hinterkante der Deckflaeche.
 rack_d = rim_w + fy(n_slots) + fin_foot_d + rack_t / 2;   // 160,4 (Blatt-Rueckkante bei 148,3)
 
 // ---------------------- Rollen, Schienen, Auszugssperre (v4.4) ----------------------
@@ -469,11 +477,12 @@ function fin_holder_shift(i) =
 function fin_holder_shift_std() = max([for (d = [phone, pbank]) fin_holder_shift_dev(d, slot_ph, fin_h)]);   // Standard-Fin: kein Tablet-Fach davor
 function fin_holder_shift_tab() = fin_holder_shift_dev(tablet, slot_tab, fin_h_tab);                           // Fin hinter einem Tablet-Fach
 
-// ------------------------------ Uhrenhalter (v6.2) ------------------------------
+// ------------------------------ Uhrenhalter (v6.3: durchgehende Rippen, frei platzierbar) ------------------------------
 // Drei Uhrenhalter mit je EINEM Fuss im Rillenraster der Rack-Platte: eine Spalte (10 mm breit)
-// mit drei schmalen Rippen hintereinander (wie ein Fin-Fuss, aber nur eine Spalte). Sie stecken
-// in drei der fuenf Spalten EINER Fin-Reihe (statt des Fins), nebeneinander in den Spalten 0, 2
-// und 4 (Abstand 70 mm bei base_w = 210).
+// mit drei schmalen, durchgehenden Rippen nebeneinander (wie ein Fin-Fuss, aber nur eine
+// Spalte). Sie stecken in drei der fuenf Spalten (statt des Fins), nebeneinander in den
+// Spalten 0, 2 und 4 (Abstand 70 mm bei base_w = 210); ihre Lage in Fin-Reihenrichtung (y)
+// ist wie bei den Fins frei entlang der durchgehenden Rillen waehlbar.
 // Oben traegt jeder Halter eine runde Auflage (watch_plat_d), die um watch_tilt = 45 Grad nach
 // vorn geneigt ist: die Uhr schaut schraeg nach vorn/oben, sodass man das Display beim Laden
 // ablesen kann. Die Tasche nimmt den Standard-Ladeadapter auf; er wird von oben eingesetzt und
@@ -483,8 +492,8 @@ function fin_holder_shift_tab() = fin_holder_shift_dev(tablet, slot_tab, fin_h_t
 // Rueckseite (+y, in Einbaulage schraeg nach oben/hinten) durch einen offenen Kabelschlitz aus;
 // im Aussenring ist der Schlitz auf watch_cable - 0.1 mm verengt (Kabel eindruecken, klemmt den
 // Adapter fest).
-// Form der Halter: Druckteil = Einbaulage. Fuss: Rippen (2,9 mm) in den Rillen, darueber eine
-// Fussplatte 10 x 12 x 1,2 mm auf dem Deck; 45-Grad-Auslauf 10 -> 18, Saeule 18 x 18, die
+// Form der Halter: Druckteil = Einbaulage. Fuss: drei Rippen (2 x 2,9 mm, 12 mm lang in y)
+// in den Rillen, darueber eine Fussplatte 10 x 12 x 1,2 mm auf dem Deck; 45-Grad-Auslauf 10 -> 18, Saeule 18 x 18, die
 // schraeg unter der geneigten Auflage endet. Die Auflage selbst ist eine 45-Grad-geneigte
 // Scheibe: ihre Unterseite liegt in einer 45-Grad-Ebene (druckbar ohne Stuetzen), die Saeule
 // ist mit derselben Ebene beschnitten und reicht watch_overlap in die Scheibe hinein.
@@ -523,7 +532,8 @@ function watch_plat_t(i)       = max(8, watch_depth(i) + watch_deck);          /
 // watch_h ist die Hoehe der Auflage-Mitte ueber der Deck-Oberseite (Einbaulage).
 function watch_top_z()         = fin_foot_h + watch_h;                         // Auflage-Oberseite (Mitte) im gedrehten Kopf = Drehpunkt
 function watch_floor_l(i)      = -watch_depth(i);                              // Taschenboden im Kopf-Koordinatensystem (Oberseite = 0)
-// Fuss-Mitten in Einbaulage: x = Mittellinie der k-ten Spalte der Fin-Reihe, y = Mitte des Rillenstreifens i
+// Fuss-Mitten in Einbaulage: x = Mittellinie der k-ten Spalte, y = Mitte der Fin-Reihe i
+// (Vorschau/Standardposition; im Raster sind die Rillen durchgehend, y ist frei waehlbar)
 function watch_x(k) = fin_x0 + fin_tab_x(k) + fin_tab_l / 2;
 function watch_y(i) = fyr(i) + fin_foot_d / 2;
 // Uhrgehaeuse (nur fuer Vorschau/Tests): [Breite x, Tiefe y, Dicke]
@@ -579,9 +589,9 @@ module watch_post(i) {
   zhi = watch_top_z() + watch_col_w + 2;
   intersection() {
     union() {
-      for (j = [0 : fin_grooves_y - 1])                                                   // drei schmale Rippen in den Rillen
-        translate([-fin_tab_l / 2, fin_rib_y(j) - fin_foot_d / 2, 0])
-          cube([fin_tab_l, fin_rib_w, fin_foot_h]);
+      for (j = [0 : fin_ribs - 1])                                                        // drei schmale Rippen in den Rillen
+        translate([-fin_tab_l / 2 + fin_rib_x(j), -fin_foot_d / 2 + fin_rib_inset, 0])
+          cube([fin_rib_w, fin_foot_d - 2 * fin_rib_inset, fin_foot_h + fin_rib_embed]);
       // Fussplatte 10 x 12 auf dem Deck; um fin_overlap ueber fin_base_h hinaus, damit sie den Auslauf ueberlappt
       translate([-fin_tab_l / 2, -fin_foot_d / 2, fin_foot_h])
         cube([fin_tab_l, fin_foot_d, fin_flange_t + fin_overlap]);
@@ -951,21 +961,29 @@ module base_plate_p() { base_plate(); }
 //    unten Wabenschicht (plate_t, Waben wie die uebrigen Platten; unter den
 //    Fussflaechen und Zapfen massiv),
 //    darueber Rillenschicht (tab_h = plate_t) mit den schmalen Rillen.
-//  Je Fin-Reihe: 5 Spalten (fin_tabs) nebeneinander, je Spalte fin_grooves_y (3)
-//  schmale Rillen (fin_tab_l x fin_rib_w) hintereinander; die Uhrhalter nutzen
-//  je eine Spalte. Die Rillen sind nur in die obere Schicht geschnitten, der
-//  Rillenboden ist die massive untere Schicht. Dazu acht schmale Zapfen
-//  (deck_tenon_w x tenon_l, grip mm) an der Unterseite fuer die geschlossenen
-//  Taschen an der Oberkante der Netzteil-Waende.
+//  5 Spalten (fin_tabs) nebeneinander, je Spalte fin_ribs (3) schmale Rillen
+//  (fin_rib_w + fit breit) NEBENEINANDER; jede Rille laeuft von vorn bis hinten
+//  durch (y = rim_w .. rack_d - rack_t/2), ohne Unterbrechung nach drei Rillen.
+//  So lassen sich Fins und Uhrhalter entlang der Rillen frei positionieren und
+//  der Abstand zwischen ihnen selbst festlegen. Die Uhrhalter nutzen je eine
+//  Spalte. Die Rillen sind nur in die obere Schicht geschnitten, der Rillenboden
+//  ist die massive untere Schicht. Dazu acht schmale Zapfen (deck_tenon_w x
+//  tenon_l, grip mm) an der Unterseite fuer die geschlossenen Taschen an der
+//  Oberkante der Netzteil-Waende.
 //  Einbaulage: Zapfen unten; Drucklage: gewendet (rack_plate_p: Zapfen oben,
-//  Rillen unten auf dem Bett, kurze 2-mm-Bruecken ueber den Rillen).
+//  Rillen unten auf dem Bett; die 2,1-mm-Rillen werden von der unteren Schicht
+//  als lange, gerade Bruecken ueberdeckt).
 // ======================================================================
-function fyr(i) = rim_w + fy(i);   // y-Vorderkante des i-ten Fins auf der Rack-Platte
-// Rillen der Fin-Reihe i in Einbaulage: [x0, y0, x1, y1] je Spalte k und Rippe j (mit Luft fit)
-function fin_grooves(i) =
-  [for (k = [0 : fin_tabs - 1], j = [0 : fin_grooves_y - 1])
-    let (x0 = fin_x0 + fin_tab_x(k), y0 = fyr(i) + fin_rib_y(j))
-    [x0 - fit / 2, y0 - fit / 2, x0 + fin_tab_l + fit / 2, y0 + fin_rib_w + fit / 2]];
+function fyr(i) = rim_w + fy(i);   // y-Vorderkante des i-ten Fins auf der Rack-Platte (Vorschau/Standardraster)
+// Durchgehende Rillen in Einbaulage: [x0, y0, x1, y1] je Spalte k und Rippe j (mit Luft fit).
+// Sie laufen ueber den gesamten Fussbereich von der Vorderkante der ersten Fin-Reihe
+// (rim_w) bis zum Ende des hintersten Fussstreifens (rack_d - rack_t/2).
+function rack_groove_y0() = rim_w;
+function rack_groove_y1() = rack_d - rack_t / 2;
+function rack_grooves() =
+  [for (k = [0 : fin_tabs - 1], j = [0 : fin_ribs - 1])
+    let (x0 = fin_x0 + fin_tab_x(k) + fin_rib_x(j))
+    [x0 - fit / 2, rack_groove_y0(), x0 + fin_rib_w + fit / 2, rack_groove_y1()]];
 
 // Zapfen-Profil (a = Laengsrichtung, z): von der Platten-Unterseite h nach unten, Spitze um c angefast
 function tenon_poly(a0, a1, h, c) =
@@ -981,7 +999,7 @@ module plate_tenons(h, w = wall) {
 }
 
 module rack_plate() {
-  grooves = [for (i = [0 : n_slots]) for (s = fin_grooves(i)) s];
+  grooves = rack_grooves();
   tenons_r = tenon_rects(deck_tenon_w, tenon_l);
   av = concat(grow(grooves, 1.5), grow(tenons_r, 1.5));   // Fussflaechen und Zapfen bleiben massiv (Rillenboden)
   difference() {
@@ -1144,11 +1162,13 @@ module psu_wall_cable() {
 
 // ======================================================================
 //  Fin in Drucklage: Blatt x = 0..fin_len, y = fin_base_h..fin_base_h+h, z = 0..fin_t;
-//  Fuss: fin_tabs Spalten x = fin_tab_x(k)..+fin_tab_l, je Spalte fin_grooves_y schmale
-//  Rippen (z = fin_rib_y(j)..+fin_rib_w, Hoehe fin_foot_h) auf dem Druckbett, darueber
-//  eine Fussplatte (y = fin_foot_h..fin_base_h + fin_overlap, z = 0..fin_foot_d) auf dem Deck. Im Rack
-//  stecken die Rippen in den Rillen der oberen Rack-Schicht (fin_tab_l + fit bzw.
-//  fin_rib_w + fit); die Fussplatten liegen auf der Deck-Oberseite auf.
+//  Fuss: fin_tabs Spalten x = fin_tab_x(k)..+fin_tab_l, je Spalte fin_ribs schmale
+//  Rippen (x = fin_rib_x(j)..+fin_rib_w, Laenge fin_foot_d in z, Hoehe fin_foot_h) auf
+//  dem Druckbett, darueber eine Fussplatte (y = fin_foot_h..fin_base_h + fin_overlap,
+//  z = 0..fin_foot_d) auf dem Deck. Im Rack stecken die Rippen in den durchgehenden
+//  Rillen der oberen Rack-Schicht (fin_rib_w + fit breit, volle Rack-Tiefe); die
+//  Fussplatten liegen auf der Deck-Oberseite auf. In Einbaulage laufen die Rippen
+//  in y (vorn-hinten), der Fin ist entlang der Rillen frei verschiebbar.
 //  Rundungen: Die beiden oberen Ecken des Blattes (Seitenprofil) sind mit
 //  fin_r abgerundet, seine obere Kante und die Stirnkanten mit fin_er
 //  (volle Rundung = halbe Fin-Staerke). Die Unterkante bleibt scharf.
@@ -1237,8 +1257,12 @@ module fin(h, ring = true, shift = 0) {
         x0 = fin_tab_x(k);
         // Fussplatte um fin_overlap ueber fin_base_h hinaus, damit sie das Blatt ueberlappt (eine geschlossene Schale)
         translate([x0, fin_foot_h, 0]) cube([fin_tab_l, fin_flange_t + fin_overlap, fin_foot_d]);
-        for (j = [0 : fin_grooves_y - 1])
-          translate([x0, 0, fin_rib_y(j)]) cube([fin_tab_l, fin_foot_h, fin_rib_w]);
+        // drei schmale Rippen nebeneinander, in Drucklage entlang z (Fusstiefe 12 mm);
+        // fin_rib_embed verbindet sie voll mit der Fussplatte, fin_rib_inset haelt die
+        // Stirnkanten der Rippen von den Fussplatten-Stirnkanten frei
+        for (j = [0 : fin_ribs - 1])
+          translate([x0 + fin_rib_x(j), 0, fin_rib_inset])
+            cube([fin_rib_w, fin_foot_h + fin_rib_embed, fin_foot_d - 2 * fin_rib_inset]);
       }
       if (with_holder) {
         // Sattel in der Blattebene: fuellt die Waben unter dem Ring und verbindet den Ring mit dem
@@ -1500,6 +1524,10 @@ module rack_fins(z) {
       translate([base_w - fin_x0, fyr(i), zp]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin_i(i);
   if (watch_row > 0) watch_row_at(zp, watch_row - 1);
 }
+// Ein einzelner Fin in Einbaulage an frei gewaehlter y-Position (fuer den Test fin_free)
+module fin_placed(y, z = rack_z(), h = fin_h, shift = 0) {
+  translate([base_w - fin_x0, y, rack_parts_z(z)]) rotate([0, 0, 180]) rotate([90, 0, 0]) fin(h, shift = shift);
+}
 
 // Schublade im Zusammenbau (Blende liegt 4 mm vor dem Kasten)
 module drawer_placed(z) {
@@ -1570,6 +1598,7 @@ module wall_side_r_p()       { if (with_rails) translate([0, tenon_h, 0]) wall_s
 // uebrige Druckteile: Drucklage = Teil-Koordinaten (Aufbau auf der Innenflaeche oder hinter dem Blatt)
 // Rack-Platte: immer gewendet (Zapfen nach oben, Haut unten)
 module rack_plate_p()        { translate([0, rack_d, rack_t]) rotate([180, 0, 0]) rack_plate(); }
+// rack_plate_p ist die Drucklage; die Rillen laufen dort ebenfalls durchgehend (in y).
 // uebrige Druckteile: Drucklage = Teil-Koordinaten (Aufbau auf der Innenflaeche oder hinter dem Blatt); Waende um tenon_h verschoben (Zapfen unter der Unterkante)
 module wall_back_p()         { translate([0, tenon_h, 0]) wall_back(); }
 module psu_wall_fb_p()       { translate([0, tenon_h, 0]) psu_wall_fb(); }
@@ -1661,8 +1690,9 @@ echo(str("Stueckliste: Bodenplatte x1, Platte x", drawer_levels, ", Rack-Platte 
          ", Seitenwand Schubladen-Kasten links x", drawer_levels, ", Seitenwand Schubladen-Kasten rechts (Spiegelbild) x", drawer_levels, ", Netzteil-Wand vorn/hinten x2, Netzteil-Wand links x1, Netzteil-Wand rechts x1,",
          " Fin Standard x", n_std_fins, ", Fin hinter Tablet-Fach x", n_tab_fins, ", Blende x", drawer_levels, ", Boden Schublade x", drawer_levels,
          ", Seitenwand Schublade links x", drawer_levels, ", Seitenwand Schublade rechts (Spiegelbild) x", drawer_levels, ", Rueckwand Schublade x", drawer_levels, ", Rolle x", with_rollers ? 4 * drawer_levels : 0));
-echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein Rillen-Fuss (10 x 12 mm, 3 Rippen), Auflage 45 Grad nach vorn geneigt",
+echo(str("Uhrenhalter (optional, je 1): watch_galaxy, watch_withings, watch_xplora - je ein Rillen-Fuss (10 x 12 mm, 3 durchgehende Rippen), Auflage 45 Grad nach vorn geneigt",
          watch_row > 0 ? str("; montiert in Fin-Reihe ", watch_row, " (Spalten 1, 3, 5 statt Fin)") : " (watch_row = 0: nicht montiert)"));
+echo("Rillen: 5 Spalten x 3 schmale Rillen (2,1 mm breit) durchgehend von vorn nach hinten - Fins/Uhrenhalter entlang y frei steckbar");
 if (rack_d > base_d + fin_foot_d + rack_t / 2 + 1)
   echo(str("Hinweis: Das Rack ist mit ", rack_d, " mm tiefer als die Box (", base_d, " mm) - base_d erhoehen, sonst ragt die Rack-Platte hinten ueber die Box."));
 

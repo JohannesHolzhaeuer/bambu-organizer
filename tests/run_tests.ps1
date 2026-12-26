@@ -8,7 +8,9 @@
   engage_fin > 0); drawer_pushed prueft den Anschlag (Blende an den Wandvorderkanten, ca. 3,8 cm^3);
   drawer_stop die Auszugssperre (Fanglaschen an den Anschlagbloecken, erwartet > 0);
   cable_wall prueft, dass die Kabel-Langloecher frei durch die Netzteil-Kabel-Wand gehen (leer);
-  pocket_closed prueft, dass die Taschen der Netzteil-Waende an beiden Wandflaechen Material haben (> 0).
+  pocket_closed prueft, dass die Taschen der Netzteil-Waende an beiden Wandflaechen Material haben (> 0);
+  fin_free prueft, dass Fin und Uhrenhalter auch ausserhalb des Standardrasters in die durchgehenden
+  Rillen passen (leer).
 
   Aufruf (im Projektordner):
       pwsh -File .\tests\run_tests.ps1
@@ -23,7 +25,7 @@
 #>
 param(
   [string]$OpenScad = 'openscad',
-  [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','fins','engage_fin',
+  [string[]]$Tests = @('level1','engage_base','corners','corners_open','stack','rack','fins','fin_free','engage_fin',
                         'drawer','drawer_pushed','drawer_parts','roller_parts','drawer_pulled','drawer_stop','two_levels','engage_stack','engage_rack',
                         'devices','holder_cable','holder_pad','cable_wall','pocket_closed',
                         'watch_fit','watch_cases','watch_rack','watch_foot','watch_fins','watch_side_by_side'),

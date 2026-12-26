@@ -20,7 +20,8 @@
 //                             Bodenplatte bis zur Rack-Platte mit Teilnamen (Render-Modus, Farben)
 //   which = "section_base"   : Ausschnitt unten - Zapfen der Seitenwand in der Tasche der Bodenplatte
 //   which = "section_plate"  : Ausschnitt Mitte - Zapfen der Netzteil-Wand durch die Platte in die Tasche der Wand darunter
-//   which = "section_rack"   : Ausschnitt oben - Zapfen der Rack-Platte in der geschlossenen Tasche der Netzteil-Wand
+//   which = "section_rack"   : Ausschnitt oben - Zapfen der Rack-Platte in der geschlossenen Tasche der
+//                              Netzteil-Wand; die Rillen der Rack-Platte laufen hier durchgehend von vorn nach hinten
 //   which = "section_back"   : Ausschnitt hinten (Schnitt durch den Zapfen der Rueckwand) - Zapfen in der Tasche der Bodenplatte
 //   which = "section_drawer" : Schnitt durch die linke Seitenwand der Schublade (Blende, Boden, Seitenwand, Rueckwand)
 //   which = "stack"          : Stapelreihenfolge, auseinandergezogen und nummeriert (1 Bodenplatte ... 5 Rack-Platte)

@@ -14,6 +14,8 @@
 //   stack          Zapfen Schubladen-Kasten gegen Platte + Netzteil-Waende darueber (leer)
 //   rack           Zapfen Netzteil-Kasten gegen Rack-Platte mit schmalen Zapfen in geschlossenen Taschen (leer)
 //   fins           Fin-Fuss (Rippen + Fussplatten) gegen Rack-Platte mit Rillenschicht (leer)
+//   fin_free       Fin und Uhrenhalter an frei gewaehlter y-Position (nicht auf dem Standardraster):
+//                  die Rillen laufen durchgehend von vorn nach hinten, Fuss passt an jeder Position (leer)
 //   drawer         Schublade (geschlossene Stellung) im Schubladen-Kasten (leer)
 //   drawer_pushed  Schublade 4 mm ueber die geschlossene Stellung hinaus: nur die Blende
 //                   an den Wandvorderkanten (ca. 3,8 cm^3)
@@ -81,6 +83,12 @@ else if (which == "corners_open") intersection() { walls_long(walls_z(0), false)
 else if (which == "stack") intersection() { lv_drawer_walls(); union() { lv_psu_plate(); lv_psu_walls(); } }
 else if (which == "rack")  intersection() { lv_psu_walls(); rack_at(rack_z()); }
 else if (which == "fins")  intersection() { rack_fins(rack_z()); rack_at(rack_z()); }
+// Durchgehende Rillen: Fin und Uhrenhalter an frei gewaehlter y-Position (17,3 mm neben der
+// ersten Standardreihe) muessen genauso in die Rillen passen (leer)
+else if (which == "fin_free") union() {
+  intersection() { fin_placed(rack_groove_y0() + 17.3); rack_at(rack_z()); }
+  intersection() { translate([watch_x(0), rack_groove_y0() + 6 + 17.3, rack_parts_z(rack_z())]) watch(1); rack_at(rack_z()); }
+}
 else if (which == "drawer") intersection() { drawer_at(-(panel_t - rim_w)); union() { lv_drawer_plate(); lv_drawer_walls(); } }
 else if (which == "drawer_pushed") intersection() { drawer_at(4 - (panel_t - rim_w)); union() { lv_drawer_plate(); lv_drawer_walls(); } }
 else if (which == "drawer_parts") intersection() {

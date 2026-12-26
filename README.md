@@ -1,4 +1,4 @@
-# Multi-Device-Ladestation „Stecksystem“ (v6.2, parametrisch)
+# Multi-Device-Ladestation "Stecksystem" (v6.3, parametrisch)
 
 Ladestation für **3 Smartphones (6")**, **2 Powerbanks** und **1 Tablet (10")** –
 alle Geräte in Hüllen, quer auf der langen Kante stehend, Display nach vorn,
@@ -15,6 +15,8 @@ und es werden keine Schrauben, kein Kleber und keine losen Stifte gebraucht
 mit Brim). Gerundet sind nur die Kanten, die im zusammengebauten Zustand
 **außen** liegen; alle Kanten in den Steckverbindungen bleiben scharf und
 liegen dort voll an.
+
+**Neu in v6.3:** **Durchgehende Rillen in der Rack-Platte - Fins frei platzierbar.** Die schmalen Rillen der oberen Rillenschicht laufen jetzt **in 5 Spalten mit je 3 Rillen nebeneinander (15 Rillen, je 2,1 mm breit, 3 mm tief) durchgehend von vorn nach hinten** - von der Vorderkante der ersten Fin-Reihe bei y = 5 mm bis zum Ende des hintersten Fussstreifens bei 157,4 mm, ohne Unterbrechung nach drei Rillen. Die Fins und Uhrenhalter haben passend **drei durchgehende schmale Rippen je Spalte** (2 mm breit, 12 mm lang in y, 2,9 mm hoch, mit `fin_rib_embed = 0,2` in der Fussplatte verankert) und eine **Fussplatte 10 × 12 × 1,2 mm**, die auf dem Deck aufliegt: Jeder Fin und jeder Uhrenhalter lässt sich entlang der Rillen an jede beliebige y-Position stecken, der Abstand zwischen den Fins ist frei wählbar (Reibungssitz mit `fit = 0.1`). Die Vorschau zeigt Fin- und Uhrenhalter-Reihen weiter an den bisherigen Standardpositionen (`fyr(i)`), die Uhrenhalter in den Spalten 1, 3 und 5. **Rack-Platte** 159,7 → **152,7 cm³**, **Fin** 14,3 → **14,5 cm³**, **Fin hinten** 23,8 → **24,0 cm³**, **Uhrenhalter** 30,7/30,2/32,9 → **30,7/30,3/33,0 cm³**; **Gesamtvolumen Standard** 883,4 → **877,8 cm³** (26 Teile; ungerundet 877,9 cm³), mit Uhrenhaltern 977,2 → **971,8 cm³** (ungerundet 971,8 cm³; Uhrenhalter zusammen 93,9 cm³). Neuer Test `fin_free` (Fin und Uhrenhalter an frei gewählter y-Position); alle **29 Tests** und Varianten bestanden. **20 STL-Dateien**, **11 Platten**, Gesamtprojekt `smartphone-organizer_v6.3.3mf` mit **12 3MF-Dateien**.
 
 **Neu in v6.2:** **Uhrenhalter 45° geneigt, Rillenraster auf zweischichtiger Rack-Platte, geschlossene Taschen für die Rack-Zapfen, engerer Kabelhalter.** Die drei Uhrenhalter stehen nicht mehr senkrecht: Ihre runde Auflage (Ø 50 mm) ist um **45° nach vorn geneigt** (`watch_tilt = 45`), sodass das Display beim Laden schräg nach vorn/oben zeigt und ablesbar bleibt. Die Auflage-Mitte liegt weiterhin 70 mm über der Deck-Oberseite; der Fuss ist jetzt eine **Spalte des Rillenrasters** (10 × 12 mm Grundfläche: drei schmale Rippen 2 × 2,9 mm plus 1,2 mm Fussplatte auf dem Deck), darüber 45°-Auslauf auf 18 × 18 mm und Säule; die Säule endet an der 45°-Unterseite der geneigten Scheibe (ohne Stützen druckbar, Druckhöhe 89,8 mm, Brim empfohlen). Der **Galaxy-Watch-7-Adapter ist rund** (Samsung EP-OR900, Ø 29,3 × 6,8 mm; runde Tasche Ø 29,7 mm), Withings bleibt rund (Ø 35 mm), Xplora rechteckig. **Rack-Platte (Deckel) zweischichtig:** unten eine **Wabenschicht** (3 mm, volle Fläche, unter Fussflächen und Zapfen massiv; offene Waben von unten, oben durch die Rillenschicht geschlossen), darüber eine **Rillenschicht** (3 mm) – zusammen **6 mm** statt 3 mm. Statt der quadratischen Füße/Schlitze hat jede Fin-Reihe jetzt **5 Spalten nebeneinander und je 3 schmale Rillen hintereinander** (Rillen 10,1 × 2,1 mm, 3 mm tief; Rippen 10 × 2 mm, 2,9 mm hoch); die Fins haben passende schmale Rippen mit einer **Fussplatte 10 × 12 × 1,2 mm**, die auf dem Deck aufliegt (die Uhrhalter nutzen je eine Spalte). Die Rack-Platte ist durch den 12 mm tiefen Fussstreifen **160,4 mm** tief (15,4 mm über die Grundfläche; Fin-Blätter enden weiter bei 148,3 mm): Rack-Platte 82,7 → **159,7 cm³**, Fin hinten 23,7 → 23,8 cm³, Gesamtvolumen Standard 805,8 → **883,4 cm³** (26 Teile; ungerundet 883,7 cm³). Die drei Uhrenhalter wiegen zusammen nur noch **93,8 cm³** (Galaxy 30,7, Withings 30,2, Xplora 32,9; mit ihnen 977,2 cm³). **Geschlossene Taschen an den Netzteil-Wänden:** Die acht Zapfen der Rack-Platte sind jetzt nur noch **3 mm breit** (`deck_tenon_w`; bei `wall` unter 5 mm entsprechend schmaler) und stecken in **geschlossenen Taschen** (10,1 × 3,1 × 3,3 mm) an der Oberkante aller vier Netzteil-Wände, die die Zapfen von allen vier Seiten umfassen (nur nach oben offen; bei `wall = 5` bleiben 0,95 mm Wand je Seite). **Kabelhalter enger:** `holder_d` 4,6 → **4,4 mm** (Öffnung 4,0 mm); der Ring wiegt 88,5 statt 90,2 mm³. **20 STL-Dateien**, **11 Platten** (Platte 11: drei Uhrenhalter, 89,8 mm hoch), Gesamtprojekt `smartphone-organizer_v6.2.3mf` mit **12 3MF-Dateien**. Neuer Test `pocket_closed` (Taschen haben an beiden Wandflächen Material); die Uhrenhalter-Tests prüfen die geneigte Geometrie; alle **28 Tests** und Varianten bestanden.
 
@@ -36,7 +38,7 @@ höher, die Blende hat 2 mm Luft über der Platte und ist 2 mm niedriger
 
 **Neu in v5.2:** **Kabelhalter oben auf den Fins.** Der mitgedruckte Kabelhalter jedes Fins sitzt jetzt **oben auf der Fin-Oberkante** – der Kanal verläuft parallel zur Fin-Länge, seine Unterkante liegt auf der Fin-Oberkante, und die **Öffnung zeigt nach oben**: Das USB-Kabel wird von oben in den Schlitz gedrückt und liegt dann auf dem Fin auf. Der Halter ragt am rechten Fin-Ende 3 mm als Nase über die Stirnseite. **Schublade nur gesteckt:** Der Boden der Schublade hat jetzt eine **Feder** an der Vorderkante, die in eine Tasche der Blende steckt (vorher stand der Boden nur an der Blende an); die Taschen der Blende sind 3 mm tief. **Griff scharfkantig an der Blende:** Die Griffleiste tritt mit voller Breite scharf aus der Blendenfläche aus, nur die Vorderseite und die Enden sind gerundet. **Waben offen:** Die Wabenöffnungen gehen standardmäßig durch beide Seiten (`wall_style = "honeycomb_open"`) – es gibt keine 1-Schicht-Haut mehr, nichts wird über offene Zellen gedruckt; die Haut bleibt als Option (`honeycomb_skin`). **Einheitliche Drucklage:** Ohne Haut liegen alle Teile im Drucklayout wie im Zusammenbau (Wände mit den Zapfen nach oben und den Taschen nach unten, Nuten oben); nur mit Haut werden sie für den Druck gewendet.
 
-**Neu in v5.0 – parametrisch:** Das Modell lässt sich im **MakerWorld „Parametric Model Maker“** und im OpenSCAD-Customizer anpassen: Anzahl und Art der Gerätehalterungen (Fächer), Anzahl und Höhe der Schubladen, Höhe des Netzteil-Fachs, Anzahl der USB-Löcher, Bauart der Wände (massiv, Waben mit Haut, Waben offen), Schublade mit oder ohne Rollen, mit oder ohne Auszugssperre, Kabelhalter an den Fins mit wählbarem Durchmesser, Breite und Tiefe der Box. Die Standardwerte erzeugen das Modell in der aktuellen Fassung v6.2 (3 Smartphones, 2 Powerbanks, 1 Tablet); die drei Uhrenhalter sind optionale eigene Druckteile (`watch_row`). Siehe Abschnitt [Parametrisches Modell](#parametrisches-modell-makerworld).
+**Neu in v5.0 – parametrisch:** Das Modell lässt sich im **MakerWorld „Parametric Model Maker“** und im OpenSCAD-Customizer anpassen: Anzahl und Art der Gerätehalterungen (Fächer), Anzahl und Höhe der Schubladen, Höhe des Netzteil-Fachs, Anzahl der USB-Löcher, Bauart der Wände (massiv, Waben mit Haut, Waben offen), Schublade mit oder ohne Rollen, mit oder ohne Auszugssperre, Kabelhalter an den Fins mit wählbarem Durchmesser, Breite und Tiefe der Box. Die Standardwerte erzeugen das Modell in der aktuellen Fassung v6.3 (3 Smartphones, 2 Powerbanks, 1 Tablet); die drei Uhrenhalter sind optionale eigene Druckteile (`watch_row`). Siehe Abschnitt [Parametrisches Modell](#parametrisches-modell-makerworld).
 
 **Neu in v5.1:** Die **Kabelhalter an den Fins** (seit v4.5) liegen längs zum Fin, seit v5.2 oben auf der Fin-Oberkante (siehe oben). Das USB-Kabel kommt von rechts aus dem Netzteil-Fach, läuft durch den Ring und fällt dann zum USB-Port des Geräts. Der Halter ist für nylonumwickelte USB-Kabel (ca. 4 mm) ausgelegt (`holder_d` anpassbar) und wird mit dem Fin mitgedruckt – es gibt kein zusätzliches Teil.
 
@@ -70,7 +72,7 @@ außen sichtbar, innen sind die Flächen glatt (nichts fällt durch).
 | Schubladen-Ebene | 100 mm (Bodenplatte 7 mm, davon ragen 4 mm unter die Wände; Wände 97 mm mit 6 mm Zapfen, vorn offen); Innenraum ca. 194 × 134 × 97 mm |
 | Schublade | Korpus 188 × 125 × 82 mm, Blende 209 × 94 mm mit Griff (2 mm Luft über der Platte); Innenraum ca. 182 × 122 × 79 mm; Auszug 45 mm |
 | Netzteil-Ebene | 48 mm (Platte 3 mm, vier Wände 45 mm hoch = Innenhöhe); Innenraum ca. 194 × 129 × 45 mm |
-| Rack | Rack-Platte 210 × 160,4 × 6 mm (zwei Schichten: unten 3 mm Waben, oben 3 mm Rillen; ragt 15,4 mm über die Grundfläche nach hinten hinaus, die letzten 12 mm tragen den Fussstreifen des hintersten Fins bzw. Uhrenhalters) mit acht schmalen Zapfen (3 mm breit, 3 mm hoch) an der Unterseite, sieben FINS 40 mm hoch, der hinterste 80 mm; optional drei Uhrenhalter (Auflage-Mitte 70 mm über dem Deck, 45° nach vorn geneigt, Teile 89,8 mm hoch) |
+| Rack | Rack-Platte 210 × 160,4 × 6 mm (zwei Schichten: unten 3 mm Waben, oben 3 mm Rillen mit **15 durchgehenden schmalen Rillen** von vorn nach hinten; ragt 15,4 mm über die Grundfläche nach hinten hinaus, die letzten 12 mm tragen den Fussstreifen des hintersten Fins bzw. Uhrenhalters) mit acht schmalen Zapfen (3 mm breit, 3 mm hoch) an der Unterseite, sieben FINS 40 mm hoch, der hinterste 80 mm; optional drei Uhrenhalter (Auflage-Mitte 70 mm über dem Deck, 45° nach vorn geneigt, Teile 89,8 mm hoch) |
 | Höhe ohne Geräte | 239 mm bis zur Blatt-Oberkante des hohen Fins hinter dem Tablet-Fach (dessen Kabelhalter ragt bis 245 mm auf; die Uhrenauflage-Mitte liegt bei 228 mm, die geneigte Auflage reicht bis 245 mm, mit aufgelegten Uhren je nach Modell bis ca. 255 mm) |
 | Höhe mit Geräten | ca. 317 mm (das Tablet ragt am weitesten auf) |
 
@@ -79,9 +81,13 @@ Fächer von vorn nach hinten: 2 × 20 mm (Powerbank), 3 × 20 mm (Smartphone),
 Plattenrand → die Fin-Blätter enden bei 148,3 mm; der 12 mm tiefe Fussstreifen
 des hintersten Fins (Fussplatte mit Rippen) steht auf dem Deck bis **157,4 mm**,
 die gerundete Deckfläche endet bei **160,4 mm** (15,4 mm mehr als die
-Grundfläche). Bei den Uhrenhaltern ragt die 45° geneigte Auflage in der
-hintersten Reihe waagerecht bis etwa 177 mm nach hinten (rund 17 mm über die
-Rack-Platte hinaus) und ragt schräg nach oben – dort etwas Wandabstand lassen.
+Grundfläche). Die 15 schmalen Rillen laufen **durchgehend von y = 5 mm**
+(Vorderkante der ersten Fin-Reihe) **bis y = 157,4 mm** (Ende des hintersten
+Fussstreifens); Fins und Uhrenhalter lassen sich entlang der Rillen an jede
+y-Position stecken und der Abstand zwischen ihnen ist frei wählbar. Bei den
+Uhrenhaltern ragt die 45° geneigte Auflage in der hintersten Reihe waagerecht
+bis etwa 177 mm nach hinten (rund 17 mm über die Rack-Platte hinaus) und ragt
+schräg nach oben – dort etwas Wandabstand lassen.
 
 > **Tablet:** Ein 10"-Tablet ist quer etwa 250 mm lang und ragt seitlich je rund
 > 20 mm über das Rack hinaus (Parametervorgabe `tablet = [250, 160, 8]`).
@@ -97,28 +103,28 @@ Stapel von unten nach oben: **Bodenplatte** (7 mm, nur Taschen) → **Schubladen
 |---|---|---|---|
 | Bodenplatte (unterste Platte des Stapels, nur Taschen) | 1 | 210 × 145 × 7 mm mit acht blinden Taschen 6,3 mm tief von der Oberseite | 117,4 cm³ |
 | Platte (Deckel der Schubladen-Ebenen, Boden des Netzteil-Fachs) | 1 | 210 × 145 × 3 mm mit acht durchgehenden Löchern | 49,8 cm³ |
-| Rack-Platte (zweischichtig: Wabenschicht + Rillenschicht, mit Zapfen) | 1 | 210 × 160,4 × 6 mm (3 mm Waben + 3 mm Rillen) mit acht Zapfen 3 mm an der Unterseite (Druckhöhe 9 mm) | 159,7 cm³ |
+| Rack-Platte (zweischichtig: Wabenschicht + Rillenschicht mit 15 durchgehenden Rillen, mit Zapfen) | 1 | 210 × 160,4 × 6 mm (3 mm Waben + 3 mm Rillen, Rillen 2,1 mm breit und 3 mm tief, durchgehend von y = 5 bis 157,4 mm) mit acht Zapfen 3 mm an der Unterseite (Druckhöhe 9 mm) | 152,7 cm³ |
 | Rückwand Schubladen-Kasten | 1 | 204 × 103 × 5 mm (Körper 97 mm + zwei Zapfen 6 mm) | 60,6 cm³ |
 | Seitenwand Schubladen-Kasten links | 1 | 136,4 × 103 × 7,7 mm (mit Schiene und Anschlagblock, zwei Zapfen unten) | 49,0 cm³ |
 | Seitenwand Schubladen-Kasten rechts (Spiegelbild) | 1 | 136,4 × 103 × 7,7 mm (mit Schiene und Anschlagblock, zwei Zapfen unten) | 49,0 cm³ |
 | Netzteil-Wand vorn / hinten | 2 | 204 × 51 × 5 mm (Körper 45 mm + zwei Zapfen 6 mm, oben geschlossene Taschen) | 34,2 cm³ |
 | Netzteil-Wand links | 1 | 133,8 × 51 × 5 mm (oben geschlossene Taschen) | 23,9 cm³ |
 | Netzteil-Wand rechts (Kabel) | 1 | 133,8 × 51 × 5 mm (oben geschlossene Taschen) | 23,5 cm³ |
-| Fin (Fächer 1-6) mit Kabelhalter | 6 | 169 × 49,7 × 12 mm (Fuss: 5 Spalten mit je 3 Rippen + Fussplatte 10 × 12 mm; Halter sitzt oben auf der Fin-Oberkante und ragt 3 mm über das rechte Fin-Ende hinaus) | 14,3 cm³ |
-| Fin hinten (Tablet, hoch) mit Kabelhalter | 1 | 169 × 89,7 × 12 mm | 23,8 cm³ |
+| Fin (Fächer 1-6) mit Kabelhalter | 6 | 169 × 49,7 × 12 mm (Fuss: 5 Spalten mit je 3 durchgehenden Rippen + Fussplatte 10 × 12 mm; Halter sitzt oben auf der Fin-Oberkante und ragt 3 mm über das rechte Fin-Ende hinaus) | 14,5 cm³ |
+| Fin hinten (Tablet, hoch) mit Kabelhalter | 1 | 169 × 89,7 × 12 mm | 24,0 cm³ |
 | Blende (mit Griff) | 1 | 209 × 94 × 4 mm, Griff 12 mm hoch | 59,0 cm³ |
 | Boden der Schublade | 1 | 188 × 125 × 3 mm (mit zwei Fanglaschen an den Seiten und 2,8 mm langer Feder an der Vorderkante; Druckmaß 192 × 127,8 mm) | 40,9 cm³ |
 | Seitenwand Schublade links | 1 | 126,3 × 93 × 3 mm (mit zwei Gabeln für die Rollen) | 21,5 cm³ |
 | Seitenwand Schublade rechts (Spiegelbild) | 1 | 126,3 × 93 × 3 mm (mit zwei Gabeln für die Rollen) | 21,5 cm³ |
 | Rückwand Schublade | 1 | 188 × 80 × 3 mm | 28,4 cm³ |
 | Rolle (Scheibe mit Nabe und Pilzkopf) | 4 | Ø 12 × 7 mm | 0,3 cm³ |
-| **Summe** | **26 Teile (17 verschiedene Druckteile)** | | **883,4 cm³** |
+| **Summe** | **26 Teile (17 verschiedene Druckteile)** | | **877,8 cm³** |
 
 Dazu kommen **optional** drei Uhrenhalter (je 1): Galaxy Watch 7 **30,7 cm³**,
-Withings ScanWatch **30,2 cm³**, Xplora Kidzi **32,9 cm³** – zusammen
-**93,8 cm³** (mit ihnen **977,2 cm³**, 29 Teile / 20 verschiedene Druckteile).
-Die Tabelle rundet auf eine Nachkommastelle; ungerundet sind es 883,7 bzw.
-977,5 cm³.
+Withings ScanWatch **30,3 cm³**, Xplora Kidzi **33,0 cm³** – zusammen
+**93,9 cm³** (mit ihnen **971,8 cm³**, 29 Teile / 20 verschiedene Druckteile).
+Die Tabelle rundet auf eine Nachkommastelle; ungerundet sind es 877,9 bzw.
+971,8 cm³.
 
 ![Teileübersicht](img/v6_parts.png)
 
@@ -146,10 +152,10 @@ Kopf, und keine Platte lässt sich an eine falsche Stelle stecken.
 | **Zapfen der Rack-Platte** | acht, 10 mm lang, 3 mm hoch, 3 mm breit (`deck_tenon_w`; bei `wall` unter 5 mm `wall` − 1,6 mm), 1 mm angefast, an der Unterseite | Stecken in **geschlossenen Taschen** an den Oberkanten der vier Netzteil-Wände – die Rack-Platte ist immer ganz oben und hat deshalb immer Zapfen |
 | **Taschen der Netzteil-Wände (Rack-Zapfen)** | acht geschlossene Taschen an der Oberkante, je 10,1 × 3,3 mm im Grundriss, 3,1 mm breit (`deck_pocket_w` = `deck_tenon_w` + 0,1 mm), mittig in der Wanddicke; bei `wall = 5` bleiben 0,95 mm Wand je Seite (bei `wall = 3`: 0,75 mm) | Umfassen die schmalen Zapfen der Rack-Platte von allen vier Seiten (nur nach oben offen); die Wand bleibt an Außen- und Innenfläche geschlossen |
 | **Ausklinkungen** an den Wandenden | innere Wandhälfte (Boden 2,2 mm von der Außenfläche), 5,2 mm lang | Die Seitenwände stecken darin – die Ecken sind bündig und überlappen |
-| **Fin-Füße** | je Fin 5 Spalten (Abstand 25 mm, insgesamt 150 mm lang, je 8 mm kürzer als das Blatt) mit je **3 schmalen Rippen** hintereinander (je 10 mm lang × 2 mm breit, 2,9 mm hoch) und einer **Fussplatte** 10 × 12 × 1,2 mm auf dem Deck | Die Rippen stecken in 3 schmalen Rillen je Spalte (je 10,1 × 2,1 mm, 3 mm tief, Abstand 1,5 mm) in der oberen Schicht der Rack-Platte; die Fussplatten liegen auf dem Deck auf und tragen Blatt bzw. Halter |
-| **Uhrenhalter-Fuß** | 1 Spalte (10 × 12 mm) je Halter: 3 schmale Rippen + Fussplatte 1,2 mm (wie ein Fin-Fuß, aber nur eine Spalte) | Steckt in einer der fünf Spalten einer Fin-Reihe; drei Halter sitzen in den Spalten 1, 3 und 5 (Abstand 70 mm) statt des Fins. Die um 45° geneigte runde Auflage (Ø 50 mm, Mitte 70 mm über dem Deck) reicht über die 40-mm-Fins der Nachbarreihen; zwei Fächer davor und zwei dahinter müssen leer sein |
+| **Fin-Füße** | je Fin 5 Spalten (Abstand 25 mm, insgesamt 150 mm lang, je 8 mm kürzer als das Blatt) mit je **3 schmalen, durchgehenden Rippen** nebeneinander (je 2 mm breit, 12 mm lang in y, 2,9 mm hoch, 0,2 mm in der Fussplatte verankert) und einer **Fussplatte** 10 × 12 × 1,2 mm auf dem Deck | Die Rippen stecken in 3 schmalen Rillen je Spalte (je 2,1 mm breit, 3 mm tief, **durchgehend von vorn nach hinten**, y = 5..157,4 mm, 15 Rillen) in der oberen Schicht der Rack-Platte; die Fussplatten liegen auf dem Deck auf und tragen Blatt bzw. Halter. Die Fins lassen sich entlang der Rillen an jede y-Position stecken – der Abstand zwischen ihnen ist frei wählbar |
+| **Uhrenhalter-Fuß** | 1 Spalte (10 × 12 mm) je Halter: 3 schmale, durchgehende Rippen (2 × 2,9 mm, 12 mm lang in y) + Fussplatte 1,2 mm (wie ein Fin-Fuß, aber nur eine Spalte) | Steckt in einer der fünf Spalten (Vorschau: in einer Fin-Reihe); seine y-Position ist wie bei den Fins entlang der durchgehenden Rillen frei wählbar. Drei Halter sitzen in den Spalten 1, 3 und 5 (Abstand 70 mm) statt des Fins. Die um 45° geneigte runde Auflage (Ø 50 mm, Mitte 70 mm über dem Deck) reicht über die 40-mm-Fins der Nachbarreihen; zwei Fächer davor und zwei dahinter müssen leer sein |
 | **Ladeadapter-Aufnahme** | Tasche in der um 45° nach vorn geneigten runden Auflage, Adaptermaße + `watch_fit` (0,4 mm, also 0,2 mm je Seite); Taschentiefe = Adapterhöhe − 0,4 mm; Galaxy rund Ø 29,7 mm, Withings rund Ø 35,4 mm, Xplora 10,4 × 20,4 mm | Der Adapter wird von oben (schräg zur Auflage) eingesetzt, seine Oberkante steht 0,4 mm über der Auflage; die Uhr liegt auf dem Adapter (nicht auf der Auflage), Display 45° nach vorn/oben. Das Ladekabel tritt auf der Rückseite (+y, in Einbaulage schräg nach oben/hinten) durch einen offenen Schlitz (5,5 mm breit) aus, im 3 mm langen Hals auf `watch_cable` − 0,1 mm (Standard 3,4 mm) verengt und dort geklemmt |
-| **Uhrenhalter-Aufbau** | Fussrippen 2,9 mm + Fussplatte 10 × 12 × 1,2 mm, 45°-Auslauf auf 18 × 18 mm, Säule, 45°-geneigte Scheibe (Ø 50 mm) mit 45°-Unterseite | Aufrecht ohne Stützen druckbar (Druckhöhe 89,8 mm); die Säule endet an der 45°-Unterseite der Scheibe; die Auflage ist mit `round_edges` an der oberen Außenkante 1,5 mm gerundet |
+| **Uhrenhalter-Aufbau** | Fussrippen 2,9 mm hoch (3 Rippen 2 × 12 mm in y) + Fussplatte 10 × 12 × 1,2 mm, 45°-Auslauf auf 18 × 18 mm, Säule, 45°-geneigte Scheibe (Ø 50 mm) mit 45°-Unterseite | Aufrecht ohne Stützen druckbar (Druckhöhe 89,8 mm); die Säule endet an der 45°-Unterseite der Scheibe; die Auflage ist mit `round_edges` an der oberen Außenkante 1,5 mm gerundet |
 | **Schublade:** Taschen in der Blende | 3 mm tief; zwei senkrechte für die Seitenwände, eine waagerechte an der Unterkante des Bodens | Nehmen die Enden der Seitenwände und die Feder des Bodens auf |
 | **Schublade:** Feder am Boden | 3 mm dick (Bodendicke), 2,8 mm tief in der Tasche (3 mm tief), zwischen den Seitenwänden | Der Boden steckt in der Blende – die Schublade ist auch vorn nur gesteckt |
 | **Schublade:** Nut im Boden | 1 mm tief, 3,2 mm breit (links, rechts, hinten) | Seiten- und Rückwand stehen darin |
@@ -350,12 +356,13 @@ Innenseite mit einer 0,2 mm dicken Haut geschlossen, eine Schicht, Parameter
 **Drucklage:** Jedes Teil liegt flach auf dem Druckbett, die Wabenstege stehen
 senkrecht darauf; die Öffnungen gehen durch, es gibt keine Brücken über den
 Zellen. Im Drucklayout liegen alle Wände mit den **Zapfen nach unten** an der
-Unterkante und den Taschen an der Oberkante – so wie sie eingebaut werden –,
+Unterkante und den Taschen an der Oberkante - so wie sie eingebaut werden -,
 und die Taschen der Bodenplatte zeigen nach oben. Die **Rack-Platte** wird
 immer gewendet gedruckt (Zapfen nach oben, die Rillen liegen unten auf dem
 Druckbett; bei `honeycomb_skin` liegt ihre Haut damit unten auf dem Druckbett;
-die 2,1 mm breiten Rillen werden am Ende der 3-mm-Rillenschicht von der soliden
-Wabenschicht mit kurzen Brücken geschlossen – ohne Stützen). Bei `honeycomb_skin` liefern die STL-Dateien das Teil so gedreht, dass
+die 15 durchgehenden, 2,1 mm breiten Rillen werden am Ende der 3-mm-Rillenschicht
+von der soliden Wabenschicht mit langen, geraden Brücken (2,1 mm Spannweite)
+geschlossen - ohne Stützen). Bei `honeycomb_skin` liefern die STL-Dateien das Teil so gedreht, dass
 die Haut die **erste Schicht auf dem Druckbett** ist, wo die Innenseite keinen
 Aufbau trägt: Platten des Netzteil-Fachs und weitere Platten (die Löcher liegen dann offen auf dem Bett; die Bodenplatte mit ihren Taschen oben wird nicht gewendet, ihre Haut liegt bereits unten; der 3 mm
 breite Plattenrand außerhalb der Waben steht die ersten 1 mm als Ring allein
@@ -379,7 +386,7 @@ Massiv bleiben nur die Bereiche, die Kräfte tragen oder abdichten müssen:
 | Platten | Fläche innerhalb des 10-mm-Wabenrandes (davor der 3 mm Plattenrand) | Plattenrand, 1,5 mm um die Löcher (Platte) bzw. Taschen (Bodenplatte) der Zapfenpositionen |
 | Wände | Fläche innerhalb des 10-mm-Randes; bei den Seitenwänden des Schubladen-Kastens bis 5 mm unter die Oberkante (11 Wabenreihen statt 10, die oberste Reihe mit 11,7 mm Rand) | Rand, Zapfen, 1,5 mm um die Taschen an der Oberkante; bei den Seitenwänden des Schubladen-Kastens zusätzlich die Bereiche von Schiene und Anschlagblock |
 | Netzteil-Wand rechts (Kabel) | dasselbe flächige Wabenmuster wie die linke Wand (volle Fläche, 10 mm Rand) | Rand, Zapfen, Taschen an der Oberkante; um jedes waagerechte, mittige Langloch ein 2 mm breiter massiver Rahmen, der die Wabenstege überdeckt (keine Zelle wird ausgelassen) |
-| Rack-Platte | **untere 3-mm-Schicht** (Wabenschicht): volle Fläche innerhalb des 10-mm-Randes (davor 3 mm Plattenrand); **obere 3-mm-Schicht** (Rillenschicht): keine Waben, nur Rillen | In der Wabenschicht 1,5 mm um die Rillenfelder und um die Zapfen an der Unterseite; in der Rillenschicht die Rillen (10,1 × 2,1 mm, 3 mm tief) und die Zapfen |
+| Rack-Platte | **untere 3-mm-Schicht** (Wabenschicht): Fläche innerhalb des 10-mm-Randes (davor 3 mm Plattenrand), zwischen den fünf durchgehenden Rillenstreifen; **obere 3-mm-Schicht** (Rillenschicht): keine Waben, nur die 15 durchgehenden Rillen | In der Wabenschicht 1,5 mm um die durchgehenden Rillen (je Spalte ein 11,1 mm breiter massiver Streifen) und um die Zapfen an der Unterseite; in der Rillenschicht die Rillen (2,1 mm breit, 3 mm tief, durchgehend von y = 5 bis 157,4 mm) und die Zapfen |
 | Fins | Blatt zwischen Fuß und Oberkante | Fussplatte (1,2 mm) und Fussrippen unter dem Blatt, massive Unterkante (5 mm) und Oberkante (3 mm, Auflage der Geräte) |
 | Kabelhalter an den Fins | – | Ring und Sattel massiv (funktionales Kleinteil, mit dem Fin gedruckt) |
 | Uhrenhalter | keine Waben | komplett massiv (Fussrippen, Fussplatte, Säule, 45°-geneigte Auflage mit Adaptertasche und Kabelschlitz) |
@@ -404,10 +411,10 @@ Schalter:
 
 ## Material
 
-Modelliertes Volumen aller 26 Standardteile: **883,4 cm³** (Summe der
-gerundeten Einzelvolumina; ungerundet 883,7 cm³). Die drei optionalen
-Uhrenhalter haben zusammen **93,8 cm³** (Galaxy 30,7, Withings 30,2,
-Xplora 32,9 cm³) – mit ihnen **977,2 cm³** (ungerundet 977,5 cm³).
+Modelliertes Volumen aller 26 Standardteile: **877,8 cm³** (Summe der
+gerundeten Einzelvolumina; ungerundet 877,9 cm³). Die drei optionalen
+Uhrenhalter haben zusammen **93,9 cm³** (Galaxy 30,7, Withings 30,3,
+Xplora 33,0 cm³) – mit ihnen **971,8 cm³** (ungerundet 971,8 cm³).
 
 Geschätztes Druckgewicht insgesamt **ca. 750–800 g** (0,2 mm Schichten,
 2 Wandloops, 15 % Füllung; die 3–5 mm dünnen Teile werden überwiegend massiv
@@ -436,7 +443,7 @@ Stunden.
 | 5 | `plates/plate_5.3mf` | Rückwand + Seitenwand der Schublade rechts (Spiegelbild) + 4 Rollen | 3 bzw. 7 mm hoch |
 | 6 | `plates/plate_6.3mf` | Platte (Netzteil-Fach) | 210 × 145 × 3 mm |
 | 7 | `plates/plate_7.3mf` | 4 Wände des Netzteil-Kastens (rechte Wand mit Kabel-Löchern) | 5 mm hoch |
-| 8 | `plates/plate_8.3mf` | Rack-Platte (Wabenschicht + Rillenschicht) mit Zapfen (zum Drucken gewendet, Zapfen nach oben, Rillen unten) | 210 × 160,4 × 9 mm hoch |
+| 8 | `plates/plate_8.3mf` | Rack-Platte (Wabenschicht + Rillenschicht mit 15 durchgehenden Rillen) mit Zapfen (zum Drucken gewendet, Zapfen nach oben, Rillen unten) | 210 × 160,4 × 9 mm hoch |
 | 9 | `plates/plate_9.3mf` | 4 Fins (40 mm) | 12 mm hoch |
 | 10 | `plates/plate_10.3mf` | 2 Fins (40 mm) + hoher Fin (80 mm) | 12 mm hoch |
 | 11 | `plates/plate_11.3mf` | 3 Uhrenhalter (Galaxy Watch 7, Withings ScanWatch, Xplora Kidzi), aufrecht, 45° geneigt | 89,8 mm hoch, Grundfläche je 10 × 12 mm (Brim empfohlen) |
@@ -445,7 +452,7 @@ Platte 11 ist optional – wer keine Uhrenhalter braucht, lässt sie weg. Bei
 `-DrawerLevels 2` erzeugt das Skript fünf zusätzliche Schubladen-Platten
 (insgesamt 16).
 
-**Gesamtprojekt für MakerWorld:** `plates/smartphone-organizer_v6.2.3mf` enthält alle
+**Gesamtprojekt für MakerWorld:** `plates/smartphone-organizer_v6.3.3mf` enthält alle
 **elf** Platten in einer Bambu-Studio-Projektdatei; die Druckereinstellungen sind
 als Profil-IDs hinterlegt (Bambu Lab P1S 0.4 Düse, Prozess 0.20mm Standard,
 Bambu PLA Basic – andere Profile über `-PrinterId`, `-ProcessId`, `-FilamentId`
@@ -519,14 +526,18 @@ und das Projekt als Druckprofil (3MF) hochzuladen.
    oben und den Rillen unten gedruckt; zum Einbau wenden): die acht
    **schmalen Zapfen an der Unterseite** in die **geschlossenen Taschen an den
    Oberkanten** der vier Netzteil-Wände stecken, die Platte liegt auf den
-   Wand-Oberkanten auf. Die Rillenschicht zeigt nach oben. Dann die **FINS**
-   mit dem Fuß voran in die Rillen stecken: die sechs 40-mm-Fins in die
-   vorderen sechs Reihen, der 80-mm-Fin in die hinterste. Jeder Fin hat fünf
-   Spalten mit je drei schmalen Rippen; sie füllen die 5 × 3 Rillen ihrer
-   Reihe, und die Fussplatten (10 × 12 mm) liegen auf dem Deck auf. Die Fins
-   lassen sich jederzeit umstecken oder herausnehmen. Die Kabelhalter
-   sitzen bei allen Fins oben auf der Fin-Oberkante am rechten Ende
-   (Öffnung nach oben).
+   Wand-Oberkanten auf. Die Rillenschicht zeigt nach oben; 15 schmale Rillen
+   (5 Spalten × 3) laufen **durchgehend von vorn nach hinten** (y = 5 bis
+   157,4 mm), ohne Unterbrechung. Dann die **FINS** mit dem Fuß voran in die
+   Rillen stecken: die sechs 40-mm-Fins und der 80-mm-Fin in die hinterste
+   Reihe – oder die Fins entlang der Rillen frei verteilen, wie es die
+   Geräte und gewünschten Abstände verlangen (eine Fin-Reihe belegt 12 mm
+   in y, der Fin passt an jede y-Position von 5 bis 145,4 mm). Jeder Fin hat
+   fünf Spalten mit je drei durchgehenden schmalen Rippen; sie füllen die
+   5 × 3 Rillen, und die Fussplatten (10 × 12 mm) liegen auf dem Deck auf.
+   Die Fins lassen sich jederzeit verschieben, umstecken oder herausnehmen.
+   Die Kabelhalter sitzen bei allen Fins oben auf der Fin-Oberkante am
+   rechten Ende (Öffnung nach oben).
 
 8. **Kabel** durch die Langlöcher der rechten Wand nach außen führen, um den
     Rand der Rack-Platte herum nach oben und jedes USB-Kabel von **oben** in
@@ -543,10 +554,13 @@ und das Projekt als Druckprofil (3MF) hochzuladen.
    wählen (z. B. `n_slots = 8`, `watch_row = 9`; die Fächer 7 und 8 bleiben
    leer, die Standardfächer 1–6 bleiben erhalten) und die drei Teile
    `watch_galaxy`, `watch_withings`, `watch_xplora` drucken (Platte 11).
-   Statt des Fins dieser Reihe die drei Halter mit dem Fuß (drei Rippen +
-   Fussplatte) voran in die Spalten 1, 3 und 5 stecken – von links nach
-   rechts Galaxy, Withings, Xplora; die Fussplatten liegen auf dem Deck auf,
-   die um 45° nach vorn geneigte Auflage zeigt zum Betrachter, der
+   Statt des Fins dieser Reihe die drei Halter mit dem Fuß (drei durchgehende
+   Rippen + Fussplatte) voran in die Spalten 1, 3 und 5 stecken - von links
+   nach rechts Galaxy, Withings, Xplora; ihre y-Position ist entlang der
+   durchgehenden Rillen frei wählbar (Abstand zu Nachbar-Fins und Geräten
+   beachten, zwei leere Fächer davor und dahinter). Die Fussplatten liegen
+   auf dem Deck auf, die um 45° nach vorn geneigte Auflage zeigt zum
+   Betrachter, der
    Kabelschlitz zeigt schräg nach hinten oben. Den Ladeadapter von der
    Auflage her in seine Tasche setzen, sodass sein Kabel durch den offenen
    Schlitz läuft; das Kabel von oben in den verengten Hals drücken, bis es
@@ -704,14 +718,17 @@ false` setzen.
 Die drei Uhrenhalter sind eigene Druckteile und werden nur gebraucht, wenn
 Uhren geladen bzw. aufbewahrt werden sollen; der Standard-Zusammenbau
 (`watch_row = 0`) bleibt unverändert. Jeder Halter ersetzt mit **einer
-Spalte des Rillenrasters** (10 × 12 mm Grundfläche: drei schmale Rippen
-2 × 2,9 mm plus 1,2 mm Fussplatte auf dem Deck, wie ein Fin-Fuß) einen der
-fünf Füße eines Fins: Drei Halter sitzen nebeneinander in den Spalten 1, 3
-und 5 (Abstand 70 mm) einer Fin-Reihe, also **statt eines Fins**. Die runde
-Auflage (Ø 50 mm) ist um **45° nach vorn geneigt** (`watch_tilt = 45`);
-ihre Mitte liegt 70 mm über der Deck-Oberseite und damit über den 40-mm-Fins
-der Nachbarreihen. Die Füße halten in den Rillen mit derselben Luft wie die
-Fin-Füße (`fit = 0.1`). Der massive Aufbau (Fussrippen mit Fussplatte,
+Spalte des Rillenrasters** (10 × 12 mm Grundfläche: drei schmale,
+durchgehende Rippen 2 × 2,9 mm, 12 mm lang in y, plus 1,2 mm Fussplatte auf
+dem Deck, wie ein Fin-Fuß) einen der fünf Füße eines Fins: Drei Halter sitzen
+nebeneinander in den Spalten 1, 3 und 5 (Abstand 70 mm), also **statt eines
+Fins**; ihre y-Position ist entlang der durchgehenden Rillen frei wählbar
+(wie bei den Fins). Die runde Auflage (Ø 50 mm) ist um **45° nach vorn
+geneigt** (`watch_tilt = 45`); ihre Mitte liegt 70 mm über der Deck-Oberseite
+und damit über den 40-mm-Fins der Nachbarreihen. Die Füße halten in den
+durchgehenden Rillen mit derselben Luft wie die Fin-Füße (`fit = 0.1`) und
+lassen sich entlang der Rillen verschieben, um den Abstand zu den Nachbarn
+selbst festzulegen. Der massive Aufbau (Fussrippen mit Fussplatte,
 45°-Auslauf 10 → 18 mm, Säule 18 × 18 mm, 45°-geneigte Scheibe) endet an der
 45°-Unterseite der Scheibe und lässt sich aufrecht **ohne Stützen** drucken
 (Druckhöhe 89,8 mm); wegen der schmalen Grundfläche ist ein **Brim**
@@ -720,8 +737,8 @@ Fin-Füße (`fit = 0.1`). Der massive Aufbau (Fussrippen mit Fussplatte,
 | Halter | Uhr | Standard-Ladeadapter (recherchiert) | Tasche in der Auflage | Adapter steht über | Volumen |
 |---|---|---|---|---|---|
 | `watch_galaxy` | Galaxy Watch 7 BT (44 mm: 44,4 × 44,4 × 9,7 mm; 40 mm: 40,4 × 40,4 × 9,7 mm) | Samsung **EP-OR900**, kabelloser Schnelllader, **runder Puck Ø 29,3 × 6,8 mm**, Kabel seitlich | rund Ø 29,7 mm, 6,4 mm tief | 0,4 mm | 30,7 cm³ |
-| `watch_withings` | Withings ScanWatch (Ø 42 × 13,7 mm; 38 mm: Ø 38,4 × 13,2 mm) | runder Lade-Puck **Ø 35 × 9,5 mm**, Kabel seitlich | rund Ø 35,4 mm, 9,1 mm tief | 0,4 mm | 30,2 cm³ |
-| `watch_xplora` | Xplora Kidzi (48 × 41 × 14 mm) | **Magnet-Pogo-Ladekabel** (4-poliger Stecker, Kabel seitlich) – die genauen Steckermaße sind nicht öffentlich; angenommen ca. 10 × 20 × 4,5 mm | abgerundetes Rechteck 10,4 × 20,4 mm, 4,1 mm tief | 0,4 mm | 32,9 cm³ |
+| `watch_withings` | Withings ScanWatch (Ø 42 × 13,7 mm; 38 mm: Ø 38,4 × 13,2 mm) | runder Lade-Puck **Ø 35 × 9,5 mm**, Kabel seitlich | rund Ø 35,4 mm, 9,1 mm tief | 0,4 mm | 30,3 cm³ |
+| `watch_xplora` | Xplora Kidzi (48 × 41 × 14 mm) | **Magnet-Pogo-Ladekabel** (4-poliger Stecker, Kabel seitlich) – die genauen Steckermaße sind nicht öffentlich; angenommen ca. 10 × 20 × 4,5 mm | abgerundetes Rechteck 10,4 × 20,4 mm, 4,1 mm tief | 0,4 mm | 33,0 cm³ |
 
 Die Tasche ist `watch_fit = 0.4` mm größer als der Adapter (0,2 mm je Seite)
 und 0,4 mm flacher als der Adapter: Der Adapter steht auf dem Taschenboden
@@ -788,7 +805,7 @@ Auswahlliste oder Wertebereich. Dasselbe gilt für den OpenSCAD-Customizer
 3. „Zusammenbau“ und die Übersichten (alle Teile, Rack, Netzteil-Kasten,
    Schubladen-Kasten, Schublade) sind nur Vorschauen – nicht drucken.
 4. **Druckprofil (3MF):** MakerWorld verlangt zusätzlich ein Bambu-Studio-Projekt
-   als Druckprofil. Öffnen Sie `plates/smartphone-organizer_v6.2.3mf` in Bambu Studio,
+   als Druckprofil. Öffnen Sie `plates/smartphone-organizer_v6.3.3mf` in Bambu Studio,
    prüfen Sie Drucker, Filament und Prozess (hinterlegt: P1S 0.4, PLA Basic,
    0.20 mm Standard), slicen Sie alle elf Platten und speichern Sie das Projekt
    (Datei → Projekt speichern). Die gespeicherte Datei laden Sie bei MakerWorld
@@ -847,12 +864,17 @@ daraus berechnet und bleibt steckkompatibel.
   der Versatz nach hinten aus der Neigung des Tablets berechnet (Standard
   rund 2 mm), sodass das Tablet mit seiner Rückfläche rund 1 mm Abstand
   hält (siehe Einbauhinweis).
-- **Rillenraster der Rack-Platte:** Je Fin-Reihe werden 5 Spalten × 3
-  schmale Rillen (10,1 × 2,1 mm, 3 mm tief, Abstand 1,5 mm) in die obere
-  Schicht der Rack-Platte geschnitten; die untere Schicht bleibt als
-  Wabenschicht (unter den Fussflächen und Zapfen massiv) erhalten. Die Fins
-  tragen dazu passend 5 Spalten mit je 3 Rippen (10 × 2 mm, 2,9 mm hoch) und
-  eine Fussplatte 10 × 12 × 1,2 mm; die Uhrenhalter nutzen eine Spalte.
+- **Rillenraster der Rack-Platte:** In die obere Schicht werden **5 Spalten
+  × 3 schmale Rillen** (je 2,1 mm breit, 3 mm tief, zusammen 15 Rillen)
+  geschnitten; jede Rille läuft **durchgehend von vorn nach hinten**
+  (y = `rim_w` = 5 mm bis y = `rack_d` − `rack_t`/2 = 157,4 mm), ohne
+  Unterbrechung. Die untere Schicht bleibt als Wabenschicht (unter den
+  durchgehenden Rillenstreifen und Zapfen 1,5 mm massiv) erhalten. Die Fins
+  und Uhrenhalter tragen dazu passend 5 Spalten mit je 3 durchgehenden
+  Rippen (2 mm breit, 12 mm lang in y, 2,9 mm hoch) und eine Fussplatte
+  10 × 12 × 1,2 mm. Fins und Uhrenhalter lassen sich entlang der Rillen an
+  jede y-Position stecken (Abstand zwischen den Fins frei wählbar); die
+  Vorschau zeigt sie weiter auf dem bisherigen Raster (`fyr(i)`).
 - **Uhrenhalter:** Die drei Halter sind eigene Druckteile (`watch_galaxy`,
   `watch_withings`, `watch_xplora`) und werden nur über `watch_row` in eine
   Fin-Reihe gesetzt (0, 2 und 4 = Spalten 1, 3 und 5). Fuss (eine Spalte mit
@@ -874,7 +896,7 @@ daraus berechnet und bleibt steckkompatibel.
   `watch_row = 9` ist die Rack-Tiefe 206,2 mm (mit `base_d = 220` passt die
   Box dazu).
 
-**Stückliste für die Standardeinstellung** (26 Teile, 883,4 cm³; dazu optional drei Uhrenhalter mit 93,8 cm³):
+**Stückliste für die Standardeinstellung** (26 Teile, 877,8 cm³; dazu optional drei Uhrenhalter mit 93,9 cm³):
 
 | Teil (Ausgabe → Teil) | Anzahl |
 |---|---|
@@ -925,7 +947,7 @@ als ZIP-Dateien an das GitHub-Release angehängt:
 | Release-Anhang | Inhalt |
 |---|---|
 | `smartphone-organizer_<tag>_stl.zip` | Exportierte Einzelteile (`stl/*.stl`, 20 Dateien, Druckausrichtung) |
-| `smartphone-organizer_<tag>_plates.zip` | Druckfertige Platten für Bambu Studio (`plates/plate_1…11.3mf`) und Gesamtprojekt `smartphone-organizer_v6.2.3mf` (alle Platten, Druckprofil für MakerWorld) |
+| `smartphone-organizer_<tag>_plates.zip` | Druckfertige Platten für Bambu Studio (`plates/plate_1…11.3mf`) und Gesamtprojekt `smartphone-organizer_v6.3.3mf` (alle Platten, Druckprofil für MakerWorld) |
 | `smartphone-organizer_<tag>_images.zip` | Renderings der Anleitung (`img/v6_*.png`) |
 
 Die Versionsnummern vergibt [release-please](https://github.com/googleapis/release-please)
@@ -973,8 +995,9 @@ als Beschriftung).
 Berechnet werden daraus unter anderem: Zapfen, Taschen und Platten-Löcher
 (`tenon_*`, `notch_h`, `hole_w`, `pocket_h`, `grip`, `deck_tenon_w`,
 `deck_pocket_w`), Fin-Füße und Rillen (`fin_tabs`, `fin_tab_l`, `fin_tab_gap`,
-`fin_foot_d`, `fin_grooves_y`, `fin_rib_w`, `fin_rib_gap`, `fin_flange_t`,
-`fin_foot_h`, `fin_base_h`, `tab_h`/`rack_t`, `fin_sh`), Fin-Rundungen
+`fin_foot_d`, `fin_ribs`, `fin_rib_w`, `fin_rib_gap`, `fin_rib_x`,
+`fin_rib_embed`, `fin_rib_inset`, `fin_flange_t`, `fin_foot_h`, `fin_base_h`,
+`tab_h`/`rack_t`, `fin_sh`, `rack_groove_y0`/`rack_groove_y1`, `rack_grooves`), Fin-Rundungen
 (`fin_r`, `fin_er`), die massiven Zonen der Fins (`fin_foot`, `fin_cap`),
 Rollen, Nabe, Pilzkopf und Gabeln (`roller_*`, `hub_*`, `cap_*`, `fork_*`),
 Blende und Griff (`panel_*`, `handle_*`), Schiene und Auszugssperre (`rail_*`,
@@ -1047,10 +1070,11 @@ weiterentwickelt (GitHub-Issue bambilab/BambuStudio #13526).
 - **Waben offen (Standard):** Die Öffnungen gehen durch das ganze Teil; die
   Wabenstege stehen beim Druck senkrecht auf dem Druckbett, nichts wird über
   offene Zellen überbrückt. **Rack-Platte:** Sie wird gewendet gedruckt
-  (Zapfen nach oben, Rillen unten auf dem Bett); die 2,1 mm breiten Rillen
-  werden am oberen Ende der 3-mm-Rillenschicht von der soliden Wabenschicht
-  mit kurzen Brücken geschlossen (2 mm Spannweite, ohne Stützen), darüber
-  stehen die Wabenstege der unteren Schicht. Bei `wall_style =
+  (Zapfen nach oben, Rillen unten auf dem Bett); die 15 durchgehenden,
+  2,1 mm breiten Rillen werden am oberen Ende der 3-mm-Rillenschicht von der
+  soliden Wabenschicht mit langen, geraden Brücken geschlossen (2,1 mm
+  Spannweite, ohne Stützen), darüber stehen die Wabenstege der unteren
+  Schicht. Bei `wall_style =
   "honeycomb_skin"` liegt die Haut bei den Teilen ohne Aufbau auf der
   Innenfläche (Platten, Bodenplatte, Rack-Platte, Schubladen-Boden,
   Schubladen-Seitenwände, Netzteil-Wände links/rechts, Blende) als erste
@@ -1094,6 +1118,7 @@ weiterentwickelt (GitHub-Issue bambilab/BambuStudio #13526).
 
 | Version | Änderung |
 |---|---|
+| v6.3 | **Durchgehende Rillen in der Rack-Platte – Fins und Uhrenhalter frei platzierbar:** Die Rillen der oberen Rillenschicht sind jetzt **15 durchgehende schmale Rillen** (5 Spalten × 3 Rillen nebeneinander, je 2,1 mm breit, 3 mm tief), die **ohne Unterbrechung von vorn nach hinten** laufen (y = `rim_w` = 5 mm bis y = `rack_d` − `rack_t`/2 = 157,4 mm). Die Fins und Uhrenhalter tragen dazu passend je Spalte **3 durchgehende Rippen** (2 mm breit, 12 mm lang in y, 2,9 mm hoch; mit `fin_rib_embed = 0,2` in der Fussplatte verankert, `fin_rib_inset = 0,02` von den Stirnkanten der Fussplatte frei) und eine Fussplatte 10 × 12 × 1,2 mm auf dem Deck. Jeder Fin und jeder Uhrenhalter lässt sich entlang der Rillen an jede y-Position stecken; der Abstand zwischen den Fins ist frei wählbar (Reibungssitz `fit = 0.1`). Die Vorschau zeigt Fin- und Uhrenhalter-Reihen weiter auf dem bisherigen Raster (`fyr(i)`), die Uhrenhalter in den Spalten 1, 3 und 5. Volumina: Rack-Platte 159,7 → **152,7 cm³** (durch die durchgehenden Rillen 7,0 cm³ leichter; die Wabenschicht ist unter den fünf durchgehenden Rillenstreifen je 1,5 mm massiv), Fin 14,3 → **14,5 cm³**, Fin hinten 23,8 → **24,0 cm³**, Uhrenhalter 30,7/30,2/32,9 → **30,7/30,3/33,0 cm³** (zusammen 93,9 cm³); Gesamtvolumen Standard 883,4 → **877,8 cm³** (26 Teile; ungerundet 877,9 cm³), mit Uhrenhaltern 977,2 → **971,8 cm³** (ungerundet 971,8 cm³). Rack-Tiefe, Wandstärken, Zapfen und Taschen bleiben unverändert. Neuer Test `fin_free` (Fin und Uhrenhalter 17,3 mm neben der ersten Standardreihe in den durchgehenden Rillen, leer); alle **29 Tests** und Varianten (`n_slots = 8, watch_row = 9`, `wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`) bestanden. **20 STL-Dateien** (alle einschalig, auch mit OpenSCAD 2021.01 exportierbar), **11 Platten** und **12 3MF-Dateien** (Gesamtprojekt `smartphone-organizer_v6.3.3mf`). Die Rack-Platte wird weiter gewendet gedruckt; die durchgehenden 2,1-mm-Rillen werden von der unteren Schicht mit langen, geraden Brücken überdeckt. |
 | v6.2 | **Uhrenhalter 45° geneigt, Rillenraster auf zweischichtiger Rack-Platte, geschlossene Taschen, engerer Kabelhalter:** Die drei Uhrenhalter stehen nicht mehr senkrecht – die runde Auflage (Ø 50 mm) ist um **45° nach vorn geneigt** (`watch_tilt = 45`), die Auflage-Mitte bleibt 70 mm über dem Deck (`watch_h`, 70–90 mm), die Uhr ist beim Laden ablesbar. Der Fuss ist jetzt eine Spalte des Rillenrasters (3 Rippen 2 × 2,9 mm + Fussplatte 10 × 12 × 1,2 mm); 45°-Auslauf 10 → 18 mm, Säule 18 × 18 mm, die an der 45°-Unterseite der Scheibe endet (massiv, ohne Stützen druckbar, Druckhöhe 89,8 mm, Brim empfohlen). Der Galaxy-Watch-7-Adapter (Samsung EP-OR900) ist **rund** (Ø 29,3 × 6,8 mm, Tasche Ø 29,7 mm statt abgerundetem Quadrat). Uhrenhalter-Volumina 43,1/44,0/46,2 → **30,7/30,2/32,9 cm³** (zusammen 93,8 statt 133,3 cm³). **Rack-Platte zweischichtig:** unten 3 mm **Wabenschicht** (volle Fläche innerhalb des 10-mm-Randes, unter Rillenfeldern und Zapfen 1,5 mm massiv; Waben nach unten offen, oben durch die Rillenschicht geschlossen), darüber 3 mm **Rillenschicht** – Gesamtdicke **6 mm** (Druckhöhe mit Zapfen 9 mm). Statt der 5 quadratischen Füße/Schlitze je Fin jetzt **5 Spalten × 3 schmale Rillen hintereinander** (Rillen 10,1 × 2,1 mm, 3 mm tief, Abstand 1,5 mm; Rippen 10 × 2 mm, 2,9 mm hoch, Fussplatte 10 × 12 × 1,2 mm auf dem Deck). Rack-Tiefe 155,4 → **160,4 mm** (12 mm Fussstreifen + `rack_t/2`; 15,4 mm über die Grundfläche; Fin-Blätter enden weiter bei 148,3 mm). Volumina: Rack-Platte 82,7 → **159,7 cm³**, Fin hinten 23,7 → **23,8 cm³**, Netzteil-Wände vorn/hinten 34,1 → 34,2, links 23,8 → 23,9, rechts (Kabel) 23,3 → 23,5 cm³; Gesamtvolumen Standard 805,8 → **883,4 cm³** (ungerundet 883,7; 26 Teile), mit Uhrenhaltern **977,2 cm³** (ungerundet 977,5). **Geschlossene Taschen:** Die acht Zapfen der Rack-Platte sind nur noch **3 mm breit** (`deck_tenon_w = max(1,2; min(3; wall − 1,6))`); die vier Netzteil-Wände haben an der Oberkante **geschlossene Taschen** (10,1 × 3,1 × 3,3 mm, mittig in der Wanddicke; bei `wall = 5` 0,95 mm Wand je Seite), die die Zapfen von allen vier Seiten umfassen (nur nach oben offen) – neuer Test `pocket_closed`, `engage_rack` 0,7 cm³. **Kabelhalter:** `holder_d` 4,6 → **4,4 mm** (Öffnung 4,0 mm, Außen-Ø 6,8 mm; `holder_pad` 88,5 statt 90,2 mm³). Rack-Platte wird weiter gewendet gedruckt (Rillen unten auf dem Bett, 2,1-mm-Brücken an der Wabenschicht); die 45°-geneigte Uhrenauflage ragt in der hintersten Reihe waagerecht bis etwa 177 mm (rund 17 mm über die Rack-Platte); Höhe mit Uhren ca. 255 mm. **20 STL-Dateien**, **11 Platten** (Platte 8: Rack-Platte 9 mm hoch; Platten 9/10: Fins 12 mm hoch; Platte 11: Uhrenhalter 89,8 mm hoch) und **12 3MF-Dateien** (Gesamtprojekt `smartphone-organizer_v6.2.3mf`). Tests `watch_fit`, `watch_cases`, `watch_rack`, `watch_foot` (0,5 cm³), `watch_fins` (geneigt gegen alle übrigen Fins), `watch_side_by_side` an die neue Geometrie angepasst; alle **28 Tests** und Varianten (`n_slots = 8, watch_row = 9`, `wall = 3/4`, `plate_t = 2/5`, `wall_style = honeycomb_skin/solid`) bestanden. |
 | v6.1 | **Drei optionale Uhrenhalter mit Ladeadapter-Aufnahme:** je ein Druckteil für Galaxy Watch 7 BT (`watch_galaxy`, Samsung EP-OR900, Tasche 29,7 × 29,7 × 6,4 mm), Withings ScanWatch (`watch_withings`, runder Puck Ø 35, Tasche Ø 35,4 × 9,1 mm) und Xplora Kidzi (`watch_xplora`, Magnet-Pogo-Ladekabel, Tasche 10,4 × 20,4 × 4,1 mm – Steckermaße nicht öffentlich, deshalb großzügig). Jeder Halter hat **einen quadratischen Fuß** 10 × 10 × 3 mm wie ein Fin-Fuß und steckt in einem der fünf Schlitze einer Fin-Reihe; drei Halter stehen in den Schlitzen 1, 3, 5 (Abstand 70 mm) statt des Fins. Runde Auflage Ø 50 mm, `watch_h = 70` mm über der Platte (Bereich 70–90 mm), massiv, aufrecht ohne Stützen druckbar (45°-Auslauf 10 → 18 mm, Säule, 45°-Kegel; Brim empfohlen). Der Ladeadapter wird von oben eingesetzt, steht `watch_proud = 0.4` mm über der Auflage und bleibt im Halter; das Ladekabel tritt nach hinten durch einen offenen Schlitz aus und wird im Hals auf `watch_cable` − 0,1 mm (Standard 3,4 mm) geklemmt. Neue Parameter `watch_h`, `watch_fit` (0,4), `watch_cable` (3,5), `watch_row` (0 = nicht montiert; 1 … `n_slots`+1); `assert` verlangt zwei leere Fächer davor und zwei dahinter (`slot = "none"`) sowie genug Platz zwischen den Schlitzen; Beispiel `n_slots = 8`, `watch_row = 9` (Fächer 7–8 leer, Standardfächer 1–6 bleiben). **Rack-Platte verlängert:** Sie ist jetzt 155,4 statt 148,3 mm tief, damit der 10 mm tiefe Fuß des hintersten Fins (und der Uhrenhalter) vollständig auf der Platte steht (10,4 statt 3,3 mm über die Grundfläche). Rack-Platte 79,3 → **82,7 cm³**, Gesamtvolumen Standard 802,4 → **805,8 cm³** (26 Teile; optional drei Uhrenhalter mit 43,1 + 44,0 + 46,2 = **133,3 cm³**, zusammen 939,1 cm³). **20 STL-Dateien**, **11 Platten** (Platte 11: drei Uhrenhalter, 73 mm hoch) und **12 3MF-Dateien** (Gesamtprojekt `smartphone-organizer_v6.1.3mf`). Neue Tests `watch_fit`, `watch_cases`, `watch_rack`, `watch_foot` (0,9 cm³ Füße in der Platte), `watch_fins` (gegen alle übrigen Fins inkl. hohem Tablet-Fin) und `watch_side_by_side`; alle 27 Tests und Varianten (`n_slots = 8, watch_row = 9`, `base_w = 250`, vordere/mittlere Reihe) bestanden, ebenso STL- und 3MF-Prüfung und OpenSCAD 2021.01. Neue Bilder `v6_watches`, `v6_watch_rack`; Drücke für die Uhrenhalter mit Brim. |
 | v6.0.1 | **Quadratische Fin-Füße und -Schlitze:** Jeder Fin hat statt eines durchgehenden 150-mm-Fußes jetzt **fünf quadratische Füße** (je 10 × 10 mm, 3 mm hoch = Plattendicke, Abstand 25 mm) und die Rack-Platte **fünf quadratische Durchgangsschlitze** je Fin (10,1 × 10,1 mm). Die Stege zwischen den Schlitzen und die Blatt-Enden (je 8 mm) tragen das Blatt auf der Platte; die Schlitzwände halten die Füße gerade. Betrifft auch den hohen hinteren Tablet-Fin (`fin_rear`). Volumina: Rack-Platte 60,4 → 79,3 cm³, Fin 17,3 → 14,3 cm³, Fin hinten 26,7 → 23,7 cm³, Gesamtvolumen 804,4 → **802,4 cm³**. Tests `fins` und `engage_fin` sowie Varianten `base_w = 160`/`250` bestanden. |
